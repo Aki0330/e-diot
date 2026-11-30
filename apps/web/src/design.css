@@ -1175,6 +1175,23 @@ a {
   opacity: 0.6;
 }
 
+.search textarea {
+  flex: 1;
+  min-width: 0;
+  border: 0;
+  background: none;
+  outline: none;
+  resize: none;
+  padding: 0;
+  font-size: 12.5px;
+  line-height: 1.5;
+  color: var(--ink);
+  min-height: 19px;
+  max-height: 88px;
+  overflow-y: auto;
+  font-family: inherit;
+}
+
 .filter-toggle {
   display: inline-flex;
   align-items: center;

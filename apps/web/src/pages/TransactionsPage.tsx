@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useMemo, useState } from "react";
+import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 
 import { api } from "../api/client.js";
 import type { TransactionDto } from "../api/types.js";
@@ -114,6 +114,7 @@ export function TransactionsPage({ active, refreshKey }: TransactionsPageProps) 
   const [preset, setPreset] = useState<Preset>("all");
   const [panelOpen, setPanelOpen] = useState(false);
   const [filterOpen, setFilterOpen] = useState(false);
+  const searchRef = useRef<HTMLTextAreaElement | null>(null);
   const [expanded, setExpanded] = useState<number | null>(null);
   const [formOpen, setFormOpen] = useState(false);
   const [editing, setEditing] = useState<TransactionDto | null>(null);
@@ -354,14 +355,35 @@ export function TransactionsPage({ active, refreshKey }: TransactionsPageProps) 
           <div className="filter-dropdown">
             <label className="search">
               <span className="search-ico">🔎</span>
-              <input
+              <textarea
+                ref={(el) => {
+                  searchRef.current = el;
+                  if (el !== null) {
+                    el.style.height = "auto";
+                    el.style.height = `${el.scrollHeight}px`;
+                  }
+                }}
+                rows={1}
                 value={keyword}
-                onChange={(event) => setKeyword(event.target.value)}
+                onChange={(event) => {
+                  setKeyword(event.target.value);
+                  event.target.style.height = "auto";
+                  event.target.style.height = `${event.target.scrollHeight}px`;
+                }}
                 placeholder="搜备注、分类或金额"
                 aria-label="搜索交易"
               />
               {keyword !== "" && (
-                <button className="btn-text" type="button" onClick={() => setKeyword("")}>
+                <button
+                  className="btn-text"
+                  type="button"
+                  onClick={() => {
+                    setKeyword("");
+                    if (searchRef.current !== null) {
+                      searchRef.current.style.height = "auto";
+                    }
+                  }}
+                >
                   清除
                 </button>
               )}
