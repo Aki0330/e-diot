@@ -1,9 +1,17 @@
-import { useCallback, useEffect, useState } from "react";
+import { useCallback, useEffect, useMemo, useState } from "react";
 
 import { api } from "../api/client.js";
 import type { DashboardData, TransactionDto as Transaction, UserProfile } from "../api/types.js";
 import type { Tab } from "../tabs.js";
 import { catEmoji, fmt } from "../utils/format.js";
+import {
+  computeInsights,
+  computeWeeklyReview,
+  currentMonday,
+  loadFeedback,
+  saveFeedback,
+  type InsightFeedback,
+} from "../utils/insights.js";
 
 export interface DashboardPageProps {
   readonly active: boolean;
@@ -63,6 +71,8 @@ export function DashboardPage({ active, refreshKey, user, onNavigate }: Dashboar
   const [data, setData] = useState<DashboardData | null>(null);
   const [transactions, setTransactions] = useState<readonly Transaction[]>([]);
   const [error, setError] = useState<string | null>(null);
+  const [feedback, setFeedback] = useState<Record<string, InsightFeedback>>(() => loadFeedback());
+  const [weekOffset, setWeekOffset] = useState(0);
 
   const load = useCallback(async (): Promise<void> => {
     try {
@@ -78,6 +88,31 @@ export function DashboardPage({ active, refreshKey, user, onNavigate }: Dashboar
   useEffect(() => {
     if (active) void load();
   }, [active, refreshKey, load]);
+
+  const insights = useMemo(() => computeInsights(transactions), [transactions]);
+  const weekly = useMemo(() => {
+    const monday = currentMonday();
+    monday.setDate(monday.getDate() + weekOffset * 7);
+    return computeWeeklyReview(transactions, monday);
+  }, [transactions, weekOffset]);
+
+  const dismissInsight = (kind: string): void => {
+    setFeedback((prev) => {
+      const next = { ...prev, [kind]: "hidden" as const };
+      saveFeedback(next);
+      return next;
+    });
+  };
+
+  const rateInsight = (kind: string, value: InsightFeedback): void => {
+    setFeedback((prev) => {
+      const next = { ...prev, [kind]: value };
+      saveFeedback(next);
+      return next;
+    });
+  };
+
+  const visibleInsights = insights.filter((insight) => feedback[insight.kind] !== "hidden");
 
   if (error !== null && data === null) {
     return (
@@ -398,6 +433,127 @@ export function DashboardPage({ active, refreshKey, user, onNavigate }: Dashboar
           )}
         </section>
       </div>
+
+      <section className="card insight-card">
+        <div className="card-head">
+          <div>
+            <div className="card-title">生活洞察</div>
+            <div className="card-sub">从你的账单里发现的小规律</div>
+          </div>
+        </div>
+        {visibleInsights.length === 0 ? (
+          <div className="card-empty">
+            <span>🔍</span>
+            <p>再记几笔，就能看出你的消费规律了。</p>
+          </div>
+        ) : (
+          <div className="insight-list">
+            {visibleInsights.map((insight) => {
+              const rating = feedback[insight.kind];
+              return (
+                <div
+                  className={`insight-item${rating === "helpful" ? " rated" : ""}`}
+                  key={insight.kind}
+                >
+                  <div className="insight-head">
+                    <b className="insight-title">{insight.title}</b>
+                    {rating === "helpful" && <span className="badge lime tiny">有帮助</span>}
+                  </div>
+                  <p className="insight-detail">{insight.detail}</p>
+                  {insight.basis.length > 0 && (
+                    <div className="insight-basis">
+                      {insight.basis.map((txn) => (
+                        <span key={txn.transaction_id} className="ib-chip">
+                          {catEmoji(txn.category)} {txn.category} ¥{fmt(txn.amount)}
+                        </span>
+                      ))}
+                    </div>
+                  )}
+                  <div className="insight-actions">
+                    <button
+                      type="button"
+                      className="ia-btn"
+                      onClick={() => rateInsight(insight.kind, "helpful")}
+                    >
+                      有帮助
+                    </button>
+                    <button
+                      type="button"
+                      className="ia-btn"
+                      onClick={() => rateInsight(insight.kind, "inaccurate")}
+                    >
+                      不准确
+                    </button>
+                    <button
+                      type="button"
+                      className="ia-btn"
+                      onClick={() => dismissInsight(insight.kind)}
+                    >
+                      不再显示
+                    </button>
+                  </div>
+                </div>
+              );
+            })}
+          </div>
+        )}
+      </section>
+
+      <section className="card weekly-card">
+        <div className="card-head">
+          <div>
+            <div className="card-title">周度回顾</div>
+            <div className="card-sub">{weekly.label}</div>
+          </div>
+          <div className="weekly-nav">
+            <button type="button" className="wn-btn" onClick={() => setWeekOffset((o) => o - 1)}>
+              ← 上一周
+            </button>
+            {weekOffset < 0 && (
+              <button
+                type="button"
+                className="wn-btn"
+                onClick={() => setWeekOffset((o) => o + 1)}
+              >
+                下一周 →
+              </button>
+            )}
+          </div>
+        </div>
+        {weekly.count === 0 ? (
+          <div className="card-empty">
+            <span>📅</span>
+            <p>这一周还没有记录。</p>
+          </div>
+        ) : (
+          <>
+            <div className="weekly-stats">
+              <div className="ws-item">
+                <span>支出</span>
+                <b className="num">¥{fmt(weekly.expense)}</b>
+              </div>
+              <div className="ws-item">
+                <span>收入</span>
+                <b className="num">+¥{fmt(weekly.income)}</b>
+              </div>
+              <div className="ws-item">
+                <span>笔数</span>
+                <b className="num">{weekly.count}</b>
+              </div>
+            </div>
+            {weekly.top.length > 0 && (
+              <div className="weekly-top">
+                <span className="wt-k">支出最多</span>
+                {weekly.top.map((item) => (
+                  <span key={item.category} className="wt-chip">
+                    {catEmoji(item.category)} {item.category} ¥{fmt(item.amount)}
+                  </span>
+                ))}
+              </div>
+            )}
+          </>
+        )}
+      </section>
     </div>
   );
 }
