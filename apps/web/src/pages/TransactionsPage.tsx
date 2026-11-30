@@ -199,8 +199,8 @@ export function TransactionsPage({ active, refreshKey }: TransactionsPageProps) 
   else if (preset === "custom") filterParts.push("自定义");
   if (category !== "全部") filterParts.push(category);
   if (keyword.trim() !== "") filterParts.push(`“${keyword.trim()}”`);
-  if (applied.from !== "" || applied.to !== "" || applied.min !== "" || applied.max !== "") {
-    filterParts.push("日期/金额");
+  if (preset === "custom" && (applied.min !== "" || applied.max !== "")) {
+    filterParts.push("金额区间");
   }
   const filterSummary = filterParts.length > 0 ? filterParts.join(" · ") : "全部流水";
   const filterCount = filterParts.length;
