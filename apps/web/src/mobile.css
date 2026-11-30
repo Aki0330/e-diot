@@ -241,6 +241,57 @@
   font-size: 12px;
 }
 
+.mobile-screen .hero-card {
+  gap: 14px;
+  padding: 16px;
+  margin-bottom: 12px;
+  border-radius: 18px;
+}
+
+.mobile-screen .hero-amount {
+  margin-top: 6px;
+  font-size: 30px;
+}
+
+.mobile-screen .hero-amount span {
+  font-size: 15px;
+}
+
+.mobile-screen .hero-outcome {
+  margin-top: 8px;
+  font-size: 11.5px;
+}
+
+.mobile-screen .hero-bar {
+  height: 6px;
+  margin-top: 12px;
+}
+
+.mobile-screen .hero-bar-meta {
+  font-size: 9px;
+}
+
+.mobile-screen .hero-side {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 8px;
+}
+
+.mobile-screen .hero-tile {
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 2px;
+  padding: 8px;
+}
+
+.mobile-screen .ht-v {
+  font-size: 14px;
+}
+
+.mobile-screen .ht-s {
+  font-size: 9px;
+}
+
 .mobile-screen .ov-grid {
   grid-template-columns: minmax(0, 1fr);
   gap: 10px;
