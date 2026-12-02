@@ -125,13 +125,12 @@ export function BudgetPage({ active, refreshKey }: BudgetPageProps) {
   const nearCount = rows.filter((row) => row.progress.state === "near").length;
 
   return (
-    <div className="page ledger-page">
+    <div className="page">
       <div className="page-head">
         <div>
+          <p className="eyebrow">BUDGET · {data.year_month}</p>
           <h2 className="page-title">预算</h2>
-          <p className="ledger-period">
-            {data.year_month.slice(0, 4)} 年 {Number(data.year_month.slice(5))} 月
-          </p>
+          <p className="page-desc">每笔记账都会回到这里检查一次额度，进度按统一三态着色。</p>
         </div>
         <div className="head-side">
           <button
@@ -141,24 +140,24 @@ export function BudgetPage({ active, refreshKey }: BudgetPageProps) {
               setModal("total");
             }}
           >
-            设置总预算
+            ⚙️ 总预算
           </button>
           <button className="btn-primary" onClick={() => setModal("ai")}>
-            AI 分配
+            🤖 AI 分配
           </button>
         </div>
       </div>
 
       <div className="budget-top">
         <div className="bt-cell">
-          <div className="bt-k">月总预算</div>
+          <div className="bt-k">月总预算 / TOTAL</div>
           <div className="bt-v num">¥{fmt(data.total_budget)}</div>
           <div className="bt-note">
             已分配 ¥{ledgerCents(allocated)} · {allocationLabel}
           </div>
         </div>
         <div className="bt-cell">
-          <div className="bt-k">本月支出</div>
+          <div className="bt-k">已支出 / SPENT</div>
           <div className="bt-v num">¥{fmt(data.total_spent)}</div>
           <div className="bt-note">
             {usage.state === "unset"
@@ -167,7 +166,7 @@ export function BudgetPage({ active, refreshKey }: BudgetPageProps) {
           </div>
         </div>
         <div className="bt-cell">
-          <div className="bt-k">已分配分类</div>
+          <div className="bt-k">分类额度 / CATEGORIES</div>
           <div className="bt-v num">{allocatedRows.length}</div>
           <div className="bt-note">
             {overCount} 项超支 · {nearCount} 项接近上限
@@ -217,12 +216,13 @@ export function BudgetPage({ active, refreshKey }: BudgetPageProps) {
               setModal("manual");
             }}
           >
-            编辑分类
+            ✏️ 手动编辑
           </button>
         </div>
 
         {rows.length === 0 ? (
           <div className="empty" style={{ border: 0, boxShadow: "none" }}>
+            <div className="empty-icon">📋</div>
             <div className="empty-title">还没有分配分类预算</div>
             <p className="empty-desc">可以用 AI 自然语言分配，或手动编辑分类额度。</p>
           </div>
@@ -232,6 +232,7 @@ export function BudgetPage({ active, refreshKey }: BudgetPageProps) {
               <div className="icon-tile">{catEmoji(row.category)}</div>
               <div className="brow-main">
                 <div className="brow-name">{row.category}</div>
+                <div className="brow-sub">月度额度</div>
               </div>
               <div className="brow-mid">
                 <div className="brow-amounts">
@@ -250,7 +251,9 @@ export function BudgetPage({ active, refreshKey }: BudgetPageProps) {
                     </span>
                   )}
                 </div>
-                <div className={`bar ${row.progress.state}`}>
+                <div
+                  className={`bar${row.progress.state === "over" ? " red" : row.progress.state === "near" || row.progress.state === "full" ? " amber" : ""}`}
+                >
                   <span style={{ width: `${row.progress.width}%` }} />
                 </div>
               </div>
@@ -269,10 +272,15 @@ export function BudgetPage({ active, refreshKey }: BudgetPageProps) {
         )}
       </div>
 
+      <p className="profile-hint" style={{ marginTop: 10 }}>
+        {allocated <= parseCents(data.total_budget) ? "校验通过" : "超额分配"}：分类合计 ¥
+        {ledgerCents(allocated)}，月总预算 ¥{fmt(data.total_budget)}。
+      </p>
+
       {modal === "ai" && (
         <Modal title="AI 智能分配预算" onClose={closeModal} onConfirm={submitAi}>
           <div className="form-group">
-            <label htmlFor="budget-ai-input">预算分配描述</label>
+            <label htmlFor="budget-ai-input">用自然语言描述你的预算分配</label>
             <textarea
               id="budget-ai-input"
               rows={3}
@@ -282,7 +290,7 @@ export function BudgetPage({ active, refreshKey }: BudgetPageProps) {
             />
           </div>
           <p style={{ fontSize: 12, color: "var(--text-muted)", marginTop: 8 }}>
-            只调整描述中提到的分类。
+            💡 AI会自动提取分类和金额，与已有分配合并，并确保不超过总预算
           </p>
         </Modal>
       )}
@@ -344,7 +352,7 @@ export function BudgetPage({ active, refreshKey }: BudgetPageProps) {
             ＋ 添加分类
           </button>
           <p style={{ fontSize: 12, color: "var(--text-muted)", marginTop: 8 }}>
-            保存后，这份列表将替换当月的分类预算。
+            ⚠️ 提交后将完全替换当月所有分类预算
           </p>
         </Modal>
       )}

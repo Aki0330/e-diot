@@ -1,6 +1,27 @@
-import { describe, expect, it } from "vitest";
+import { createElement } from "react";
+import { renderToStaticMarkup } from "react-dom/server";
+import { describe, expect, it, vi } from "vitest";
 
+import { ChatPage } from "./ChatPage.js";
 import { chatViewReducer, emptyChatView, submitsChat } from "./chat-state.js";
+
+vi.mock("../api/client.js", () => ({ api: {} }));
+
+it("对话页保留欢迎区、桌面会话侧栏和移动历史入口", () => {
+  const html = renderToStaticMarkup(
+    createElement(ChatPage, {
+      active: true,
+      sidebarCollapsed: false,
+      onDataChanged: () => undefined,
+    }),
+  );
+  expect(html).toContain("你好，我是你的AI财务助手");
+  expect(html).toContain('class="chat-rail"');
+  expect(html).toContain("快速输入 / PROMPTS");
+  expect(html).toContain("状态 / STATUS");
+  expect(html).toContain("chat-sessions-btn");
+  expect(html).toContain('id="chat-input"');
+});
 
 describe("聊天会话切换", () => {
   it("选中另一会话后忽略旧历史和旧回复，包括新对话分配的会话 ID", () => {

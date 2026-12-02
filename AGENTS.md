@@ -11,9 +11,9 @@
    - 目标是**规范性与健壮性**；一次只看这次改动的风险面，**不做过度 review**（不主动发起无关重构）。
    - 每处修改都要能回答：会影响谁？有没有更小的改法？
 3. **Testing**：按 `.claude/skills/test-forge/SKILL.md` 补测试并运行。
-   - 先跑相关用例，再跑全量 `pnpm test`；
+   - 先跑相关用例，再跑全量 `pnpm test`（包含在 `pnpm check` 中）。
    - 失败必须修到绿；不允许 skip / 吞异常 / 改断言绕过。
-   - 需要外部环境（PostgreSQL / Docker）时，明确写出「未验证项 + 复跑命令」。
+   - 缺少 `TEST_DATABASE_URL` 时，现有数据库用例会按环境跳过。记录跳过的范围和复跑命令；完整数据库回归见[验收清单第三节](docs/acceptance-checklist.md#三复跑命令)。
 
 ## 第一性原则
 
@@ -28,7 +28,7 @@
 ## 项目约定
 
 - pnpm 11 / Node ≥ 22.18 / TypeScript strict + `noUncheckedIndexedAccess`。
-- 提交前跑：`pnpm lint`、`pnpm build`、`pnpm format:check`；涉及 DB 时用 `TEST_DATABASE_URL` 跑集成测试。
+- 提交前跑 `pnpm lint`、`pnpm build`、`pnpm format:check`。可用 `pnpm check` 一次执行这些检查及汇报页同步、类型检查和测试。涉及 DB 时将 `TEST_DATABASE_URL` 指向已执行全部迁移的专用测试库。
 - 错误响应保留 `detail` 字符串（旧前端依赖），新增 `code`。
 - 金额一律 BigInt「分」（`packages/shared/src/money.ts`），不碰浮点。
 - 行为契约以旧项目 `docs/ts-refactor-plan.md` 第 5 节为准。

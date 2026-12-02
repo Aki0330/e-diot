@@ -165,8 +165,11 @@ export function MemoryPage({ active }: MemoryPageProps) {
     <div className="page">
       <div className="page-head">
         <div>
+          <p className="eyebrow">MEMORY · 可控的长期记忆</p>
           <h2 className="page-title">我的记忆</h2>
-          <p className="page-desc">管理记账助手在对话中使用的偏好、习惯和目标。</p>
+          <p className="page-desc">
+            它记住的，都会交还给你：每条记忆可查看来源、纠正错误、彻底删除。
+          </p>
         </div>
         <span className="badge ink">
           {activeList.length} 条生效 · {pending.length} 条待确认
@@ -277,7 +280,7 @@ export function MemoryPage({ active }: MemoryPageProps) {
 
                   {basisFor === memory.id && basis !== null && (
                     <div className="memory-basis">
-                      <span className="k">记忆来源</span>
+                      <span className="k">依据 / BASIS</span>
                       {basis.note !== null && <div>{basis.note}</div>}
                       {basis.transaction !== null && (
                         <div>

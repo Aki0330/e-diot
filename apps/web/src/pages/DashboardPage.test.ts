@@ -40,4 +40,21 @@ describe("总览账本", () => {
     expect(report).toContain("超出 ¥0.01");
     expect(report).toContain("1,000.01");
   });
+
+  it("没有最近流水时仍展示服务端的整月和七日统计", () => {
+    const data: DashboardData = {
+      ...empty,
+      activity: {
+        expense_count: 42,
+        recorded_days: 17,
+        last_seven_days: [{ date: "2026-11-12", spent: 12.36, recorded: true }],
+        seven_day_spent: 12.36,
+      },
+    };
+    const report = renderToStaticMarkup(createElement(DashboardReport, { data }));
+    expect(report).toContain("CNY · 42 笔");
+    expect(report).toContain("17 天");
+    expect(report).toContain("11/12 ¥12.36");
+    expect(report).toContain("日均 ¥1.77");
+  });
 });

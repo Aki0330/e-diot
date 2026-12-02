@@ -3,7 +3,7 @@
 智能记账全栈应用的 TypeScript 版本。旧实现（Python + FastAPI + LangGraph + FastMCP）位于
 `D:\PROJECT\mcp_tool_sample`，本次重构的完整方案见该目录下 `docs/ts-refactor-plan.md`。
 
-当前进度：**P0 + P1 + P2 + P5 + P3 + P4a + P6（除数据库回归）**已完成。下一步 **P4b（Milvus + RAG sidecar）**。
+当前进度：**P0、P1、P2、P5、P3、P4a 已完成**。P6 验收结果见[回归与验收清单](docs/acceptance-checklist.md)。下一步 **P4b（Milvus + RAG sidecar）**。
 
 - P0：工作区 / tsconfig / ESLint + Prettier / 配置加载 / zod 基础 schema / 统一错误模型
 - P1：Drizzle 五张表 1:1、baseline 迁移、repository、uuid5 / 预算 merge / 超支判定纯函数
@@ -21,23 +21,22 @@
 pnpm install
 
 # 2. 环境变量
-cp .env.example .env.local   # 填入真实密钥；.env.local 不入库
+test -f .env.local || cp .env.example .env.local   # 首次配置时填入密钥；.env.local 不入库
 #    JWT_SECRET_KEY 必填，缺失时服务启动即报错退出
 
-# 3. 基础设施（PostgreSQL / Milvus / Redis 等）
-docker compose up -d postgres
+# 3. 启动 PostgreSQL 并等待数据库就绪
+docker compose up -d --wait postgres
 
-# 4. 数据库结构
-pnpm db:baseline   # 已有旧库（表已存在）：只记录迁移基线，不动数据
-# pnpm db:migrate  # 全新空库：直接执行迁移
+# 4. 构建迁移配置依赖的共享包，安装数据库结构
+pnpm --filter @cyberbudget/shared build
+# 仅接入与 0000_baseline.sql 结构一致、尚无迁移记录的旧库时，先运行 pnpm db:baseline
+pnpm db:migrate
 
-# 5. 构建与验证
-pnpm build
-pnpm lint
-pnpm test
+# 5. 构建与验证（完整数据库回归须另设 TEST_DATABASE_URL，见验收清单第三节）
+pnpm check
 
 # 6. 启动（单进程：API 同时托管前端）
-pnpm build && pnpm start    # http://127.0.0.1:8000
+pnpm start      # http://127.0.0.1:8000
 
 # 或者开发模式（热更新）
 pnpm dev:api    # http://127.0.0.1:8000/health
@@ -66,21 +65,24 @@ e-diot/
 ├─ apps/
 │  ├─ api/          Fastify 服务，:8000，托管前端构建产物
 │  ├─ mcp/          MCP Server，:8001（P4a 完成；知识库检索 P4b）
-│  └─ web/          Vite + React 19 + TS，4 页 + 3 弹窗（P5 完成）
+│  └─ web/          Vite + React 19 + TS，含桌面端、/m 移动端与产品汇报源文件
 ├─ packages/
 │  ├─ shared/       配置、错误模型、zod schema、领域类型、uuid5、金额工具（P0）
 │  ├─ db/           Drizzle schema + 迁移 + repository + 预算纯函数（P1，见 packages/db/README.md）
 │  ├─ agent/        记账 Agent 流水线（P3）
 │  └─ inference/    推理 sidecar 的 TS 客户端契约（P4，方案 6.3）
-├─ services/
-│  └─ inference/    Python 推理 sidecar（P4）
 ├─ docs/
-│  └─ acceptance-checklist.md   P6 验收清单与补跑命令
+│  ├─ acceptance-checklist.md   验收清单与复跑命令
+│  └─ e-diot-showcase.html      可离线打开的产品汇报
+├─ scripts/
+│  └─ showcase.mjs              生成或检查离线汇报
 ├─ docker-compose.yaml
 └─ .env.example
 ```
 
 ## 常用命令
+
+`pnpm check` 以最多两个 Vitest worker 运行全量测试，减少本地同时启动多个 API 实例时的资源争用。单独运行 `pnpm test` 仍使用 Vitest 默认并行度。
 
 | 命令                 | 说明                                                           |
 | -------------------- | -------------------------------------------------------------- |
@@ -88,10 +90,11 @@ e-diot/
 | `pnpm typecheck`     | 递归类型检查（需先 `pnpm build` 让 workspace 依赖产出 `dist`） |
 | `pnpm lint`          | ESLint 9 flat config（含类型感知规则）                         |
 | `pnpm format`        | Prettier 格式化                                                |
-| `pnpm test`          | Vitest（直接跑源码，不需要先构建）                             |
+| `pnpm check`         | 依次检查格式、汇报页同步、构建、类型、lint 和测试              |
+| `pnpm test`          | 运行 Vitest；首次全量运行前先构建 workspace 包                 |
 | `pnpm test:coverage` | 覆盖率（P1 验收：纯函数 100% 语句/函数/行）                    |
 | `pnpm db:generate`   | 改完 schema 后生成迁移 SQL                                     |
-| `pnpm db:migrate`    | 对空库执行迁移                                                 |
+| `pnpm db:migrate`    | 对目标库执行所有待应用的迁移                                   |
 | `pnpm db:baseline`   | 给已有旧表的库打迁移基线（幂等）                               |
 | `pnpm dev:api`       | tsx watch 启动 API                                             |
 | `pnpm dev:mcp`       | tsx watch 启动 MCP Server（:8001/mcp）                         |
@@ -100,7 +103,7 @@ e-diot/
 
 ## P0 已完成的内容
 
-- **pnpm workspace**：`apps/*`、`packages/*`，Node 22+ / pnpm 12 / TypeScript 5.9 strict + `noUncheckedIndexedAccess`。
+- **pnpm workspace**：`apps/*`、`packages/*`，Node ≥ 22.18 / pnpm 11.28.7 / TypeScript 5.9 strict + `noUncheckedIndexedAccess`。
 - **配置加载**（`packages/shared/src/config.ts`）：对齐旧 `backend/config.py` 的全部键名与默认值，
   用 zod 校验并聚合报错；`JWT_SECRET_KEY` 缺失时启动即失败（旧版延迟到首次登录才抛错）。
   环境文件用 Node 原生 `process.loadEnvFile`，优先级：进程环境 > `.env.local` > `.env`。
@@ -121,7 +124,7 @@ e-diot/
   表结构与模型的全部差异、迁移工作流、集成测试跑法见 [packages/db/README.md](packages/db/README.md)。
 - **baseline 迁移**：`packages/db/migrations/0000_*.sql` 已在临时空库上执行成功，并与旧库做过
   「列定义 / 约束 / 索引」三组对比，无实质差异（只剩 `now()` vs `CURRENT_TIMESTAMP`、外键名等等价写法）。
-- **已有库接入**：`pnpm db:baseline` 只向 `drizzle.__drizzle_migrations` 写记录，幂等，不执行 DDL。
+- **已有库接入**：确认旧库结构与初始迁移一致后，用 `pnpm db:baseline` 登记初始迁移，再用 `pnpm db:migrate` 应用后续变更。
 - **repository**：users / transactions / budgets / chat 的查询封装；`Executor` 类型同时接受连接与事务，
   不复刻旧 `get_db` 的「`async for` + `return` 跳过 commit」模式。
 - **纯函数**：`mergeAndValidateBudgets`（MERGE 语义，超支文案与旧实现逐字一致）、
@@ -161,12 +164,11 @@ e-diot/
 - **密码**：`@node-rs/bcrypt`，cost 12，兼容旧库的 `$2b$` 哈希（方案 5.3）。
 - **鉴权**：`app.authenticate` 作为 `preHandler`；`currentUser` / `requireActiveUser` 统一检查用户存在与 `is_active`
   （修正旧版 `chat.py` 不检查禁用的问题，方案 6.5）。
-- **事务**：手动预算的全量替换在 `db.transaction` 内执行；其余写操作单语句提交，不再有隐式 commit。
+- **预算事务**：手动替换和 Agent、MCP 的分类预算合并都会先锁定用户行，再在同一事务内校验总额并写入。
 - **OpenAPI**：`http://127.0.0.1:8000/docs`（Swagger UI），`/docs/json` 可拿 JSON。
 - **测试**：99 个用例，其中 16 个是覆盖上述全部端点的集成测试（注册→登录→刷新→资料→预算→对话→仪表盘→流水→删除→OpenAPI）。
 
-> Agent 目前是 `apps/api/src/plugins/agent.ts` 里的占位实现（只回显），P3 换成真实流水线后替换，
-> 路由、前端契约都不变。
+> P2 验收时使用回显 Agent，P3 已接入真实流水线。接口测试仍可注入测试用 Agent。
 
 ## P5 已完成的内容（前端）
 
@@ -311,7 +313,7 @@ pnpm mcp:start          # 或 pnpm --filter @cyberbudget/mcp start
 - 直接双击打开：[`docs/e-diot-showcase.html`](docs/e-diot-showcase.html)（截图已转 base64 内嵌，无需服务器）
 - 9 页汇报版：核心定位 → 运作流程/生命周期 → 已有能力 → 规划总览 → 知识库/数字人 → 情绪价值/消费建议 → 差异化 → 结论
 - 每页只讲一个结论；能力按「已上线 / 规划」标注，避免把 roadmap 写成已交付
-- 可编辑源：`apps/web/public/showcase.html` + `apps/web/public/showcase/`（修改后重新内嵌即可）
+- 可编辑源：`apps/web/public/showcase.html` 和 `apps/web/public/showcase/`。修改后运行 `pnpm showcase:build` 更新离线版，运行 `pnpm showcase:check` 检查同步。
 
 ## 下一步：P4b（Milvus + 推理 sidecar）
 
@@ -330,9 +332,7 @@ Milvus 相关事项按约定后置：
 - **文档**：README 覆盖启动/命令/阶段/决策；`packages/db/README.md` 记录表结构差异与迁移流程；
   `docs/acceptance-checklist.md` 记录 7 项最终验收的状态。
 - **代码清理**：移除过期 TODO（6.1 已由 P1 结论取代）、确认无临时缓存残留。
-- **回归结果**：`pnpm build` / `pnpm lint` / `format:check` 全绿；Agent/前端/MCP 单测通过；
-  30 个依赖数据库的集成用例因本机 PostgreSQL 未启动（`ECONNREFUSED 5432`）暂未跑通，
-  启动 Docker Desktop 后按清单第三节补跑即可。
+- **回归结果**：P6 阶段于 2026-11-12 在临时库运行了当时的 139 个用例。验证当前工作区时，按清单第三节创建测试库并运行 `pnpm check`。
 - **已知偏差**：见清单第四节（`chat` 统一检查 `is_active`、`knowledge_search` 为 P4b 占位、金额用 BigInt 分）。
 
 ## 与旧项目的对应关系
@@ -361,4 +361,4 @@ Milvus 相关事项按约定后置：
 - `DATABASE_URL` 存在时覆盖 `DB_HOST/DB_PORT/DB_NAME/DB_USER/DB_PASSWORD`；
 - `MILVUS_URI` 才是检索实际使用的连接串（旧版 `MILVUS_HOST/PORT` 无消费者，故不再保留）；
 - `EMBEDDING_MODEL_PATH` / `RERANKER_MODEL_PATH` 仅 sidecar 使用，`models/` 不复制；
-- `TEST_DATABASE_URL` 仅数据层集成测试用，未设置时该组测试自动跳过（见 db README）。
+- `TEST_DATABASE_URL` 供数据层、API、主动关怀、Agent 和 MCP 的集成测试使用。未设置时这些用例自动跳过。复跑步骤见[验收清单第三节](docs/acceptance-checklist.md#三复跑命令)。

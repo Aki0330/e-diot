@@ -212,15 +212,16 @@ export function TransactionsPage({ active, refreshKey }: TransactionsPageProps) 
   };
 
   return (
-    <div className="page ledger-page">
+    <div className="page">
       <div className="page-head">
         <div>
+          <p className="eyebrow">TRANSACTIONS · 全部流水</p>
           <h2 className="page-title">账单</h2>
-          <p className="ledger-period">统计当前列表中的收支，最多显示 100 笔。</p>
+          <p className="page-desc">支持手动记账与错账处理；任何一笔都能回到原始备注。</p>
         </div>
         <div className="head-side">
           <button className="btn-primary" onClick={openCreate}>
-            新增账单
+            ＋ 新增账单
           </button>
         </div>
       </div>
@@ -252,6 +253,7 @@ export function TransactionsPage({ active, refreshKey }: TransactionsPageProps) 
       <div className="filters">
         <div className="filters-top">
           <div className="search">
+            <span aria-hidden="true">🔎</span>
             <input
               type="search"
               value={keyword}
@@ -265,8 +267,8 @@ export function TransactionsPage({ active, refreshKey }: TransactionsPageProps) 
               </button>
             )}
           </div>
-          <span className="ledger-count" aria-live="polite">
-            {loading ? "正在加载" : `${filtered.length} 笔`}
+          <span className="badge ink" aria-live="polite">
+            {loading ? "正在加载" : `${filtered.length} 条结果`}
           </span>
         </div>
 
@@ -356,12 +358,18 @@ export function TransactionsPage({ active, refreshKey }: TransactionsPageProps) 
           </button>
         </div>
       ) : loading ? (
-        <p className="ledger-empty" role="status">
+        <p className="empty-desc" role="status">
           正在加载账单…
         </p>
       ) : groups.length === 0 ? (
         <div className="empty">
+          <div className="empty-icon">🔍</div>
           <div className="empty-title">{hasFilters ? "没有符合条件的记录" : "还没有账单"}</div>
+          <p className="empty-desc">
+            {hasFilters
+              ? "调整日期/金额范围，或清除筛选看全部流水。"
+              : "添加一笔收入或支出后，在这里查看记录。"}
+          </p>
           <button
             className="btn-secondary"
             type="button"
@@ -385,6 +393,7 @@ export function TransactionsPage({ active, refreshKey }: TransactionsPageProps) 
                   </div>
                   <span className="day-total">
                     {dayExpense > 0n && <span>支出 ¥{ledgerCents(dayExpense)}</span>}
+                    {dayExpense > 0n && dayIncome > 0n && " · "}
                     {dayIncome > 0n && <span>收入 ¥{ledgerCents(dayIncome)}</span>}
                   </span>
                 </div>
@@ -419,8 +428,7 @@ export function TransactionsPage({ active, refreshKey }: TransactionsPageProps) 
                       {open && (
                         <div className="trow-detail">
                           <div className="detail-quote">
-                            <span className="q-k">备注</span>
-                            {txn.note ?? "无备注"}
+                            <span className="q-k">原始备注 / NOTE</span>“{txn.note ?? "（无备注）"}”
                           </div>
                           <div className="detail-grid">
                             <div className="detail-cell">
@@ -441,6 +449,10 @@ export function TransactionsPage({ active, refreshKey }: TransactionsPageProps) 
                                 {labelOf(keyOf(txn.transaction_time))}{" "}
                                 {timeOf(txn.transaction_time)}
                               </div>
+                            </div>
+                            <div className="detail-cell">
+                              <div className="k">录入方式</div>
+                              <div className="v">手动 / 自然语言</div>
                             </div>
                           </div>
                           <div className="tx-actions">

@@ -73,43 +73,47 @@ export function DashboardReport({ data }: { data: DashboardData }) {
     rows.find((row) => row.progress.state === "full") ??
     rows.find((row) => row.progress.state === "near");
   const allocatedCount = rows.filter((row) => row.budget > 0).length;
+  const calm = rows.find((row) => row.progress.state === "normal");
 
   const trend = data.activity.last_seven_days;
   const maxTrend = Math.max(...trend.map((day) => day.spent), 0);
   const trendSum = data.activity.seven_day_spent;
 
   return (
-    <div className="page ledger-page">
+    <div className="page">
       <div className="page-head">
         <div>
-          <h2 className="page-title">本月总览</h2>
-          <p className="ledger-period">
-            {year} 年 {month} 月
+          <p className="eyebrow">
+            OVERVIEW · {year}年{month}月
           </p>
+          <h2 className="page-title">本月总览</h2>
+          <p className="page-desc">收支、预算与记录规律放在一处，数字与账单逐笔对得上。</p>
+        </div>
+        <div className="head-side">
+          <span className="chip" style={{ cursor: "default" }}>
+            本月已过 {daysPassed} 天
+          </span>
+          <span className={`badge ${usage.state === "over" ? "red" : "lime"}`}>
+            {usage.state === "unset" ? "未设月总预算" : `使用率 ${usage.label}`}
+          </span>
         </div>
       </div>
 
       <div className="ov-grid">
         <section className="total-card">
-          <div className="total-label">本月支出</div>
+          <div className="total-label">本月已支出 / SPENT</div>
           <div className="total-main">
             <span className="v num">¥{fmt(data.total_spent)}</span>
-            <span className="u">{data.activity.expense_count} 笔支出</span>
+            <span className="u">CNY · {data.activity.expense_count} 笔</span>
           </div>
           <div className="total-foot">
-            <div>
-              <div className="tf-k">本月收入</div>
-              <div className="tf-v num">¥{fmt(data.total_income)}</div>
-            </div>
             <div>
               <div className="tf-k">月总预算</div>
               <div className="tf-v num">¥{fmt(data.total_budget)}</div>
             </div>
             <div>
               <div className="tf-k">剩余可用</div>
-              <div className="tf-v num">
-                {data.total_budget > 0 ? `¥${fmt(data.remaining)}` : "—"}
-              </div>
+              <div className="tf-v num lime">¥{fmt(data.remaining)}</div>
             </div>
             <div>
               <div className="tf-k">日均可用（剩 {daysLeft} 天）</div>
@@ -135,7 +139,9 @@ export function DashboardReport({ data }: { data: DashboardData }) {
           <div className="card-head">
             <div>
               <div className="card-title">记录规律</div>
+              <div className="card-sub">基于当前流水实时计算</div>
             </div>
+            <span className="badge ink tiny">基于流水</span>
           </div>
           <div className="pat-mini">
             <div>
@@ -148,7 +154,7 @@ export function DashboardReport({ data }: { data: DashboardData }) {
             </div>
             <div>
               <span>近 7 日有记录</span>
-              <b className="num">{trend.filter((day) => day.recorded).length} 天</b>
+              <b className="num">{trend.filter((item) => item.recorded).length} 天</b>
             </div>
           </div>
         </section>
@@ -159,14 +165,17 @@ export function DashboardReport({ data }: { data: DashboardData }) {
               <div className="card-title">分类支出分布</div>
               <div className="card-sub">按预算使用率降序 · {rows.length} 个分类</div>
             </div>
+            <span className="badge ink">共 ¥{fmt(data.total_spent)}</span>
           </div>
           <div className="dist">
-            {rows.length === 0 && <p className="ledger-empty">本月暂无分类支出或预算。</p>}
+            {rows.length === 0 && <p className="card-sub">本月暂无分类支出或预算。</p>}
             {rows.map((row) => (
               <div className="dist-row" key={row.category}>
                 <div className="icon-tile">{catEmoji(row.category)}</div>
                 <span className="dist-name">{row.category}</span>
-                <div className={`bar ${row.progress.state}`}>
+                <div
+                  className={`bar${row.progress.state === "over" ? " red" : row.progress.state === "near" || row.progress.state === "full" ? " amber" : ""}`}
+                >
                   <span style={{ width: `${row.progress.width}%` }} />
                 </div>
                 <span className="dist-pct">{row.progress.label}</span>
@@ -180,6 +189,7 @@ export function DashboardReport({ data }: { data: DashboardData }) {
           <div className="card-head">
             <div>
               <div className="card-title">近 7 日消费</div>
+              <div className="card-sub">按日汇总 · 来自全部流水</div>
             </div>
             <span className="badge ink">峰值 ¥{fmt(maxTrend)}</span>
           </div>
@@ -190,9 +200,8 @@ export function DashboardReport({ data }: { data: DashboardData }) {
                   className={`spark-bar${index === trend.length - 1 ? " last" : item.spent === maxTrend ? " peak" : ""}`}
                   style={{
                     height: `${maxTrend > 0 && item.spent > 0 ? Math.max((item.spent / maxTrend) * 88, 2) : 0}%`,
-                    minHeight: item.spent > 0 ? 2 : 0,
                   }}
-                  title={`${item.date} ¥${fmt(item.spent)}`}
+                  title={`${item.date.slice(5).replace("-", "/")} ¥${fmt(item.spent)}`}
                 />
                 <span className="spark-x">{item.date.slice(5).replace("-", "/")}</span>
               </div>
@@ -211,11 +220,12 @@ export function DashboardReport({ data }: { data: DashboardData }) {
           <div className="card-head">
             <div>
               <div className="card-title">最近交易</div>
+              <div className="card-sub">与 AI 助手、账单页同一数据源</div>
             </div>
           </div>
           <div className="recent">
             {data.recent_transactions.length === 0 && (
-              <p className="ledger-empty">记下第一笔后，就能在这里查看。</p>
+              <p className="card-sub">记下第一笔后，就能在这里查看。</p>
             )}
             {data.recent_transactions.slice(0, 5).map((txn) => (
               <div className="recent-row" key={txn.transaction_id}>
@@ -236,7 +246,19 @@ export function DashboardReport({ data }: { data: DashboardData }) {
 
         <section className="advice span-5">
           <div className="advice-head">
-            <div className="advice-title">预算提醒</div>
+            <div className="advice-title">
+              <i />
+              规则触发 · 预算监控
+            </div>
+            {lead?.progress.state === "over" ? (
+              <span className="badge red">超支</span>
+            ) : lead !== undefined ? (
+              <span className="badge amber">
+                {lead.progress.state === "full" ? "已用完" : "接近上限"}
+              </span>
+            ) : (
+              <span className="badge lime">{allocatedCount > 0 ? "正常" : "未设额度"}</span>
+            )}
           </div>
           {lead !== undefined ? (
             <>
@@ -248,6 +270,12 @@ export function DashboardReport({ data }: { data: DashboardData }) {
                     ? "，本月额度已用完。"
                     : `，本月还可用 ¥${ledgerCents(parseCents(lead.budget) - parseCents(lead.spent))}。`}
               </p>
+              {calm !== undefined && (
+                <p className="advice-sub">
+                  另一条规则：{calm.category}已使用 {calm.progress.label}，本月还有 ¥
+                  {ledgerCents(parseCents(calm.budget) - parseCents(calm.spent))} 可用，暂无需收紧。
+                </p>
+              )}
             </>
           ) : (
             <p className="advice-text">

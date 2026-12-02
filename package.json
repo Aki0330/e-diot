@@ -9,6 +9,9 @@
     "node": ">=22.18.0"
   },
   "scripts": {
+    "check": "pnpm format:check && pnpm showcase:check && pnpm build && pnpm typecheck && pnpm lint && pnpm test --maxWorkers=2",
+    "showcase:build": "node scripts/showcase.mjs",
+    "showcase:check": "node scripts/showcase.mjs --check",
     "build": "pnpm -r --if-present build",
     "typecheck": "pnpm -r --if-present typecheck",
     "lint": "eslint .",

@@ -12,7 +12,7 @@
         --lime: #c8f169;
         --lime-soft: rgba(200, 241, 105, 0.16);
         --muted: #5b6472;
-        --muted-2: #9aa3b2;
+        --muted-2: #626e80;
         --line: #e3e8ef;
         --mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
         --font:
@@ -24,8 +24,7 @@
         box-sizing: border-box;
       }
       html {
-        scroll-snap-type: y mandatory;
-        scroll-behavior: smooth;
+        scroll-snap-type: y proximity;
         background: var(--bg);
       }
       body {
@@ -42,13 +41,12 @@
 
       .slide {
         position: relative;
-        height: 100dvh;
-        min-height: 620px;
+        min-height: 100vh;
+        min-height: 100dvh;
+        padding: clamp(52px, 7vh, 82px) 0;
         scroll-snap-align: start;
-        scroll-snap-stop: always;
         display: flex;
         align-items: center;
-        overflow: hidden;
       }
       .slide.dark {
         background: var(--ink);
@@ -59,9 +57,8 @@
       }
 
       .inner {
-        width: min(1180px, 92vw);
+        width: min(1180px, calc(100% - 96px));
         margin: 0 auto;
-        max-height: 92dvh;
         display: flex;
         flex-direction: column;
         justify-content: center;
@@ -76,7 +73,7 @@
         color: var(--muted-2);
       }
       .dark .eyebrow {
-        color: rgba(255, 255, 255, 0.45);
+        color: rgba(255, 255, 255, 0.65);
       }
       h1,
       h2,
@@ -153,6 +150,9 @@
         grid-template-columns: repeat(3, minmax(0, 1fr));
         gap: 12px;
       }
+      .cards.two-col {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
       .card {
         background: var(--card);
         border: 1px solid var(--line);
@@ -167,13 +167,13 @@
       }
       .kicker {
         font-family: var(--mono);
-        font-size: 9px;
+        font-size: 10px;
         letter-spacing: 0.13em;
         color: var(--muted-2);
         text-transform: uppercase;
       }
       .dark .kicker {
-        color: rgba(255, 255, 255, 0.4);
+        color: rgba(255, 255, 255, 0.65);
       }
       .num {
         font-family: var(--mono);
@@ -182,7 +182,7 @@
       }
       .card p {
         margin-top: 6px;
-        font-size: clamp(12px, 1.1vw, 13.5px);
+        font-size: clamp(13px, 1.1vw, 15px);
         line-height: 1.65;
         color: var(--muted);
       }
@@ -242,7 +242,7 @@
       }
       .step p {
         margin-top: 4px;
-        font-size: 10.5px;
+        font-size: 12px;
         line-height: 1.5;
         color: var(--muted);
       }
@@ -286,6 +286,7 @@
         letter-spacing: 0.05em;
         padding: 3px 8px;
         border-radius: 999px;
+        white-space: nowrap;
       }
       .status::before {
         content: "";
@@ -346,19 +347,19 @@
         letter-spacing: 0.08em;
         color: var(--muted-2);
       }
-      .phase .goal {
+      .card .goal {
         margin-top: 2px;
-        font-size: 11px;
+        font-size: 12px;
         line-height: 1.5;
         color: var(--muted);
       }
-      .phase .goal b {
+      .card .goal b {
         color: var(--ink);
       }
       .mini-steps {
         margin: 5px 0 0;
         padding-left: 16px;
-        font-size: clamp(11.5px, 1.05vw, 12.5px);
+        font-size: clamp(12.5px, 1.05vw, 14px);
         line-height: 1.65;
         color: var(--muted);
       }
@@ -373,7 +374,7 @@
         color: var(--muted-2);
       }
       .dark .footnote {
-        color: rgba(255, 255, 255, 0.35);
+        color: rgba(255, 255, 255, 0.65);
       }
 
       .cta {
@@ -417,37 +418,73 @@
       }
       .dots {
         position: fixed;
-        right: 16px;
+        right: 8px;
         top: 50%;
         transform: translateY(-50%);
         display: flex;
         flex-direction: column;
-        gap: 6px;
         z-index: 50;
       }
       .dots button {
-        width: 7px;
-        height: 7px;
+        display: grid;
+        place-items: center;
+        width: 28px;
+        height: 26px;
         padding: 0;
         border: 0;
-        border-radius: 50%;
-        background: rgba(11, 18, 32, 0.18);
+        border-radius: 8px;
+        background: transparent;
         cursor: pointer;
-        transition: all 0.2s ease;
       }
-      .dots button.active {
+      .dots button::before {
+        content: "";
+        width: 7px;
+        height: 7px;
+        border-radius: 50%;
+        background: var(--muted-2);
+      }
+      .dots button[aria-current="page"]::before {
+        width: 11px;
+        height: 11px;
+        border: 1px solid #536d23;
         background: var(--lime);
-        transform: scale(1.5);
+      }
+      :focus-visible {
+        outline: 3px solid #6399d5;
+        outline-offset: 2px;
       }
       .counter {
         position: fixed;
-        right: 16px;
-        bottom: 14px;
+        right: max(14px, env(safe-area-inset-right));
+        bottom: max(10px, env(safe-area-inset-bottom));
+        display: flex;
+        align-items: center;
+        gap: 3px;
+        border: 1px solid var(--line);
+        border-radius: 999px;
+        color: var(--muted);
+        background: var(--card);
         font-family: var(--mono);
-        font-size: 9.5px;
+        font-size: 11px;
         letter-spacing: 0.1em;
-        color: var(--muted-2);
         z-index: 50;
+      }
+      .counter button {
+        width: 36px;
+        min-height: 34px;
+        border: 0;
+        border-radius: 999px;
+        color: var(--ink);
+        background: transparent;
+        font: 16px var(--font);
+        cursor: pointer;
+      }
+      .counter button:not(:disabled):hover {
+        background: var(--lime-soft);
+      }
+      .counter button:disabled {
+        opacity: 0.3;
+        cursor: default;
       }
       .counter b {
         color: var(--ink);
@@ -462,16 +499,39 @@
         color: var(--muted-2);
         z-index: 50;
       }
+      body.on-dark .hint {
+        color: rgba(255, 255, 255, 0.65);
+      }
 
-      @media (max-width: 900px) {
-        .two {
-          grid-template-columns: minmax(0, 1fr);
-          gap: 16px;
+      @media screen and (max-width: 900px) {
+        html {
+          scroll-snap-type: none;
         }
-        .phone-wrap {
+        .inner {
+          width: calc(100% - 48px);
+        }
+        .dots,
+        .hint {
           display: none;
         }
-        .cards {
+      }
+      @media screen and (max-width: 680px) {
+        .slide {
+          padding: 32px 0 68px;
+        }
+        .inner {
+          width: calc(100% - 32px);
+          gap: 16px;
+        }
+        .two {
+          grid-template-columns: minmax(0, 1fr);
+          gap: 24px;
+        }
+        .phone {
+          max-height: min(46vh, 380px);
+        }
+        .cards,
+        .cards.two-col {
           grid-template-columns: minmax(0, 1fr);
         }
         .steps {
@@ -480,33 +540,25 @@
         .step:not(:last-child)::after {
           display: none;
         }
-        .dots {
-          display: none;
-        }
-        .inner {
-          max-height: 94dvh;
-          gap: 12px;
-        }
-      }
-      @media (max-width: 560px) {
-        .inner {
-          width: 90vw;
-          max-height: 94dvh;
-          overflow: auto;
-          padding: 10px 0;
-        }
-        .hint {
-          display: none;
-        }
         table {
-          font-size: 10px;
+          font-size: 12px;
         }
         th,
         td {
-          padding: 6px 6px;
+          padding: 9px 4px;
+        }
+        th:first-child {
+          width: 4.5em;
+        }
+        .counter button {
+          min-width: 44px;
+          min-height: 44px;
         }
       }
-      @media (max-height: 700px) {
+      @media screen and (max-height: 700px) {
+        html {
+          scroll-snap-type: none;
+        }
         .inner {
           gap: 10px;
         }
@@ -520,17 +572,60 @@
           line-height: 1.55;
         }
       }
+      @media (prefers-reduced-motion: reduce) {
+        .progress > span {
+          transition: none;
+        }
+      }
+      @page {
+        size: A4 landscape;
+        margin: 0;
+      }
+      @media print {
+        html {
+          scroll-snap-type: none;
+          print-color-adjust: exact;
+          -webkit-print-color-adjust: exact;
+        }
+        .slide {
+          height: 209mm;
+          min-height: 0;
+          padding: 12mm 15mm;
+          break-inside: avoid;
+          break-after: page;
+        }
+        .slide:last-child {
+          break-after: auto;
+        }
+        .inner {
+          width: 100%;
+          gap: 4mm;
+        }
+        .phone {
+          max-height: 144mm;
+        }
+        .progress,
+        .dots,
+        .counter,
+        .hint {
+          display: none;
+        }
+      }
     </style>
   </head>
   <body>
-    <div class="progress"><span id="bar"></span></div>
+    <div class="progress" aria-hidden="true"><span id="bar"></span></div>
     <nav class="dots" id="dots" aria-label="页面导航"></nav>
-    <div class="counter"><b id="cur">01</b> / <span id="total">09</span></div>
+    <nav class="counter" aria-label="翻页">
+      <button type="button" id="prev" aria-label="上一页" title="上一页" disabled>←</button>
+      <span><b id="cur">01</b> / <span id="total">09</span></span>
+      <button type="button" id="next" aria-label="下一页" title="下一页">→</button>
+    </nav>
     <div class="hint">↑ ↓ / ← → 翻页</div>
 
     <main id="deck">
       <!-- 01 定位 -->
-      <section class="slide dark">
+      <section id="1" class="slide dark">
         <div class="inner two">
           <div>
             <p class="eyebrow">E-DIOT · 智账 · 产品汇报</p>
@@ -553,7 +648,7 @@
       </section>
 
       <!-- 02 核心定位 -->
-      <section class="slide">
+      <section id="2" class="slide">
         <div class="inner">
           <p class="eyebrow">01 / 核心定位</p>
           <h2>先把账记对，<br />再让记录有用。</h2>
@@ -584,7 +679,7 @@
       </section>
 
       <!-- 03 运作流程 -->
-      <section class="slide soft">
+      <section id="3" class="slide soft">
         <div class="inner">
           <p class="eyebrow">02 / 运作流程</p>
           <h2>一次记账，产生四次价值。</h2>
@@ -632,7 +727,7 @@
       </section>
 
       <!-- 04 已有能力 -->
-      <section class="slide">
+      <section id="4" class="slide">
         <div class="inner">
           <p class="eyebrow">03 / 已有能力</p>
           <h2>记账闭环已经跑通。</h2>
@@ -684,7 +779,7 @@
       </section>
 
       <!-- 05 规划目标 -->
-      <section class="slide soft">
+      <section id="5" class="slide soft">
         <div class="inner">
           <p class="eyebrow">04 / 规划目标</p>
           <h2>三步，把「记完有用」<br />做成壁垒。</h2>
@@ -715,7 +810,7 @@
       </section>
 
       <!-- 06 规划细化：知识库与数字人 -->
-      <section class="slide">
+      <section id="6" class="slide">
         <div class="inner">
           <p class="eyebrow">05 / 规划细化 · 知识库与数字人</p>
           <h2>让回答有出处，<br />让陪伴有形象。</h2>
@@ -756,7 +851,7 @@
       </section>
 
       <!-- 07 规划细化：情绪价值与消费建议 -->
-      <section class="slide soft">
+      <section id="7" class="slide soft">
         <div class="inner">
           <p class="eyebrow">06 / 规划细化 · 情绪价值与消费建议</p>
           <h2>不只回答「花了多少」，<br />还要回答「然后呢」。</h2>
@@ -801,7 +896,7 @@
       </section>
 
       <!-- 08 差异化 -->
-      <section class="slide">
+      <section id="8" class="slide">
         <div class="inner">
           <p class="eyebrow">07 / 差异化</p>
           <h2>为什么是 E-diot。</h2>
@@ -830,8 +925,8 @@
         </div>
       </section>
 
-      <!-- 07 结论 -->
-      <section class="slide dark">
+      <!-- 09 结论 -->
+      <section id="9" class="slide dark">
         <div class="inner">
           <p class="eyebrow">08 / 结论与下一步</p>
           <h2>定位成立，闭环已通，<br />下一仗是「洞察」。</h2>
@@ -858,7 +953,7 @@
             需要确认：① 优先级是否按「洞察 → 多维记录 → 知识库/数字人」推进；② 首批内测用户范围。
           </div>
           <div class="cta-row" style="margin-top: 6px">
-            <a class="cta" href="http://127.0.0.1:8000/m">查看 Demo</a>
+            <a class="cta" id="demo" href="/m">查看 Demo</a>
             <a class="cta ghost" href="https://github.com/Aki0330/e-diot">代码仓库</a>
           </div>
         </div>
@@ -870,45 +965,81 @@
       const dots = document.getElementById("dots");
       const bar = document.getElementById("bar");
       const cur = document.getElementById("cur");
+      const prev = document.getElementById("prev");
+      const next = document.getElementById("next");
+      let active = -1;
       document.getElementById("total").textContent = String(slides.length).padStart(2, "0");
-      slides.forEach((_, index) => {
+      slides.forEach((slide, index) => {
         const button = document.createElement("button");
         button.type = "button";
-        button.setAttribute("aria-label", `第 ${index + 1} 页`);
+        const topic = slide.querySelector(".eyebrow").textContent.replace(/^\d+\s*\/\s*/, "");
+        button.title = `第 ${index + 1} 页 · ${topic}`;
+        button.setAttribute("aria-label", button.title);
         button.addEventListener("click", () => go(index));
         dots.appendChild(button);
       });
       function go(index) {
-        slides[Math.max(0, Math.min(slides.length - 1, index))]?.scrollIntoView({
-          behavior: "smooth",
-        });
+        const target = slides[index];
+        if (!target) return;
+        if (location.hash === `#${target.id}`) target.scrollIntoView();
+        else location.hash = target.id;
       }
       function currentIndex() {
-        return Math.round(window.scrollY / window.innerHeight);
+        const middle = window.innerHeight / 2;
+        return Math.max(
+          0,
+          slides.findLastIndex((slide) => slide.getBoundingClientRect().top <= middle),
+        );
       }
       function update() {
         const index = currentIndex();
+        if (index === active) return;
+        active = index;
         cur.textContent = String(index + 1).padStart(2, "0");
         bar.style.width = `${((index + 1) / slides.length) * 100}%`;
-        [...dots.children].forEach((dot, i) => dot.classList.toggle("active", i === index));
+        [...dots.children].forEach((dot, i) => {
+          if (i === index) dot.setAttribute("aria-current", "page");
+          else dot.removeAttribute("aria-current");
+        });
+        prev.disabled = index === 0;
+        next.disabled = index === slides.length - 1;
+        document.body.classList.toggle("on-dark", slides[index].classList.contains("dark"));
       }
+      prev.addEventListener("click", () => go(currentIndex() - 1));
+      next.addEventListener("click", () => go(currentIndex() + 1));
       window.addEventListener("scroll", update, { passive: true });
       window.addEventListener("resize", update);
       window.addEventListener("keydown", (event) => {
-        if (["ArrowDown", "ArrowRight", "PageDown", " "].includes(event.key)) {
-          event.preventDefault();
-          go(currentIndex() + 1);
+        if (event.defaultPrevented || event.altKey || event.ctrlKey || event.metaKey) return;
+        if (event.key === " " && event.target.closest?.("button, a")) return;
+        const index = currentIndex();
+        let target;
+        if (event.key === "Home") target = 0;
+        else if (event.key === "End") target = slides.length - 1;
+        else if (event.key === "ArrowLeft") target = index - 1;
+        else if (event.key === "ArrowRight") target = index + 1;
+        else {
+          // Keep native vertical scrolling when the current slide is taller than the window.
+          if (slides[index].offsetHeight > window.innerHeight + 1) return;
+          if (
+            event.key === "ArrowUp" ||
+            event.key === "PageUp" ||
+            (event.key === " " && event.shiftKey)
+          )
+            target = index - 1;
+          else if (event.key === "ArrowDown" || event.key === "PageDown" || event.key === " ")
+            target = index + 1;
         }
-        if (["ArrowUp", "ArrowLeft", "PageUp"].includes(event.key)) {
-          event.preventDefault();
-          go(currentIndex() - 1);
-        }
-        if (event.key === "Home") go(0);
-        if (event.key === "End") go(slides.length - 1);
+        if (target === undefined) return;
+        event.preventDefault();
+        go(target);
       });
       update();
-      const initial = location.hash.match(/^#(\d+)$/);
-      if (initial) setTimeout(() => go(Number(initial[1]) - 1), 120);
+      if (location.protocol === "file:") {
+        const demo = document.getElementById("demo");
+        demo.href = "http://127.0.0.1:8000/m";
+        demo.textContent = "查看本地 Demo";
+      }
     </script>
   </body>
 </html>

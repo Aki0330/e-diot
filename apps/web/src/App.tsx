@@ -108,6 +108,7 @@ function AuthenticatedApp({ mobile, session }: { mobile: boolean; session: strin
 
 function DesktopApp({ user, logout }: { user: UserProfile; logout: () => void }) {
   const [tab, setTab] = useState<Tab>("chat");
+  const [sidebarCollapsed, setSidebarCollapsed] = useState(false);
   const [refreshKey, setRefreshKey] = useState(0);
 
   return (
@@ -115,13 +116,19 @@ function DesktopApp({ user, logout }: { user: UserProfile; logout: () => void })
       <Sidebar tab={tab} user={user} onNavigate={setTab} onLogout={logout} />
 
       <div className="app-main">
-        <Topbar onLogout={logout} />
+        <Topbar
+          tab={tab}
+          user={user}
+          sidebarCollapsed={sidebarCollapsed}
+          onToggleSidebar={() => setSidebarCollapsed((value) => !value)}
+          onLogout={logout}
+        />
 
         <main id="page-container" className={`page-container${tab === "chat" ? " chat-mode" : ""}`}>
           <div className="page-wrapper" style={{ display: tab === "chat" ? "block" : "none" }}>
             <ChatPage
               active={tab === "chat"}
-              sidebarCollapsed={false}
+              sidebarCollapsed={sidebarCollapsed}
               onDataChanged={() => setRefreshKey((value) => value + 1)}
             />
           </div>
@@ -150,11 +157,13 @@ function DesktopApp({ user, logout }: { user: UserProfile; logout: () => void })
             <button
               key={item.id}
               type="button"
-              className="nav-item"
               aria-current={tab === item.id ? "page" : undefined}
+              className={`nav-item${tab === item.id ? " active" : ""}`}
               onClick={() => setTab(item.id)}
             >
-              <span className={`ledger-icon icon-${item.id}`} aria-hidden="true" />
+              <span className="nav-icon" aria-hidden="true">
+                {item.icon}
+              </span>
               <span className="nav-label">{item.label}</span>
             </button>
           ))}

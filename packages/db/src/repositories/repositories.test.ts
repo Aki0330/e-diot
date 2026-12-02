@@ -16,10 +16,7 @@ import * as usersRepo from "./users.js";
  * 数据层集成测试：需要 `TEST_DATABASE_URL` 指向**已应用迁移的空库**。
  * 未设置时整组跳过，保证 `pnpm test` 在没跑数据库的机器上也全绿。
  *
- * 本地跑法：
- *   docker exec cyber-budget-postgres createdb -U postgres cyber_budget_it
- *   docker exec -i ... psql -f packages/db/migrations/0000_*.sql
- *   TEST_DATABASE_URL=postgresql://postgres:postgrespassword@localhost:5432/cyber_budget_it pnpm test
+ * 独立测试库的创建、完整迁移与复跑命令见 docs/acceptance-checklist.md 第三节。
  */
 const connectionString = process.env["TEST_DATABASE_URL"];
 const enabled = connectionString !== undefined && connectionString !== "";
