@@ -2549,3 +2549,16 @@
     bottom: calc(12px + env(safe-area-inset-bottom, 0px) + var(--keyboard-offset, 0px));
   }
 }
+
+.live2d-fallback {
+  position: absolute;
+  bottom: 0;
+  left: 50%;
+  width: min(68%, 420px);
+  max-height: 72%;
+  transform: translateX(-50%);
+  object-fit: contain;
+  object-position: bottom center;
+  opacity: 0.92;
+  pointer-events: none;
+}
