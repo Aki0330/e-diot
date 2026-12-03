@@ -36,11 +36,13 @@ export function Topbar({ tab, user, sidebarCollapsed, onToggleSidebar, onLogout 
         <span className="mobile-brand">
           <span className="logo-text">💸 e-diot</span>
         </span>
-        <div className="crumb">
-          <b>{meta.label}</b>
-          <span className="crumb-sep">/</span>
-          <span className="crumb-page">{meta.mono}</span>
-        </div>
+        {!chatActive && (
+          <div className="crumb">
+            <b>{meta.label}</b>
+            <span className="crumb-sep">/</span>
+            <span className="crumb-page">{meta.mono}</span>
+          </div>
+        )}
       </div>
 
       <div className="top-bar-right">
