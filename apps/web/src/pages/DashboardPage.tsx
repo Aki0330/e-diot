@@ -510,11 +510,7 @@ export function DashboardPage({ active, refreshKey, user, onNavigate }: Dashboar
               ← 上一周
             </button>
             {weekOffset < 0 && (
-              <button
-                type="button"
-                className="wn-btn"
-                onClick={() => setWeekOffset((o) => o + 1)}
-              >
+              <button type="button" className="wn-btn" onClick={() => setWeekOffset((o) => o + 1)}>
                 下一周 →
               </button>
             )}

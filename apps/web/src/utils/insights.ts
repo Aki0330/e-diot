@@ -54,11 +54,7 @@ function dayStart(offsetDays: number): Date {
   return date;
 }
 
-function expensesBetween(
-  txns: readonly TransactionDto[],
-  from: Date,
-  to: Date,
-): TransactionDto[] {
+function expensesBetween(txns: readonly TransactionDto[], from: Date, to: Date): TransactionDto[] {
   return txns.filter((txn) => {
     const date = new Date(txn.transaction_time);
     return isExpense(txn) && date >= from && date < to;
