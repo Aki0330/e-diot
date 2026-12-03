@@ -1634,3 +1634,130 @@
   gap: 6px;
   margin-top: 4px;
 }
+
+/* Chat companion: one dark Live2D stage anchors the rail, surrounding cards stay quiet. */
+.chat-avatar-card {
+  overflow: hidden;
+  border: 1px solid rgba(19, 43, 33, 0.16);
+  border-radius: var(--radius-lg);
+  background: linear-gradient(160deg, #14251d 0%, #0c1712 58%, #0a120e 100%);
+  color: #f4f7ee;
+}
+
+.chat-avatar-head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 13px 14px 10px;
+}
+
+.chat-avatar-head b {
+  display: block;
+  margin-top: 3px;
+  font-size: 16px;
+  letter-spacing: -0.02em;
+}
+
+.chat-avatar-kicker {
+  color: rgba(220, 241, 190, 0.62);
+  font-family: var(--mono);
+  font-size: 8.5px;
+  letter-spacing: 0.12em;
+}
+
+.chat-avatar-voice {
+  border: 1px solid rgba(220, 241, 190, 0.24);
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.06);
+  color: rgba(244, 247, 238, 0.74);
+  cursor: pointer;
+  font-size: 10px;
+  padding: 5px 9px;
+}
+
+.chat-avatar-voice.on {
+  border-color: rgba(200, 241, 105, 0.5);
+  background: rgba(200, 241, 105, 0.14);
+  color: #d8f89a;
+}
+
+.chat-avatar-stage {
+  position: relative;
+  height: 318px;
+  margin: 0 8px;
+  overflow: hidden;
+  border: 1px solid rgba(220, 241, 190, 0.12);
+  border-radius: 12px;
+  background:
+    radial-gradient(120% 80% at 50% 0%, rgba(200, 241, 105, 0.12), transparent 58%),
+    linear-gradient(180deg, #1a2b23 0%, #101d17 100%);
+}
+
+.live2d-stage {
+  position: absolute;
+  inset: 0;
+}
+
+.live2d-canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.live2d-stage-note {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  color: rgba(220, 241, 190, 0.62);
+  font-size: 11px;
+  text-align: center;
+}
+
+.live2d-stage-note span {
+  color: rgba(220, 241, 190, 0.38);
+  font-size: 10px;
+}
+
+.chat-avatar-state {
+  position: absolute;
+  left: 10px;
+  bottom: 10px;
+  border: 1px solid rgba(200, 241, 105, 0.28);
+  border-radius: 999px;
+  background: rgba(6, 15, 10, 0.72);
+  color: #d8f89a;
+  font-size: 10px;
+  padding: 4px 8px;
+  backdrop-filter: blur(6px);
+}
+
+.chat-avatar-state.thinking {
+  color: #f3d38a;
+  border-color: rgba(243, 211, 138, 0.3);
+}
+
+.chat-avatar-state.talking {
+  color: #f4f7ee;
+  border-color: rgba(244, 247, 238, 0.22);
+}
+
+.chat-avatar-caption {
+  margin: 0;
+  padding: 10px 14px 14px;
+  color: rgba(220, 241, 190, 0.58);
+  font-size: 10.5px;
+  line-height: 1.7;
+}
+
+.chat-avatar-card {
+  flex: none;
+}
+
+.chat-avatar-stage {
+  flex: none;
+}

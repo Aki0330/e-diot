@@ -3,6 +3,8 @@ import { useCallback, useEffect, useRef, useState, type KeyboardEvent } from "re
 import { api } from "../api/client.js";
 import type { ChatResponse, CitationItem, ChatSessionDetail, SessionItem } from "../api/types.js";
 import { useToast } from "../components/Toast.js";
+import { useSpeech } from "../hooks/useSpeech.js";
+import { Live2DStage, type Live2DStatus } from "../live2d/Live2DStage.js";
 import { INTENT_LABELS, formatContent } from "../utils/format.js";
 
 const CATEGORY_LABELS: Record<string, string> = {
@@ -21,6 +23,12 @@ const SUGGESTIONS = [
   "还剩多少预算",
   "帮我看看最近的账单",
 ];
+
+const AVATAR_STATUS_LABEL: Record<Live2DStatus, string> = {
+  idle: "待机",
+  thinking: "思考中",
+  talking: "说话中",
+};
 
 interface ChatMessage {
   readonly role: "user" | "assistant";
@@ -129,8 +137,16 @@ export function ChatPage({ active, onDataChanged }: ChatPageProps) {
   const [sending, setSending] = useState(false);
   const [sessionsOpen, setSessionsOpen] = useState(false);
   const [feedbackDone, setFeedbackDone] = useState<Record<number, string>>({});
+  const [ttsOn, setTtsOn] = useState(true);
+
+  const { speaking, speak, stop } = useSpeech();
+  const avatarStatus: Live2DStatus = speaking ? "talking" : sending ? "thinking" : "idle";
 
   const messagesRef = useRef<HTMLDivElement>(null);
+
+  useEffect(() => {
+    if (!active) stop();
+  }, [active, stop]);
 
   const loadSessions = useCallback(async (): Promise<void> => {
     try {
@@ -155,6 +171,7 @@ export function ChatPage({ active, onDataChanged }: ChatPageProps) {
     const message = raw.trim();
     if (message === "" || sending) return;
 
+    stop();
     setInput("");
     setSending(true);
     setMessages((prev) => [...prev, { role: "user", content: message }]);
@@ -173,6 +190,7 @@ export function ChatPage({ active, onDataChanged }: ChatPageProps) {
         },
       ]);
       await loadSessions();
+      if (ttsOn && data.response.trim() !== "") void speak(data.response);
       if (/花了|赚了|买了|预算|分配/.test(message)) onDataChanged();
     } catch (error) {
       setMessages((prev) => [
@@ -189,6 +207,7 @@ export function ChatPage({ active, onDataChanged }: ChatPageProps) {
 
   const switchSession = async (sessionId: string): Promise<void> => {
     if (sessionId === currentSessionId) return;
+    stop();
     setCurrentSessionId(sessionId);
     setMessages([]);
     try {
@@ -210,6 +229,7 @@ export function ChatPage({ active, onDataChanged }: ChatPageProps) {
   };
 
   const newSession = (): void => {
+    stop();
     setCurrentSessionId(null);
     setMessages([]);
     void loadSessions();
@@ -427,6 +447,34 @@ export function ChatPage({ active, onDataChanged }: ChatPageProps) {
         </section>
 
         <aside className="chat-rail">
+          <div className="chat-avatar-card">
+            <div className="chat-avatar-head">
+              <div>
+                <span className="chat-avatar-kicker">E-DIOT · COMPANION</span>
+                <b>小账</b>
+              </div>
+              <button
+                type="button"
+                className={`chat-avatar-voice${ttsOn ? " on" : ""}`}
+                onClick={() => {
+                  setTtsOn((value) => !value);
+                  if (ttsOn) stop();
+                }}
+              >
+                {ttsOn ? "语音开" : "语音关"}
+              </button>
+            </div>
+            <div className="chat-avatar-stage">
+              <Live2DStage status={avatarStatus} />
+              <span className={`chat-avatar-state ${avatarStatus}`}>
+                {AVATAR_STATUS_LABEL[avatarStatus]}
+              </span>
+            </div>
+            <p className="chat-avatar-caption">
+              她被叫「小账」。说一句，她记下来；问她这个月花在哪，她会看着你答。
+            </p>
+          </div>
+
           <div className="rail-card">
             <div className="rail-title">会话 / SESSIONS</div>
             <div className="rail-sessions">
