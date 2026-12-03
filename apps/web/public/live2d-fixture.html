@@ -68,6 +68,19 @@
         color: var(--muted);
         font-size: 11px;
       }
+      .head-right {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+      }
+      .model-select {
+        background: rgba(255, 255, 255, 0.06);
+        color: #fff;
+        border: 1px solid var(--line);
+        border-radius: 8px;
+        padding: 6px 8px;
+        font-size: 11px;
+      }
       .status {
         font-family: ui-monospace, Menlo, Consolas, monospace;
         font-size: 10px;
@@ -202,11 +215,17 @@
       <div class="brand">
         <span class="mark">🐋</span>
         <div>
-          <h1>Live2D Fixture · Arch-chan</h1>
-          <p>CC0 1.0 · pixi-live2d-display · Cubism Core</p>
+          <h1 id="fixtureTitle">Live2D Fixture</h1>
+          <p>Live2D 渲染 / 状态 / 口型参数验证</p>
         </div>
       </div>
-      <span class="status" id="status">LOADING</span>
+      <div class="head-right">
+        <select id="modelSelect" class="model-select" aria-label="选择模型">
+          <option value="arch">Arch-chan · CC0</option>
+          <option value="whale">鲸鱼娘 · 非商用</option>
+        </select>
+        <span class="status" id="status">LOADING</span>
+      </div>
     </header>
 
     <main>
@@ -230,7 +249,7 @@
           <input id="mouth" type="range" min="0" max="1" step="0.01" value="0" />
           <div class="small">mouth = <span id="mouthValue">0.00</span></div>
         </section>
-        <section class="panel">
+        <section class="panel" id="expressionPanel">
           <h2>表情</h2>
           <p>模型自带 Mouse 表情，用于验证 expression 接口。</p>
           <div class="row">
@@ -245,7 +264,7 @@
       </aside>
     </main>
 
-    <footer>
+    <footer id="credit">
       模型：Arch-chan by RavioliMavioli，<a
         href="https://github.com/Speykious/arch-chan"
         target="_blank"
@@ -266,6 +285,34 @@
       const infoEl = document.getElementById("info");
       const mouthInput = document.getElementById("mouth");
       const mouthValue = document.getElementById("mouthValue");
+
+      const MODELS = {
+        arch: {
+          name: "Arch-chan · CC0",
+          url: "/live2d/arch-chan/arch-chan.model3.json",
+          expression: "Mouse",
+          credit:
+            '模型：Arch-chan by RavioliMavioli，<a href="https://github.com/Speykious/arch-chan" target="_blank" rel="noreferrer">Speykious/arch-chan</a>，CC0 1.0。',
+        },
+        whale: {
+          name: "鲸鱼娘 · 非商用",
+          url: "/live2d/whale-girl/c_0120.model3.json",
+          expression: null,
+          credit:
+            '模型：鲸鱼娘（上善无形 / ZipZipPipe / 氵六青），<a href="https://github.com/Andersen216/dsh-whale-girl-live2d" target="_blank" rel="noreferrer">dsh-whale-girl-live2d</a>，<b>CC BY-NC-SA 4.0 · 仅非商用</b>。',
+        },
+      };
+      const modelKey =
+        new URLSearchParams(location.search).get("model") === "whale" ? "whale" : "arch";
+      const modelConfig = MODELS[modelKey];
+
+      document.getElementById("modelSelect").value = modelKey;
+      document.getElementById("fixtureTitle").textContent = `Live2D Fixture · ${modelConfig.name}`;
+      document.getElementById("credit").innerHTML =
+        `${modelConfig.credit} 运行时：pixi.js（MIT）、pixi-live2d-display（MIT）、Live2D Cubism Core（Live2D SDK 许可）。`;
+      if (modelConfig.expression === null) {
+        document.getElementById("expressionPanel").style.display = "none";
+      }
 
       let app;
       let model;
@@ -318,9 +365,16 @@
           });
           stage.appendChild(app.view);
 
-          model = await PIXI.live2d.Live2DModel.from("/live2d/arch-chan/arch-chan.model3.json");
+          model = await PIXI.live2d.Live2DModel.from(modelConfig.url);
           model.anchor.set(0.5, 0.5);
           app.stage.addChild(model);
+          if (modelKey === "whale") {
+            try {
+              await model.motion("idle");
+            } catch {
+              // 没有 idle motion 时继续用手动参数
+            }
+          }
 
           loadingEl.style.display = "none";
           statusEl.textContent = "IDLE";
@@ -362,10 +416,14 @@
         setParam("ParamMouthOpenY", mouth);
       });
       document.getElementById("expression").addEventListener("click", () => {
-        model?.expression("Mouse");
+        if (modelConfig.expression !== null) model?.expression(modelConfig.expression);
       });
       document.getElementById("resetExpression").addEventListener("click", () => {
         model?.internalModel.motionManager.expressionManager?.resetExpression();
+      });
+      document.getElementById("modelSelect").addEventListener("change", (event) => {
+        const next = event.target.value;
+        location.search = `?model=${next}`;
       });
       window.addEventListener("resize", resize);
       boot();

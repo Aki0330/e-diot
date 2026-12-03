@@ -25,3 +25,8 @@ __pycache__/
 .DS_Store
 Thumbs.db
 .pnpm-store/
+
+# 本地 TTS 模型与 Piper venv
+tools/models/
+__pycache__/
+*.pyc

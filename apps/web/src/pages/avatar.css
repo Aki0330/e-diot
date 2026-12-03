@@ -392,3 +392,19 @@
     font-size: 20px;
   }
 }
+
+/* 简单口型开合：talking 时嘴巴上下缩放，不做真实音频驱动 */
+.avatar-stage.talking .avatar-mouth {
+  animation: avatar-mouth-talk 0.24s infinite alternate;
+  transform-origin: 180px 232px;
+}
+
+@keyframes avatar-mouth-talk {
+  from {
+    transform: scaleY(1);
+  }
+
+  to {
+    transform: scaleY(2.2);
+  }
+}

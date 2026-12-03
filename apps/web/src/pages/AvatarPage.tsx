@@ -1,6 +1,7 @@
-import { useEffect, useRef, useState } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
 
 import { api } from "../api/client.js";
+import { synthesizeSpeech } from "../api/tts.js";
 import type { CitationItem } from "../api/types.js";
 import "./avatar.css";
 
@@ -23,9 +24,9 @@ const QUICK_PROMPTS = ["今天午饭花了 38", "这个月还剩多少预算", "
 /**
  * 数字人原型页。
  *
- * 现在接的是「浏览器语音 + 现有 /api/v1/chat」：
+ * 现在接的是「本地 Piper TTS + 现有 /api/v1/chat」：
  * - 对话：走我们的记账 Agent，预算 / 记忆 / 知识库引用都能回来；
- * - 语音：先用 Web Speech API，后续换成 Edge/Azure TTS；
+ * - 语音：优先请求 services/tts（Piper），失败回退 Web Speech；
  * - 形象：SVG 占位，后续把 <AvatarFigure> 换成 Live2D / VRM 渲染层即可。
  */
 export function AvatarPage({ active }: { readonly active: boolean }) {
@@ -37,27 +38,51 @@ export function AvatarPage({ active }: { readonly active: boolean }) {
   const [error, setError] = useState("");
   const sessionRef = useRef<string | null>(null);
   const listRef = useRef<HTMLDivElement | null>(null);
+  const audioRef = useRef<HTMLAudioElement | null>(null);
+  const audioUrlRef = useRef<string | null>(null);
+  const speechTimerRef = useRef<number | null>(null);
 
   const speakingRef = useRef(false);
 
+  const stopSpeech = useCallback((): void => {
+    if (audioRef.current !== null) {
+      audioRef.current.pause();
+      audioRef.current = null;
+    }
+    if (audioUrlRef.current !== null) {
+      URL.revokeObjectURL(audioUrlRef.current);
+      audioUrlRef.current = null;
+    }
+    if (speechTimerRef.current !== null) {
+      window.clearTimeout(speechTimerRef.current);
+      speechTimerRef.current = null;
+    }
+    window.speechSynthesis?.cancel();
+    speakingRef.current = false;
+  }, []);
+
   useEffect(() => {
-    if (!active && typeof window !== "undefined") {
-      window.speechSynthesis?.cancel();
-      speakingRef.current = false;
+    if (!active) {
+      stopSpeech();
       setStatus("idle");
     }
-  }, [active]);
+  }, [active, stopSpeech]);
 
   useEffect(() => {
     listRef.current?.scrollTo({ top: listRef.current.scrollHeight, behavior: "smooth" });
   }, [turns, busy]);
 
-  function speak(text: string): void {
+  useEffect(() => () => stopSpeech(), [stopSpeech]);
+
+  function speakWithBrowser(text: string): void {
     const synth: SpeechSynthesis | undefined =
       typeof window === "undefined" ? undefined : window.speechSynthesis;
     if (synth === undefined) {
       setStatus("talking");
-      globalThis.setTimeout(() => setStatus("idle"), Math.min(6000, 800 + text.length * 90));
+      speechTimerRef.current = window.setTimeout(
+        () => setStatus("idle"),
+        Math.min(6000, 800 + text.length * 90),
+      );
       return;
     }
     synth.cancel();
@@ -83,6 +108,34 @@ export function AvatarPage({ active }: { readonly active: boolean }) {
     synth.speak(utterance);
   }
 
+  async function speak(text: string): Promise<void> {
+    stopSpeech();
+    setStatus("talking");
+    try {
+      const blob = await synthesizeSpeech(text);
+      const url = URL.createObjectURL(blob);
+      audioUrlRef.current = url;
+      const audio = new Audio(url);
+      audioRef.current = audio;
+      speakingRef.current = true;
+      const finish = (): void => {
+        if (audioRef.current === audio) audioRef.current = null;
+        if (audioUrlRef.current === url) {
+          URL.revokeObjectURL(url);
+          audioUrlRef.current = null;
+        }
+        speakingRef.current = false;
+        setStatus("idle");
+      };
+      audio.onended = finish;
+      audio.onerror = finish;
+      await audio.play();
+    } catch {
+      // TTS sidecar 不可用时回退浏览器语音，不阻塞对话
+      speakWithBrowser(text);
+    }
+  }
+
   async function send(text: string): Promise<void> {
     const message = text.trim();
     if (message === "" || busy) return;
@@ -99,7 +152,7 @@ export function AvatarPage({ active }: { readonly active: boolean }) {
         { role: "assistant", text: reply.response, citations: reply.citations },
       ]);
       setBusy(false);
-      if (ttsOn) speak(reply.response);
+      if (ttsOn) void speak(reply.response);
       else setStatus("idle");
     } catch (err) {
       setBusy(false);
@@ -124,7 +177,10 @@ export function AvatarPage({ active }: { readonly active: boolean }) {
             className={`avatar-tts${ttsOn ? " on" : ""}`}
             onClick={() => {
               setTtsOn((value) => !value);
-              if (ttsOn) window.speechSynthesis?.cancel();
+              if (ttsOn) {
+                stopSpeech();
+                setStatus("idle");
+              }
             }}
           >
             {ttsOn ? "🔊 语音开" : "🔇 语音关"}
@@ -200,7 +256,7 @@ export function AvatarPage({ active }: { readonly active: boolean }) {
             </button>
           </form>
           <p className="avatar-footnote">
-            语音先用浏览器 Web Speech；形象渲染层预留了 Live2D / VRM 接口。
+            语音优先走本地 Piper TTS；不可用时回退浏览器语音。形象渲染层预留了 Live2D / VRM 接口。
           </p>
         </section>
       </div>

@@ -29,6 +29,7 @@
     "kb:search": "pnpm --filter @cyberbudget/knowledge kb:search",
     "kb:eval": "pnpm --filter @cyberbudget/knowledge kb:eval",
     "dev:inference": "node scripts/start-inference.mjs",
+    "dev:tts": "node scripts/start-tts.mjs",
     "start": "pnpm --filter @cyberbudget/api start"
   },
   "devDependencies": {

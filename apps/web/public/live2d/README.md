@@ -9,6 +9,14 @@
 - 许可：**CC0 1.0 Universal**（见 `arch-chan/LICENSE-CC0.md`）
 - 包含：`moc3`、texture、physics、cdi3、Mouse 表情、model3.json
 
+### 鲸鱼娘（非商用展示）
+
+- 仓库：[Andersen216/dsh-whale-girl-live2d](https://github.com/Andersen216/dsh-whale-girl-live2d)
+- 许可：**CC BY-NC-SA 4.0**，仅非商用；署名：上善无形 / ZipZipPipe / 氵六青
+- 包含：`moc3`、双 texture、physics、cdi3、8 个 motion、表情与 model3.json
+- 预览：`/live2d-fixture.html?model=whale`
+- 不要用于商业发布；模型文件与 `PROVENANCE.md` 一起保留。
+
 ## 运行时
 
 | 文件                             | 来源                           | 许可                   |
@@ -24,6 +32,7 @@
 ```bash
 pnpm --filter @cyberbudget/web build
 # 打开 http://127.0.0.1:8000/live2d-fixture.html
+# 鲸鱼娘：http://127.0.0.1:8000/live2d-fixture.html?model=whale
 ```
 
 ## 已知边界
