@@ -421,7 +421,7 @@ export function ChatPage({ active, onDataChanged }: ChatPageProps) {
   return (
     <div className="page chat-immersive-page">
       <div className="chat-immersive">
-        <div className="chat-stage-shell">
+        <div className={`chat-stage-shell${inputOpen ? " input-open" : ""}`}>
           <Live2DStage model={model} status={avatarStatus} />
 
           <div className="chat-topbar">
