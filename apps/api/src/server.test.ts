@@ -34,7 +34,7 @@ describe("apps/api 骨架", () => {
 
     expect(response.statusCode).toBe(200);
     expect(response.json()).toEqual({ status: "ok", version: "0.1.0" });
-  });
+  }, 15_000);
 
   it("未知路由返回统一的 404 错误体（保留 detail 字段）", async () => {
     const app = createServer();

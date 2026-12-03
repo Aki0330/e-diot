@@ -1,11 +1,11 @@
-import { isAbsolute } from "node:path";
+import { isAbsolute, resolve } from "node:path";
 
 import { describe, expect, it } from "vitest";
 
 import { parseConfig } from "./config.js";
 import { ConfigError, type ConfigIssue } from "./errors.js";
 
-const REPO_ROOT = "C:/repo";
+const REPO_ROOT = resolve(process.platform === "win32" ? "C:/repo" : "/repo");
 
 function expectConfigError(env: NodeJS.ProcessEnv): readonly ConfigIssue[] {
   try {
@@ -107,7 +107,9 @@ describe("parseConfig", () => {
     const config = parseConfig({ JWT_SECRET_KEY: "s" }, { repoRoot: REPO_ROOT });
 
     expect(isAbsolute(config.server.staticDir)).toBe(true);
-    expect(config.server.staticDir.replaceAll("\\", "/")).toBe("C:/repo/apps/web/dist");
+    expect(config.server.staticDir.replaceAll("\\", "/")).toBe(
+      resolve(REPO_ROOT, "apps/web/dist").replaceAll("\\", "/"),
+    );
   });
 
   it("布尔值兼容旧 _as_bool 语义（true/1/yes）", () => {
