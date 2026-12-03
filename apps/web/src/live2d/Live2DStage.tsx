@@ -108,15 +108,18 @@ export function Live2DStage({
   const zoomRef = useRef(1);
   const fitRef = useRef<(() => void) | null>(null);
   const [phase, setPhase] = useState<"loading" | "ready" | "error">("loading");
+  const [reloadKey, setReloadKey] = useState(0);
 
   useEffect(() => {
     statusRef.current = status;
   }, [status]);
 
   useEffect(() => {
+    if (!active) return;
     let disposed = false;
     let app: PixiAppLike | null = null;
     let observer: ResizeObserver | null = null;
+    let handleContextLost: ((event: Event) => void) | null = null;
     const host = hostRef.current;
     if (host === null) return;
 
@@ -141,6 +144,15 @@ export function Live2DStage({
         });
         app.view.className = "live2d-canvas";
         host.appendChild(app.view);
+
+        // 隐藏/GPU 回收可能丢上下文；丢掉旧 canvas，下一次 effect 重新创建。
+        handleContextLost = (event: Event): void => {
+          event.preventDefault();
+          if (disposed) return;
+          disposed = true;
+          setReloadKey((value) => value + 1);
+        };
+        app.view.addEventListener("webglcontextlost", handleContextLost);
 
         const modelInstance = await pixi.live2d.Live2DModel.from(MODEL_URLS[model]);
         if (disposed) {
@@ -212,10 +224,13 @@ export function Live2DStage({
       observer?.disconnect();
       fitRef.current = null;
       modelRef.current = null;
+      if (handleContextLost !== null) {
+        app?.view.removeEventListener("webglcontextlost", handleContextLost);
+      }
       app?.destroy(true, { children: true });
       host.replaceChildren();
     };
-  }, [model]);
+  }, [active, model, reloadKey]);
 
   useEffect(() => {
     if (!active) return;
@@ -236,10 +251,13 @@ export function Live2DStage({
         </div>
       )}
       {phase === "error" && (
-        <div className="live2d-stage-note" role="status">
-          形象暂时不可用
-          <span>文字对话不受影响</span>
-        </div>
+        <>
+          <img className="live2d-fallback" src="/live2d/arch-chan/avatar.png" alt="小账静态形象" />
+          <div className="live2d-stage-note" role="status">
+            动态形象暂时不可用
+            <span>文字对话不受影响</span>
+          </div>
+        </>
       )}
     </div>
   );
