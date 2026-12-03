@@ -3,6 +3,7 @@ import { useCallback, useEffect, useRef, useState, type KeyboardEvent } from "re
 import { api } from "../api/client.js";
 import type { ChatResponse, CitationItem, ChatSessionDetail, SessionItem } from "../api/types.js";
 import { useToast } from "../components/Toast.js";
+import { useMediaQuery } from "../hooks/useMediaQuery.js";
 import { useSpeech } from "../hooks/useSpeech.js";
 import { Live2DStage, type Live2DStatus } from "../live2d/Live2DStage.js";
 import { INTENT_LABELS, formatContent } from "../utils/format.js";
@@ -138,9 +139,16 @@ export function ChatPage({ active, onDataChanged }: ChatPageProps) {
   const [sessionsOpen, setSessionsOpen] = useState(false);
   const [feedbackDone, setFeedbackDone] = useState<Record<number, string>>({});
   const [ttsOn, setTtsOn] = useState(true);
+  const [companionOpen, setCompanionOpen] = useState(false);
+  const isMobile = useMediaQuery("(max-width: 1099px)");
 
   const { speaking, speak, stop } = useSpeech();
   const avatarStatus: Live2DStatus = speaking ? "talking" : sending ? "thinking" : "idle";
+
+  const toggleTts = (): void => {
+    setTtsOn((value) => !value);
+    if (ttsOn) stop();
+  };
 
   const messagesRef = useRef<HTMLDivElement>(null);
 
@@ -301,6 +309,20 @@ export function ChatPage({ active, onDataChanged }: ChatPageProps) {
             <span className="badge ink tiny">
               {currentSessionId === null ? "新会话" : "会话中"}
             </span>
+            {isMobile && (
+              <button
+                type="button"
+                className="chat-companion-pill"
+                onClick={() => setCompanionOpen(true)}
+                aria-label="打开小账"
+              >
+                <img src="/live2d/arch-chan/avatar.png" alt="" />
+                <span>
+                  <b>小账</b>
+                  <small>{AVATAR_STATUS_LABEL[avatarStatus]}</small>
+                </span>
+              </button>
+            )}
             <div className="chat-panel-actions">
               <button
                 className="memory-btn chat-sessions-btn"
@@ -447,33 +469,32 @@ export function ChatPage({ active, onDataChanged }: ChatPageProps) {
         </section>
 
         <aside className="chat-rail">
-          <div className="chat-avatar-card">
-            <div className="chat-avatar-head">
-              <div>
-                <span className="chat-avatar-kicker">E-DIOT · COMPANION</span>
-                <b>小账</b>
+          {!isMobile && (
+            <div className="chat-avatar-card">
+              <div className="chat-avatar-head">
+                <div>
+                  <span className="chat-avatar-kicker">E-DIOT · COMPANION</span>
+                  <b>小账</b>
+                </div>
+                <button
+                  type="button"
+                  className={`chat-avatar-voice${ttsOn ? " on" : ""}`}
+                  onClick={toggleTts}
+                >
+                  {ttsOn ? "语音开" : "语音关"}
+                </button>
               </div>
-              <button
-                type="button"
-                className={`chat-avatar-voice${ttsOn ? " on" : ""}`}
-                onClick={() => {
-                  setTtsOn((value) => !value);
-                  if (ttsOn) stop();
-                }}
-              >
-                {ttsOn ? "语音开" : "语音关"}
-              </button>
+              <div className="chat-avatar-stage">
+                <Live2DStage status={avatarStatus} />
+                <span className={`chat-avatar-state ${avatarStatus}`}>
+                  {AVATAR_STATUS_LABEL[avatarStatus]}
+                </span>
+              </div>
+              <p className="chat-avatar-caption">
+                她被叫「小账」。说一句，她记下来；问她这个月花在哪，她会看着你答。
+              </p>
             </div>
-            <div className="chat-avatar-stage">
-              <Live2DStage status={avatarStatus} />
-              <span className={`chat-avatar-state ${avatarStatus}`}>
-                {AVATAR_STATUS_LABEL[avatarStatus]}
-              </span>
-            </div>
-            <p className="chat-avatar-caption">
-              她被叫「小账」。说一句，她记下来；问她这个月花在哪，她会看着你答。
-            </p>
-          </div>
+          )}
 
           <div className="rail-card">
             <div className="rail-title">会话 / SESSIONS</div>
@@ -523,6 +544,49 @@ export function ChatPage({ active, onDataChanged }: ChatPageProps) {
             </div>
           </div>
         </aside>
+
+        {isMobile && companionOpen && (
+          <div className="chat-avatar-sheet-mask" onClick={() => setCompanionOpen(false)}>
+            <section
+              className="chat-avatar-sheet"
+              role="dialog"
+              aria-modal="true"
+              aria-label="小账"
+              onClick={(event) => event.stopPropagation()}
+            >
+              <div className="chat-avatar-sheet-grab" />
+              <div className="chat-avatar-sheet-head">
+                <div>
+                  <span className="chat-avatar-kicker">E-DIOT · COMPANION</span>
+                  <b>小账</b>
+                </div>
+                <button
+                  type="button"
+                  className="memory-btn"
+                  onClick={() => setCompanionOpen(false)}
+                >
+                  关闭
+                </button>
+              </div>
+              <div className="chat-avatar-sheet-stage">
+                <Live2DStage status={avatarStatus} />
+                <span className={`chat-avatar-state ${avatarStatus}`}>
+                  {AVATAR_STATUS_LABEL[avatarStatus]}
+                </span>
+              </div>
+              <div className="chat-avatar-sheet-foot">
+                <p>说一句，她记下来；问她这个月花在哪，她会看着你答。</p>
+                <button
+                  type="button"
+                  className={`chat-avatar-voice${ttsOn ? " on" : ""}`}
+                  onClick={toggleTts}
+                >
+                  {ttsOn ? "语音开" : "语音关"}
+                </button>
+              </div>
+            </section>
+          </div>
+        )}
 
         {sessionsOpen && (
           <div className="session-drawer-mask" onClick={() => setSessionsOpen(false)}>

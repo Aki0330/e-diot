@@ -1761,3 +1761,159 @@
 .chat-avatar-stage {
   flex: none;
 }
+
+/* Mobile companion: a visible face pill opens a full Live2D sheet. */
+.chat-companion-pill {
+  display: inline-flex;
+  min-width: 0;
+  align-items: center;
+  gap: 7px;
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  background: var(--bg);
+  color: var(--ink);
+  cursor: pointer;
+  padding: 3px 9px 3px 3px;
+  text-align: left;
+}
+
+.chat-companion-pill img {
+  width: 28px;
+  height: 28px;
+  border-radius: 999px;
+  object-fit: cover;
+  background: #14251d;
+}
+
+.chat-companion-pill span {
+  display: flex;
+  min-width: 0;
+  flex-direction: column;
+  line-height: 1.1;
+}
+
+.chat-companion-pill b {
+  font-size: 11px;
+}
+
+.chat-companion-pill small {
+  color: var(--text-muted);
+  font-size: 9px;
+}
+
+.chat-avatar-sheet-mask {
+  position: fixed;
+  z-index: 90;
+  inset: 0;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  background: rgba(8, 16, 12, 0.46);
+  backdrop-filter: blur(4px);
+}
+
+.chat-avatar-sheet {
+  display: flex;
+  width: min(100%, 520px);
+  max-height: 88dvh;
+  flex-direction: column;
+  padding: 8px 14px calc(14px + env(safe-area-inset-bottom));
+  border-radius: 22px 22px 0 0;
+  background: var(--card);
+  box-shadow: 0 -24px 60px -30px rgba(8, 16, 12, 0.55);
+  animation: chat-avatar-sheet-in 180ms ease-out;
+}
+
+@keyframes chat-avatar-sheet-in {
+  from {
+    transform: translateY(18px);
+    opacity: 0;
+  }
+
+  to {
+    transform: translateY(0);
+    opacity: 1;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .chat-avatar-sheet {
+    animation: none;
+  }
+}
+
+.chat-avatar-sheet-grab {
+  width: 34px;
+  height: 3px;
+  margin: 2px auto 10px;
+  border-radius: 999px;
+  background: var(--border);
+}
+
+.chat-avatar-sheet-head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 0 2px 9px;
+}
+
+.chat-avatar-sheet-head b {
+  display: block;
+  margin-top: 3px;
+  font-size: 18px;
+  letter-spacing: -0.02em;
+}
+
+.chat-avatar-sheet .chat-avatar-kicker {
+  color: var(--text-muted);
+}
+
+.chat-avatar-sheet-stage {
+  position: relative;
+  height: min(46dvh, 390px);
+  min-height: 260px;
+  overflow: hidden;
+  border-radius: 14px;
+  background:
+    radial-gradient(120% 80% at 50% 0%, rgba(200, 241, 105, 0.14), transparent 58%),
+    linear-gradient(180deg, #1a2b23 0%, #101d17 100%);
+}
+
+.chat-avatar-sheet-foot {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 11px 2px 0;
+}
+
+.chat-avatar-sheet-foot p {
+  margin: 0;
+  color: var(--text-secondary);
+  font-size: 10.5px;
+  line-height: 1.65;
+}
+
+.chat-avatar-sheet-foot .chat-avatar-voice {
+  flex: none;
+  border-color: var(--border);
+  background: var(--bg);
+  color: var(--text-secondary);
+}
+
+.chat-avatar-sheet-foot .chat-avatar-voice.on {
+  border-color: var(--accent);
+  background: var(--primary-soft);
+  color: var(--accent-deep);
+}
+
+@media (max-width: 720px) {
+  .chat-panel-head > .badge {
+    display: none;
+  }
+
+  .chat-panel-actions .badge {
+    display: none;
+  }
+}
