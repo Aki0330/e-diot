@@ -1,0 +1,375 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="2400" height="1840" viewBox="0 0 2400 1840">
+<defs>
+  <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+    <path d="M 0 0 L 10 5 L 0 10 z" fill="#173B2A"/>
+  </marker>
+  <marker id="arrow-muted" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+    <path d="M 0 0 L 10 5 L 0 10 z" fill="#66756A"/>
+  </marker>
+  <marker id="arrow-lime" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+    <path d="M 0 0 L 10 5 L 0 10 z" fill="#4F7A1A"/>
+  </marker>
+  <linearGradient id="hero" x1="0" y1="0" x2="1" y2="1">
+    <stop offset="0%" stop-color="#F7F9F2"/>
+    <stop offset="58%" stop-color="#F2F7EA"/>
+    <stop offset="100%" stop-color="#EDF4E3"/>
+  </linearGradient>
+</defs>
+<rect width="2400" height="1840" fill="url(#hero)"/>
+<circle cx="2090" cy="110" r="300" fill="#C8F169" opacity="0.12"/>
+<circle cx="2100" cy="110" r="190" fill="#C8F169" opacity="0.10"/>
+<text x="72" y="76" font-family="Microsoft YaHei, Noto Sans SC, Segoe UI, sans-serif" font-size="42" fill="#13231A" font-weight="800" text-anchor="start" opacity="1">e-diot 智能记账</text>
+<text x="74" y="108" font-family="Cascadia Mono, SFMono-Regular, Consolas, monospace" font-size="15" fill="#66756A" font-weight="400" text-anchor="start" opacity="1" letter-spacing="0.6">技术架构与使用流程  /  PRODUCT ARCHITECTURE + USER JOURNEY</text>
+<text x="2328" y="70" font-family="Cascadia Mono, SFMono-Regular, Consolas, monospace" font-size="12" fill="#66756A" font-weight="400" text-anchor="end" opacity="1" letter-spacing="0.5">v1.0.1  ·  2026-12-03</text>
+<text x="2328" y="96" font-family="Cascadia Mono, SFMono-Regular, Consolas, monospace" font-size="10.5" fill="#66756A" font-weight="400" text-anchor="end" opacity="1">React 19 · Fastify 5 · PostgreSQL 16 · Milvus 2.4</text>
+<line x1="72" y1="128" x2="2328" y2="128" stroke="#D8E2D4" stroke-width="1.2"/>
+<text x="1770" y="152" font-family="Cascadia Mono, SFMono-Regular, Consolas, monospace" font-size="10" fill="#66756A" font-weight="400" text-anchor="start" opacity="1" letter-spacing="1.2">图例</text>
+<line x1="1812" y1="148" x2="1852" y2="148" stroke="#173B2A" stroke-width="1.8" marker-end="url(#arrow)"/>
+<text x="1860" y="152" font-family="Microsoft YaHei, Noto Sans SC, Segoe UI, sans-serif" font-size="10.5" fill="#66756A" font-weight="400" text-anchor="start" opacity="1">已实现</text>
+<line x1="1920" y1="148" x2="1960" y2="148" stroke="#66756A" stroke-width="1.6" stroke-dasharray="5 4" marker-end="url(#arrow-muted)"/>
+<text x="1968" y="152" font-family="Microsoft YaHei, Noto Sans SC, Segoe UI, sans-serif" font-size="10.5" fill="#66756A" font-weight="400" text-anchor="start" opacity="1">可选 / 降级</text>
+<text x="72" y="180" font-family="Cascadia Mono, SFMono-Regular, Consolas, monospace" font-size="10.5" fill="#66756A" font-weight="400" text-anchor="start" opacity="1" letter-spacing="1.8">01</text>
+<text x="112" y="180" font-family="Microsoft YaHei, Noto Sans SC, Segoe UI, sans-serif" font-size="16" fill="#13231A" font-weight="700" text-anchor="start" opacity="1">体验层</text>
+<text x="172" y="180" font-family="Cascadia Mono, SFMono-Regular, Consolas, monospace" font-size="10.5" fill="#66756A" font-weight="400" text-anchor="start" opacity="1" letter-spacing="1.1">/ EXPERIENCE</text>
+<line x1="72" y1="192" x2="1692" y2="192" stroke="#D8E2D4" stroke-width="1"/>
+<rect x="72" y="196" width="1620" height="170" rx="18" fill="#FFFFFF" stroke="#D8E2D4" stroke-width="1.2" opacity="0.72"/>
+<rect x="90" y="214" width="360" height="134" rx="13" fill="#FFFFFF" stroke="#D8E2D4" stroke-width="1.2" opacity="1"/>
+<rect x="90" y="214" width="4" height="134" rx="2" fill="#173B2A"/>
+<text x="106" y="235" font-family="Cascadia Mono, SFMono-Regular, Consolas, monospace" font-size="9" fill="#66756A" font-weight="400" text-anchor="start" opacity="1" letter-spacing="0.9">DESKTOP</text>
+<text x="106" y="262" font-family="Microsoft YaHei, Noto Sans SC, Segoe UI, sans-serif" font-size="16" fill="#13231A" font-weight="700" text-anchor="start" opacity="1">桌面 Web</text>
+<text x="106" y="284" font-family="Microsoft YaHei, Noto Sans SC, Segoe UI, sans-serif" font-size="10.8" fill="#13231A" font-weight="400" text-anchor="start" opacity="1">React 19 + Vite + TypeScript</text>
+<text x="106" y="303" font-family="Microsoft YaHei, Noto Sans SC, Segoe UI, sans-serif" font-size="10.8" fill="#66756A" font-weight="400" text-anchor="start" opacity="0.9">沉浸式虚拟人对话 · 左侧主导航</text>
+<text x="106" y="322" font-family="Microsoft YaHei, Noto Sans SC, Segoe UI, sans-serif" font-size="10.8" fill="#66756A" font-weight="400" text-anchor="start" opacity="0.9">总览 / 预算 / 账单 / 记忆 / 我的</text>
+<rect x="466" y="214" width="340" height="134" rx="13" fill="#FFFFFF" stroke="#D8E2D4" stroke-width="1.2" opacity="1"/>
+<rect x="466" y="214" width="4" height="134" rx="2" fill="#2D6F5D"/>
+<text x="482" y="235" font-family="Cascadia Mono, SFMono-Regular, Consolas, monospace" font-size="9" fill="#66756A" font-weight="400" text-anchor="start" opacity="1" letter-spacing="0.9">MOBILE</text>
+<text x="482" y="262" font-family="Microsoft YaHei, Noto Sans SC, Segoe UI, sans-serif" font-size="16" fill="#13231A" font-weight="700" text-anchor="start" opacity="1">移动端  #/m</text>
+<text x="482" y="284" font-family="Microsoft YaHei, Noto Sans SC, Segoe UI, sans-serif" font-size="10.8" fill="#13231A" font-weight="400" text-anchor="start" opacity="1">同一套 React 代码</text>
+<text x="482" y="303" font-family="Microsoft YaHei, Noto Sans SC, Segoe UI, sans-serif" font-size="10.8" fill="#66756A" font-weight="400" text-anchor="start" opacity="0.9">底部 4 Tab · 安全区 · 键盘避让</text>
+<text x="482" y="322" font-family="Microsoft YaHei, Noto Sans SC, Segoe UI, sans-serif" font-size="10.8" fill="#66756A" font-weight="400" text-anchor="start" opacity="0.9">桌面打开时手机框预览</text>
+<rect x="822" y="214" width="390" height="134" rx="13" fill="#FFFFFF" stroke="#D8E2D4" stroke-width="1.2" opacity="1"/>
+<rect x="822" y="214" width="4" height="134" rx="2" fill="#3A6EA5"/>
+<text x="838" y="235" font-family="Cascadia Mono, SFMono-Regular, Consolas, monospace" font-size="9" fill="#66756A" font-weight="400" text-anchor="start" opacity="1" letter-spacing="0.9">AVATAR</text>
+<text x="838" y="262" font-family="Microsoft YaHei, Noto Sans SC, Segoe UI, sans-serif" font-size="16" fill="#13231A" font-weight="700" text-anchor="start" opacity="1">Live2D 陪伴</text>
+<text x="838" y="284" font-family="Microsoft YaHei, Noto Sans SC, Segoe UI, sans-serif" font-size="10.8" fill="#13231A" font-weight="400" text-anchor="start" opacity="1">Arch-chan（CC0）/ 鲸鱼娘（非商用）</text>
+<text x="838" y="303" font-family="Microsoft YaHei, Noto Sans SC, Segoe UI, sans-serif" font-size="10.8" fill="#66756A" font-weight="400" text-anchor="start" opacity="0.9">PixiJS + Cubism Core</text>
+<text x="838" y="322" font-family="Microsoft YaHei, Noto Sans SC, Segoe UI, sans-serif" font-size="10.8" fill="#66756A" font-weight="400" text-anchor="start" opacity="0.9">idle / thinking / talking · 呼吸缩放</text>
+<rect x="1228" y="214" width="448" height="134" rx="13" fill="#FFFFFF" stroke="#D8E2D4" stroke-width="1.2" opacity="1"/>
+<rect x="1228" y="214" width="4" height="134" rx="2" fill="#C98A2E"/>
+<text x="1244" y="235" font-family="Cascadia Mono, SFMono-Regular, Consolas, monospace" font-size="9" fill="#66756A" font-weight="400" text-anchor="start" opacity="1" letter-spacing="0.9">VOICE</text>
+<text x="1244" y="262" font-family="Microsoft YaHei, Noto Sans SC, Segoe UI, sans-serif" font-size="16" fill="#13231A" font-weight="700" text-anchor="start" opacity="1">语音与输入</text>
+<text x="1244" y="284" font-family="Microsoft YaHei, Noto Sans SC, Segoe UI, sans-serif" font-size="10.8" fill="#13231A" font-weight="400" text-anchor="start" opacity="1">文字输入 → Piper /tts → Web Audio</text>
+<text x="1244" y="303" font-family="Microsoft YaHei, Noto Sans SC, Segoe UI, sans-serif" font-size="10.8" fill="#66756A" font-weight="400" text-anchor="start" opacity="0.9">播放结束回 idle · 简单口型开合</text>
+<text x="1244" y="322" font-family="Microsoft YaHei, Noto Sans SC, Segoe UI, sans-serif" font-size="10.8" fill="#66756A" font-weight="400" text-anchor="start" opacity="0.9">ASR 语音输入：后续接入</text>
+<rect x="1244" y="306" width="236" height="26" rx="8" fill="#EEF5E7" stroke="#C8F169" stroke-width="1" opacity="1" stroke-dasharray="4 3"/>
+<text x="1258" y="323" font-family="Cascadia Mono, SFMono-Regular, Consolas, monospace" font-size="9.5" fill="#4F7A1A" font-weight="400" text-anchor="start" opacity="1">ASR 未配置 · 仅文字</text>
+<text x="72" y="390" font-family="Cascadia Mono, SFMono-Regular, Consolas, monospace" font-size="10.5" fill="#66756A" font-weight="400" text-anchor="start" opacity="1" letter-spacing="1.8">02</text>
+<text x="112" y="390" font-family="Microsoft YaHei, Noto Sans SC, Segoe UI, sans-serif" font-size="16" fill="#13231A" font-weight="700" text-anchor="start" opacity="1">产品能力</text>
+<text x="188" y="390" font-family="Cascadia Mono, SFMono-Regular, Consolas, monospace" font-size="10.5" fill="#66756A" font-weight="400" text-anchor="start" opacity="1" letter-spacing="1.1">/ CAPABILITIES</text>
+<line x1="72" y1="402" x2="1692" y2="402" stroke="#D8E2D4" stroke-width="1"/>
+<rect x="72" y="406" width="1620" height="130" rx="18" fill="#FFFFFF" stroke="#D8E2D4" stroke-width="1.2" opacity="0.72"/>
+<rect x="86" y="424" width="250" height="94" rx="12" fill="#EEF5E7" stroke="#D8E2D4" stroke-width="1.2" opacity="1"/>
+<text x="100" y="449" font-family="Microsoft YaHei, Noto Sans SC, Segoe UI, sans-serif" font-size="14" fill="#13231A" font-weight="700" text-anchor="start" opacity="1">对话记账</text>
+<text x="100" y="470" font-family="Microsoft YaHei, Noto Sans SC, Segoe UI, sans-serif" font-size="10.3" fill="#66756A" font-weight="400" text-anchor="start" opacity="1">自然语言 → 交易</text>
+<text x="100" y="498" font-family="Cascadia Mono, SFMono-Regular, Consolas, monospace" font-size="9" fill="#4F7A1A" font-weight="400" text-anchor="start" opacity="1" letter-spacing="1.2">01</text>
+<rect x="354" y="424" width="250" height="94" rx="12" fill="#FFFFFF" stroke="#D8E2D4" stroke-width="1.2" opacity="1"/>
+<text x="368" y="449" font-family="Microsoft YaHei, Noto Sans SC, Segoe UI, sans-serif" font-size="14" fill="#13231A" font-weight="700" text-anchor="start" opacity="1">预算管理</text>
+<text x="368" y="470" font-family="Microsoft YaHei, Noto Sans SC, Segoe UI, sans-serif" font-size="10.3" fill="#66756A" font-weight="400" text-anchor="start" opacity="1">总额 / 分类 / 超支</text>
+<text x="368" y="498" font-family="Cascadia Mono, SFMono-Regular, Consolas, monospace" font-size="9" fill="#4F7A1A" font-weight="400" text-anchor="start" opacity="1" letter-spacing="1.2">02</text>
+<rect x="622" y="424" width="250" height="94" rx="12" fill="#FFFFFF" stroke="#D8E2D4" stroke-width="1.2" opacity="1"/>
+<text x="636" y="449" font-family="Microsoft YaHei, Noto Sans SC, Segoe UI, sans-serif" font-size="14" fill="#13231A" font-weight="700" text-anchor="start" opacity="1">账单与总览</text>
+<text x="636" y="470" font-family="Microsoft YaHei, Noto Sans SC, Segoe UI, sans-serif" font-size="10.3" fill="#66756A" font-weight="400" text-anchor="start" opacity="1">流水 / 分类 / 趋势</text>
+<text x="636" y="498" font-family="Cascadia Mono, SFMono-Regular, Consolas, monospace" font-size="9" fill="#4F7A1A" font-weight="400" text-anchor="start" opacity="1" letter-spacing="1.2">03</text>
+<rect x="890" y="424" width="250" height="94" rx="12" fill="#FFFFFF" stroke="#D8E2D4" stroke-width="1.2" opacity="1"/>
+<text x="904" y="449" font-family="Microsoft YaHei, Noto Sans SC, Segoe UI, sans-serif" font-size="14" fill="#13231A" font-weight="700" text-anchor="start" opacity="1">记忆</text>
+<text x="904" y="470" font-family="Microsoft YaHei, Noto Sans SC, Segoe UI, sans-serif" font-size="10.3" fill="#66756A" font-weight="400" text-anchor="start" opacity="1">偏好 / 目标 / 边界</text>
+<text x="904" y="498" font-family="Cascadia Mono, SFMono-Regular, Consolas, monospace" font-size="9" fill="#4F7A1A" font-weight="400" text-anchor="start" opacity="1" letter-spacing="1.2">04</text>
+<rect x="1158" y="424" width="250" height="94" rx="12" fill="#EEF5E7" stroke="#D8E2D4" stroke-width="1.2" opacity="1"/>
+<text x="1172" y="449" font-family="Microsoft YaHei, Noto Sans SC, Segoe UI, sans-serif" font-size="14" fill="#13231A" font-weight="700" text-anchor="start" opacity="1">主动关怀</text>
+<text x="1172" y="470" font-family="Microsoft YaHei, Noto Sans SC, Segoe UI, sans-serif" font-size="10.3" fill="#66756A" font-weight="400" text-anchor="start" opacity="1">预算 / 不活跃提醒</text>
+<text x="1172" y="498" font-family="Cascadia Mono, SFMono-Regular, Consolas, monospace" font-size="9" fill="#4F7A1A" font-weight="400" text-anchor="start" opacity="1" letter-spacing="1.2">05</text>
+<rect x="1426" y="424" width="250" height="94" rx="12" fill="#FFFFFF" stroke="#D8E2D4" stroke-width="1.2" opacity="1"/>
+<text x="1440" y="449" font-family="Microsoft YaHei, Noto Sans SC, Segoe UI, sans-serif" font-size="14" fill="#13231A" font-weight="700" text-anchor="start" opacity="1">知识问答</text>
+<text x="1440" y="470" font-family="Microsoft YaHei, Noto Sans SC, Segoe UI, sans-serif" font-size="10.3" fill="#66756A" font-weight="400" text-anchor="start" opacity="1">RAG + 引用</text>
+<text x="1440" y="498" font-family="Cascadia Mono, SFMono-Regular, Consolas, monospace" font-size="9" fill="#4F7A1A" font-weight="400" text-anchor="start" opacity="1" letter-spacing="1.2">06</text>
+<text x="72" y="570" font-family="Cascadia Mono, SFMono-Regular, Consolas, monospace" font-size="10.5" fill="#66756A" font-weight="400" text-anchor="start" opacity="1" letter-spacing="1.8">03</text>
+<text x="112" y="570" font-family="Microsoft YaHei, Noto Sans SC, Segoe UI, sans-serif" font-size="16" fill="#13231A" font-weight="700" text-anchor="start" opacity="1">接口层</text>
+<text x="172" y="570" font-family="Cascadia Mono, SFMono-Regular, Consolas, monospace" font-size="10.5" fill="#66756A" font-weight="400" text-anchor="start" opacity="1" letter-spacing="1.1">/ BFF / API</text>
+<line x1="72" y1="582" x2="1692" y2="582" stroke="#D8E2D4" stroke-width="1"/>
+<rect x="72" y="586" width="1620" height="148" rx="18" fill="#FFFFFF" stroke="#D8E2D4" stroke-width="1.2" opacity="0.72"/>
+<rect x="90" y="604" width="520" height="112" rx="13" fill="#FFFFFF" stroke="#D8E2D4" stroke-width="1.2" opacity="1"/>
+<rect x="90" y="604" width="4" height="112" rx="2" fill="#2D6F5D"/>
+<text x="106" y="625" font-family="Cascadia Mono, SFMono-Regular, Consolas, monospace" font-size="9" fill="#66756A" font-weight="400" text-anchor="start" opacity="1" letter-spacing="0.9">APPLICATION</text>
+<text x="106" y="652" font-family="Microsoft YaHei, Noto Sans SC, Segoe UI, sans-serif" font-size="16" fill="#13231A" font-weight="700" text-anchor="start" opacity="1">Fastify 5 API  :8000</text>
+<text x="106" y="674" font-family="Microsoft YaHei, Noto Sans SC, Segoe UI, sans-serif" font-size="10.8" fill="#13231A" font-weight="400" text-anchor="start" opacity="1">REST /api/v1 · OpenAPI /docs</text>
+<text x="106" y="693" font-family="Microsoft YaHei, Noto Sans SC, Segoe UI, sans-serif" font-size="10.8" fill="#66756A" font-weight="400" text-anchor="start" opacity="0.9">静态托管 apps/web/dist（同源）</text>
+<text x="106" y="712" font-family="Microsoft YaHei, Noto Sans SC, Segoe UI, sans-serif" font-size="10.8" fill="#66756A" font-weight="400" text-anchor="start" opacity="0.9">统一错误模型 AppError（detail + code）</text>
+<rect x="630" y="604" width="320" height="112" rx="13" fill="#FFFFFF" stroke="#D8E2D4" stroke-width="1.2" opacity="1"/>
+<rect x="630" y="604" width="4" height="112" rx="2" fill="#173B2A"/>
+<text x="646" y="625" font-family="Cascadia Mono, SFMono-Regular, Consolas, monospace" font-size="9" fill="#66756A" font-weight="400" text-anchor="start" opacity="1" letter-spacing="0.9">AUTH</text>
+<text x="646" y="652" font-family="Microsoft YaHei, Noto Sans SC, Segoe UI, sans-serif" font-size="16" fill="#13231A" font-weight="700" text-anchor="start" opacity="1">认证与安全</text>
+<text x="646" y="674" font-family="Microsoft YaHei, Noto Sans SC, Segoe UI, sans-serif" font-size="10.8" fill="#13231A" font-weight="400" text-anchor="start" opacity="1">JWT HS256 + refresh token</text>
+<text x="646" y="693" font-family="Microsoft YaHei, Noto Sans SC, Segoe UI, sans-serif" font-size="10.8" fill="#66756A" font-weight="400" text-anchor="start" opacity="0.9">bcrypt 兼容旧库哈希</text>
+<text x="646" y="712" font-family="Microsoft YaHei, Noto Sans SC, Segoe UI, sans-serif" font-size="10.8" fill="#66756A" font-weight="400" text-anchor="start" opacity="0.9">用户归属 / 禁用校验</text>
+<rect x="970" y="604" width="330" height="112" rx="13" fill="#FFFFFF" stroke="#D8E2D4" stroke-width="1.2" opacity="1"/>
+<rect x="970" y="604" width="4" height="112" rx="2" fill="#4F7A1A"/>
+<text x="986" y="625" font-family="Cascadia Mono, SFMono-Regular, Consolas, monospace" font-size="9" fill="#66756A" font-weight="400" text-anchor="start" opacity="1" letter-spacing="0.9">CONTRACT</text>
+<text x="986" y="652" font-family="Microsoft YaHei, Noto Sans SC, Segoe UI, sans-serif" font-size="16" fill="#13231A" font-weight="700" text-anchor="start" opacity="1">校验与契约</text>
+<text x="986" y="674" font-family="Microsoft YaHei, Noto Sans SC, Segoe UI, sans-serif" font-size="10.8" fill="#13231A" font-weight="400" text-anchor="start" opacity="1">zod schema + 类型推导</text>
+<text x="986" y="693" font-family="Microsoft YaHei, Noto Sans SC, Segoe UI, sans-serif" font-size="10.8" fill="#66756A" font-weight="400" text-anchor="start" opacity="0.9">BigInt 金额（分）</text>
+<text x="986" y="712" font-family="Microsoft YaHei, Noto Sans SC, Segoe UI, sans-serif" font-size="10.8" fill="#66756A" font-weight="400" text-anchor="start" opacity="0.9">请求 / 响应 / 迁移一致性</text>
+<rect x="1320" y="604" width="356" height="112" rx="13" fill="#FFFFFF" stroke="#D8E2D4" stroke-width="1.2" opacity="1"/>
+<rect x="1320" y="604" width="4" height="112" rx="2" fill="#3A6EA5"/>
+<text x="1336" y="625" font-family="Cascadia Mono, SFMono-Regular, Consolas, monospace" font-size="9" fill="#66756A" font-weight="400" text-anchor="start" opacity="1" letter-spacing="0.9">DELIVERY</text>
+<text x="1336" y="652" font-family="Microsoft YaHei, Noto Sans SC, Segoe UI, sans-serif" font-size="16" fill="#13231A" font-weight="700" text-anchor="start" opacity="1">前端交付</text>
+<text x="1336" y="674" font-family="Microsoft YaHei, Noto Sans SC, Segoe UI, sans-serif" font-size="10.8" fill="#13231A" font-weight="400" text-anchor="start" opacity="1">Vite 构建 → 静态资源</text>
+<text x="1336" y="693" font-family="Microsoft YaHei, Noto Sans SC, Segoe UI, sans-serif" font-size="10.8" fill="#66756A" font-weight="400" text-anchor="start" opacity="0.9">移动端 #/m 独立壳</text>
+<text x="1336" y="712" font-family="Microsoft YaHei, Noto Sans SC, Segoe UI, sans-serif" font-size="10.8" fill="#66756A" font-weight="400" text-anchor="start" opacity="0.9">桌面 / 移动同一 API</text>
+<text x="72" y="758" font-family="Cascadia Mono, SFMono-Regular, Consolas, monospace" font-size="10.5" fill="#66756A" font-weight="400" text-anchor="start" opacity="1" letter-spacing="1.8">04</text>
+<text x="112" y="758" font-family="Microsoft YaHei, Noto Sans SC, Segoe UI, sans-serif" font-size="16" fill="#13231A" font-weight="700" text-anchor="start" opacity="1">Agent 编排</text>
+<text x="252" y="758" font-family="Cascadia Mono, SFMono-Regular, Consolas, monospace" font-size="10.5" fill="#66756A" font-weight="400" text-anchor="start" opacity="1" letter-spacing="1.1">/ PIPELINE</text>
+<line x1="72" y1="770" x2="1692" y2="770" stroke="#D8E2D4" stroke-width="1"/>
+<rect x="72" y="774" width="1620" height="258" rx="18" fill="#FFFFFF" stroke="#D8E2D4" stroke-width="1.2" opacity="0.72"/>
+<rect x="90" y="794" width="240" height="216" rx="13" fill="#FFFFFF" stroke="#D8E2D4" stroke-width="1.2" opacity="1"/>
+<rect x="90" y="794" width="4" height="216" rx="2" fill="#173B2A"/>
+<text x="106" y="815" font-family="Cascadia Mono, SFMono-Regular, Consolas, monospace" font-size="9" fill="#66756A" font-weight="400" text-anchor="start" opacity="1" letter-spacing="0.9">CONTEXT</text>
+<text x="106" y="842" font-family="Microsoft YaHei, Noto Sans SC, Segoe UI, sans-serif" font-size="16" fill="#13231A" font-weight="700" text-anchor="start" opacity="1">上下文</text>
+<text x="106" y="864" font-family="Microsoft YaHei, Noto Sans SC, Segoe UI, sans-serif" font-size="10.8" fill="#13231A" font-weight="400" text-anchor="start" opacity="1">最近 12 条消息</text>
+<text x="106" y="883" font-family="Microsoft YaHei, Noto Sans SC, Segoe UI, sans-serif" font-size="10.8" fill="#66756A" font-weight="400" text-anchor="start" opacity="0.9">已确认记忆 Top 8</text>
+<text x="106" y="902" font-family="Microsoft YaHei, Noto Sans SC, Segoe UI, sans-serif" font-size="10.8" fill="#66756A" font-weight="400" text-anchor="start" opacity="0.9">persona / 预算状态</text>
+<rect x="350" y="794" width="220" height="216" rx="13" fill="#FFFFFF" stroke="#D8E2D4" stroke-width="1.2" opacity="1"/>
+<rect x="350" y="794" width="4" height="216" rx="2" fill="#2D6F5D"/>
+<text x="366" y="815" font-family="Cascadia Mono, SFMono-Regular, Consolas, monospace" font-size="9" fill="#66756A" font-weight="400" text-anchor="start" opacity="1" letter-spacing="0.9">INTENT</text>
+<text x="366" y="842" font-family="Microsoft YaHei, Noto Sans SC, Segoe UI, sans-serif" font-size="16" fill="#13231A" font-weight="700" text-anchor="start" opacity="1">意图解析</text>
+<text x="366" y="864" font-family="Microsoft YaHei, Noto Sans SC, Segoe UI, sans-serif" font-size="10.8" fill="#13231A" font-weight="400" text-anchor="start" opacity="1">JSON mode</text>
+<text x="366" y="883" font-family="Microsoft YaHei, Noto Sans SC, Segoe UI, sans-serif" font-size="10.8" fill="#66756A" font-weight="400" text-anchor="start" opacity="0.9">zod 校验</text>
+<text x="366" y="902" font-family="Microsoft YaHei, Noto Sans SC, Segoe UI, sans-serif" font-size="10.8" fill="#66756A" font-weight="400" text-anchor="start" opacity="0.9">parse_intent 失败兜底</text>
+<rect x="590" y="794" width="230" height="216" rx="13" fill="#FFFFFF" stroke="#D8E2D4" stroke-width="1.2" opacity="1"/>
+<rect x="590" y="794" width="4" height="216" rx="2" fill="#4F7A1A"/>
+<text x="606" y="815" font-family="Cascadia Mono, SFMono-Regular, Consolas, monospace" font-size="9" fill="#66756A" font-weight="400" text-anchor="start" opacity="1" letter-spacing="0.9">ROUTER</text>
+<text x="606" y="842" font-family="Microsoft YaHei, Noto Sans SC, Segoe UI, sans-serif" font-size="16" fill="#13231A" font-weight="700" text-anchor="start" opacity="1">路由 / Graph</text>
+<text x="606" y="864" font-family="Microsoft YaHei, Noto Sans SC, Segoe UI, sans-serif" font-size="10.8" fill="#13231A" font-weight="400" text-anchor="start" opacity="1">记账 / 预算 / 查询 / 闲聊</text>
+<text x="606" y="883" font-family="Microsoft YaHei, Noto Sans SC, Segoe UI, sans-serif" font-size="10.8" fill="#66756A" font-weight="400" text-anchor="start" opacity="0.9">graph_path 可追踪</text>
+<text x="606" y="902" font-family="Microsoft YaHei, Noto Sans SC, Segoe UI, sans-serif" font-size="10.8" fill="#66756A" font-weight="400" text-anchor="start" opacity="0.9">节点级错误兜底</text>
+<rect x="840" y="794" width="430" height="216" rx="13" fill="#FFFFFF" stroke="#D8E2D4" stroke-width="1.2" opacity="1"/>
+<rect x="840" y="794" width="4" height="216" rx="2" fill="#4F7A1A"/>
+<text x="856" y="815" font-family="Cascadia Mono, SFMono-Regular, Consolas, monospace" font-size="9" fill="#66756A" font-weight="400" text-anchor="start" opacity="1" letter-spacing="0.9">业务节点 / NODES</text>
+<text x="856" y="842" font-family="Microsoft YaHei, Noto Sans SC, Segoe UI, sans-serif" font-size="16" fill="#13231A" font-weight="700" text-anchor="start" opacity="1">工具执行</text>
+<text x="856" y="874" font-family="Microsoft YaHei, Noto Sans SC, Segoe UI, sans-serif" font-size="14" fill="#4F7A1A" font-weight="400" text-anchor="start" opacity="1">›</text>
+<text x="874" y="874" font-family="Cascadia Mono, SFMono-Regular, Consolas, monospace" font-size="10.5" fill="#13231A" font-weight="400" text-anchor="start" opacity="1">writeTransaction</text>
+<text x="856" y="899" font-family="Microsoft YaHei, Noto Sans SC, Segoe UI, sans-serif" font-size="14" fill="#4F7A1A" font-weight="400" text-anchor="start" opacity="1">›</text>
+<text x="874" y="899" font-family="Cascadia Mono, SFMono-Regular, Consolas, monospace" font-size="10.5" fill="#13231A" font-weight="400" text-anchor="start" opacity="1">writeBudget</text>
+<text x="856" y="924" font-family="Microsoft YaHei, Noto Sans SC, Segoe UI, sans-serif" font-size="14" fill="#4F7A1A" font-weight="400" text-anchor="start" opacity="1">›</text>
+<text x="874" y="924" font-family="Cascadia Mono, SFMono-Regular, Consolas, monospace" font-size="10.5" fill="#13231A" font-weight="400" text-anchor="start" opacity="1">checkBudget</text>
+<text x="856" y="949" font-family="Microsoft YaHei, Noto Sans SC, Segoe UI, sans-serif" font-size="14" fill="#4F7A1A" font-weight="400" text-anchor="start" opacity="1">›</text>
+<text x="874" y="949" font-family="Cascadia Mono, SFMono-Regular, Consolas, monospace" font-size="10.5" fill="#13231A" font-weight="400" text-anchor="start" opacity="1">generateResponse</text>
+<text x="856" y="974" font-family="Microsoft YaHei, Noto Sans SC, Segoe UI, sans-serif" font-size="14" fill="#4F7A1A" font-weight="400" text-anchor="start" opacity="1">›</text>
+<text x="874" y="974" font-family="Cascadia Mono, SFMono-Regular, Consolas, monospace" font-size="10.5" fill="#13231A" font-weight="400" text-anchor="start" opacity="1">advice</text>
+<text x="856" y="1004" font-family="Microsoft YaHei, Noto Sans SC, Segoe UI, sans-serif" font-size="9.5" fill="#66756A" font-weight="400" text-anchor="start" opacity="1">预算 50% / 80% / 100% 提醒策略</text>
+<rect x="1290" y="794" width="386" height="216" rx="13" fill="#FFFFFF" stroke="#D8E2D4" stroke-width="1.2" opacity="1"/>
+<rect x="1290" y="794" width="4" height="216" rx="2" fill="#3A6EA5"/>
+<text x="1306" y="815" font-family="Cascadia Mono, SFMono-Regular, Consolas, monospace" font-size="9" fill="#66756A" font-weight="400" text-anchor="start" opacity="1" letter-spacing="0.9">MODEL</text>
+<text x="1306" y="842" font-family="Microsoft YaHei, Noto Sans SC, Segoe UI, sans-serif" font-size="16" fill="#13231A" font-weight="700" text-anchor="start" opacity="1">LLM Client</text>
+<text x="1306" y="864" font-family="Microsoft YaHei, Noto Sans SC, Segoe UI, sans-serif" font-size="10.8" fill="#13231A" font-weight="400" text-anchor="start" opacity="1">OpenAI-compatible / DeepSeek</text>
+<text x="1306" y="883" font-family="Microsoft YaHei, Noto Sans SC, Segoe UI, sans-serif" font-size="10.8" fill="#66756A" font-weight="400" text-anchor="start" opacity="0.9">原生 fetch · 超时 / 错误处理</text>
+<text x="1306" y="902" font-family="Microsoft YaHei, Noto Sans SC, Segoe UI, sans-serif" font-size="10.8" fill="#66756A" font-weight="400" text-anchor="start" opacity="0.9">用户级 base_url + key（不回传）</text>
+<text x="1306" y="921" font-family="Microsoft YaHei, Noto Sans SC, Segoe UI, sans-serif" font-size="10.8" fill="#66756A" font-weight="400" text-anchor="start" opacity="0.9">回复失败模板兜底</text>
+<line x1="330" y1="902" x2="350" y2="902" stroke="#173B2A" stroke-width="1.5" opacity="1" marker-end="url(#arrow)"/>
+<line x1="570" y1="902" x2="590" y2="902" stroke="#173B2A" stroke-width="1.5" opacity="1" marker-end="url(#arrow)"/>
+<line x1="820" y1="902" x2="840" y2="902" stroke="#173B2A" stroke-width="1.5" opacity="1" marker-end="url(#arrow)"/>
+<line x1="1270" y1="902" x2="1290" y2="902" stroke="#173B2A" stroke-width="1.5" opacity="1" marker-end="url(#arrow)"/>
+<text x="72" y="1060" font-family="Cascadia Mono, SFMono-Regular, Consolas, monospace" font-size="10.5" fill="#66756A" font-weight="400" text-anchor="start" opacity="1" letter-spacing="1.8">05</text>
+<text x="112" y="1060" font-family="Microsoft YaHei, Noto Sans SC, Segoe UI, sans-serif" font-size="16" fill="#13231A" font-weight="700" text-anchor="start" opacity="1">服务与集成</text>
+<text x="204" y="1060" font-family="Cascadia Mono, SFMono-Regular, Consolas, monospace" font-size="10.5" fill="#66756A" font-weight="400" text-anchor="start" opacity="1" letter-spacing="1.1">/ SIDECARS</text>
+<line x1="72" y1="1072" x2="1692" y2="1072" stroke="#D8E2D4" stroke-width="1"/>
+<rect x="72" y="1076" width="1620" height="248" rx="18" fill="#FFFFFF" stroke="#D8E2D4" stroke-width="1.2" opacity="0.72"/>
+<rect x="90" y="1094" width="430" height="212" rx="13" fill="#FFFFFF" stroke="#D8E2D4" stroke-width="1.2" opacity="1"/>
+<rect x="90" y="1094" width="4" height="212" rx="2" fill="#C98A2E"/>
+<text x="106" y="1115" font-family="Cascadia Mono, SFMono-Regular, Consolas, monospace" font-size="9" fill="#66756A" font-weight="400" text-anchor="start" opacity="1" letter-spacing="0.9">TOOLS</text>
+<text x="106" y="1142" font-family="Microsoft YaHei, Noto Sans SC, Segoe UI, sans-serif" font-size="16" fill="#13231A" font-weight="700" text-anchor="start" opacity="1">MCP Server  :8001</text>
+<text x="106" y="1164" font-family="Microsoft YaHei, Noto Sans SC, Segoe UI, sans-serif" font-size="10.8" fill="#13231A" font-weight="400" text-anchor="start" opacity="1">Streamable HTTP</text>
+<text x="106" y="1183" font-family="Microsoft YaHei, Noto Sans SC, Segoe UI, sans-serif" font-size="10.8" fill="#66756A" font-weight="400" text-anchor="start" opacity="0.9">budget tools · BMI · Tavily</text>
+<text x="106" y="1202" font-family="Microsoft YaHei, Noto Sans SC, Segoe UI, sans-serif" font-size="10.8" fill="#66756A" font-weight="400" text-anchor="start" opacity="0.9">knowledge_search（RAG 入口）</text>
+<rect x="540" y="1094" width="650" height="212" rx="13" fill="#FFFFFF" stroke="#D8E2D4" stroke-width="1.2" opacity="1"/>
+<rect x="540" y="1094" width="4" height="212" rx="2" fill="#2D6F5D"/>
+<text x="556" y="1115" font-family="Cascadia Mono, SFMono-Regular, Consolas, monospace" font-size="9" fill="#66756A" font-weight="400" text-anchor="start" opacity="1" letter-spacing="0.9">RETRIEVAL</text>
+<text x="556" y="1142" font-family="Microsoft YaHei, Noto Sans SC, Segoe UI, sans-serif" font-size="16" fill="#13231A" font-weight="700" text-anchor="start" opacity="1">Knowledge / RAG</text>
+<text x="556" y="1164" font-family="Microsoft YaHei, Noto Sans SC, Segoe UI, sans-serif" font-size="10.8" fill="#13231A" font-weight="400" text-anchor="start" opacity="1">BGE-M3 dense + sparse embedding</text>
+<text x="556" y="1183" font-family="Microsoft YaHei, Noto Sans SC, Segoe UI, sans-serif" font-size="10.8" fill="#66756A" font-weight="400" text-anchor="start" opacity="0.9">Milvus hybrid 0.7 / 0.3 → reranker</text>
+<text x="556" y="1202" font-family="Microsoft YaHei, Noto Sans SC, Segoe UI, sans-serif" font-size="10.8" fill="#66756A" font-weight="400" text-anchor="start" opacity="0.9">Python inference sidecar :8100</text>
+<text x="556" y="1221" font-family="Microsoft YaHei, Noto Sans SC, Segoe UI, sans-serif" font-size="10.8" fill="#66756A" font-weight="400" text-anchor="start" opacity="0.9">knowledge 不可用时降级为空引用</text>
+<rect x="1210" y="1094" width="466" height="212" rx="13" fill="#FFFFFF" stroke="#D8E2D4" stroke-width="1.2" opacity="1"/>
+<rect x="1210" y="1094" width="4" height="212" rx="2" fill="#3A6EA5"/>
+<text x="1226" y="1115" font-family="Cascadia Mono, SFMono-Regular, Consolas, monospace" font-size="9" fill="#66756A" font-weight="400" text-anchor="start" opacity="1" letter-spacing="0.9">SPEECH</text>
+<text x="1226" y="1142" font-family="Microsoft YaHei, Noto Sans SC, Segoe UI, sans-serif" font-size="16" fill="#13231A" font-weight="700" text-anchor="start" opacity="1">Piper TTS  :8101</text>
+<text x="1226" y="1164" font-family="Microsoft YaHei, Noto Sans SC, Segoe UI, sans-serif" font-size="10.8" fill="#13231A" font-weight="400" text-anchor="start" opacity="1">zh_CN-huayan-medium · 22.05 kHz</text>
+<text x="1226" y="1183" font-family="Microsoft YaHei, Noto Sans SC, Segoe UI, sans-serif" font-size="10.8" fill="#66756A" font-weight="400" text-anchor="start" opacity="0.9">POST /tts → audio/wav</text>
+<text x="1226" y="1202" font-family="Microsoft YaHei, Noto Sans SC, Segoe UI, sans-serif" font-size="10.8" fill="#66756A" font-weight="400" text-anchor="start" opacity="0.9">失败回退浏览器 Web Speech</text>
+<text x="72" y="1350" font-family="Cascadia Mono, SFMono-Regular, Consolas, monospace" font-size="10.5" fill="#66756A" font-weight="400" text-anchor="start" opacity="1" letter-spacing="1.8">06</text>
+<text x="112" y="1350" font-family="Microsoft YaHei, Noto Sans SC, Segoe UI, sans-serif" font-size="16" fill="#13231A" font-weight="700" text-anchor="start" opacity="1">数据层</text>
+<text x="172" y="1350" font-family="Cascadia Mono, SFMono-Regular, Consolas, monospace" font-size="10.5" fill="#66756A" font-weight="400" text-anchor="start" opacity="1" letter-spacing="1.1">/ DATA</text>
+<line x1="72" y1="1362" x2="1692" y2="1362" stroke="#D8E2D4" stroke-width="1"/>
+<rect x="72" y="1366" width="1620" height="178" rx="18" fill="#FFFFFF" stroke="#D8E2D4" stroke-width="1.2" opacity="0.72"/>
+<rect x="90" y="1384" width="760" height="142" rx="13" fill="#FFFFFF" stroke="#D8E2D4" stroke-width="1.2" opacity="1"/>
+<rect x="90" y="1384" width="4" height="142" rx="2" fill="#173B2A"/>
+<text x="106" y="1405" font-family="Cascadia Mono, SFMono-Regular, Consolas, monospace" font-size="9" fill="#66756A" font-weight="400" text-anchor="start" opacity="1" letter-spacing="0.9">PRIMARY</text>
+<text x="106" y="1432" font-family="Microsoft YaHei, Noto Sans SC, Segoe UI, sans-serif" font-size="16" fill="#13231A" font-weight="700" text-anchor="start" opacity="1">PostgreSQL 16</text>
+<text x="106" y="1454" font-family="Microsoft YaHei, Noto Sans SC, Segoe UI, sans-serif" font-size="10.8" fill="#13231A" font-weight="400" text-anchor="start" opacity="1">users · transactions · budgets · user_settings</text>
+<text x="106" y="1473" font-family="Microsoft YaHei, Noto Sans SC, Segoe UI, sans-serif" font-size="10.8" fill="#66756A" font-weight="400" text-anchor="start" opacity="0.9">chat_sessions · chat_messages · memories · proactive_events</text>
+<text x="106" y="1492" font-family="Microsoft YaHei, Noto Sans SC, Segoe UI, sans-serif" font-size="10.8" fill="#66756A" font-weight="400" text-anchor="start" opacity="0.9">Drizzle ORM · 迁移 0000–0004 · 金额 BigInt 分</text>
+<rect x="870" y="1384" width="390" height="142" rx="13" fill="#FFFFFF" stroke="#D8E2D4" stroke-width="1.2" opacity="1"/>
+<rect x="870" y="1384" width="4" height="142" rx="2" fill="#2D6F5D"/>
+<text x="886" y="1405" font-family="Cascadia Mono, SFMono-Regular, Consolas, monospace" font-size="9" fill="#66756A" font-weight="400" text-anchor="start" opacity="1" letter-spacing="0.9">VECTOR</text>
+<text x="886" y="1432" font-family="Microsoft YaHei, Noto Sans SC, Segoe UI, sans-serif" font-size="16" fill="#13231A" font-weight="700" text-anchor="start" opacity="1">Milvus 2.4</text>
+<text x="886" y="1454" font-family="Microsoft YaHei, Noto Sans SC, Segoe UI, sans-serif" font-size="10.8" fill="#13231A" font-weight="400" text-anchor="start" opacity="1">dense + sparse collection</text>
+<text x="886" y="1473" font-family="Microsoft YaHei, Noto Sans SC, Segoe UI, sans-serif" font-size="10.8" fill="#66756A" font-weight="400" text-anchor="start" opacity="0.9">hybrid search / rerank</text>
+<text x="886" y="1492" font-family="Microsoft YaHei, Noto Sans SC, Segoe UI, sans-serif" font-size="10.8" fill="#66756A" font-weight="400" text-anchor="start" opacity="0.9">RAG 可选依赖</text>
+<rect x="1280" y="1384" width="396" height="142" rx="13" fill="#FFFFFF" stroke="#D8E2D4" stroke-width="1.2" opacity="1"/>
+<rect x="1280" y="1384" width="4" height="142" rx="2" fill="#C98A2E"/>
+<text x="1296" y="1405" font-family="Cascadia Mono, SFMono-Regular, Consolas, monospace" font-size="9" fill="#66756A" font-weight="400" text-anchor="start" opacity="1" letter-spacing="0.9">ASSETS</text>
+<text x="1296" y="1432" font-family="Microsoft YaHei, Noto Sans SC, Segoe UI, sans-serif" font-size="16" fill="#13231A" font-weight="700" text-anchor="start" opacity="1">本地资源</text>
+<text x="1296" y="1454" font-family="Microsoft YaHei, Noto Sans SC, Segoe UI, sans-serif" font-size="10.8" fill="#13231A" font-weight="400" text-anchor="start" opacity="1">Live2D moc3 / textures</text>
+<text x="1296" y="1473" font-family="Microsoft YaHei, Noto Sans SC, Segoe UI, sans-serif" font-size="10.8" fill="#66756A" font-weight="400" text-anchor="start" opacity="0.9">Piper voice / 语音缓存</text>
+<text x="1296" y="1492" font-family="Microsoft YaHei, Noto Sans SC, Segoe UI, sans-serif" font-size="10.8" fill="#66756A" font-weight="400" text-anchor="start" opacity="0.9">模型与音频不提交仓库</text>
+<line x1="1710" y1="366" x2="1710" y2="400" stroke="#173B2A" stroke-width="1.5" opacity="1" marker-end="url(#arrow)"/>
+<line x1="1710" y1="536" x2="1710" y2="580" stroke="#173B2A" stroke-width="1.5" opacity="1" marker-end="url(#arrow)"/>
+<line x1="1710" y1="734" x2="1710" y2="768" stroke="#173B2A" stroke-width="1.5" opacity="1" marker-end="url(#arrow)"/>
+<line x1="1710" y1="1032" x2="1710" y2="1070" stroke="#173B2A" stroke-width="1.5" opacity="1" marker-end="url(#arrow)"/>
+<line x1="1710" y1="1324" x2="1710" y2="1360" stroke="#173B2A" stroke-width="1.5" opacity="1" marker-end="url(#arrow)"/>
+<line x1="520" y1="1160" x2="540" y2="1160" stroke="#C98A2E" stroke-width="1.4" opacity="1" stroke-dasharray="4 3" marker-end="url(#arrow)"/>
+<text x="72" y="180" font-family="Cascadia Mono, SFMono-Regular, Consolas, monospace" font-size="10.5" fill="#66756A" font-weight="400" text-anchor="start" opacity="1" letter-spacing="1.8">07</text>
+<text x="112" y="180" font-family="Microsoft YaHei, Noto Sans SC, Segoe UI, sans-serif" font-size="16" fill="#13231A" font-weight="700" text-anchor="start" opacity="1">工程与边界</text>
+<text x="204" y="180" font-family="Cascadia Mono, SFMono-Regular, Consolas, monospace" font-size="10.5" fill="#66756A" font-weight="400" text-anchor="start" opacity="1" letter-spacing="1.1">/ ENGINEERING</text>
+<line x1="72" y1="192" x2="1692" y2="192" stroke="#D8E2D4" stroke-width="1"/>
+<rect x="1728" y="196" width="600" height="318" rx="18" fill="#FFFFFF" stroke="#D8E2D4" stroke-width="1.2" opacity="0.72"/>
+<text x="1746" y="224" font-family="Cascadia Mono, SFMono-Regular, Consolas, monospace" font-size="9.5" fill="#66756A" font-weight="400" text-anchor="start" opacity="1" letter-spacing="1.1">工程栈 / STACK</text>
+<text x="1746" y="252" font-family="Microsoft YaHei, Noto Sans SC, Segoe UI, sans-serif" font-size="12" fill="#13231A" font-weight="600" text-anchor="start" opacity="1">pnpm 11 workspace · Node 22 · TS 5.9 strict</text>
+<text x="1746" y="274" font-family="Microsoft YaHei, Noto Sans SC, Segoe UI, sans-serif" font-size="11" fill="#66756A" font-weight="400" text-anchor="start" opacity="1">Vite + React 19 · Fastify 5 · Drizzle ORM</text>
+<text x="1746" y="310" font-family="Cascadia Mono, SFMono-Regular, Consolas, monospace" font-size="9.5" fill="#66756A" font-weight="400" text-anchor="start" opacity="1" letter-spacing="1.1">质量门禁 / CI</text>
+<rect x="1746" y="324" width="96" height="30" rx="8" fill="#EEF5E7" stroke="#C8F169" stroke-width="0.8" opacity="1"/>
+<text x="1794" y="343" font-family="Cascadia Mono, SFMono-Regular, Consolas, monospace" font-size="9" fill="#4F7A1A" font-weight="400" text-anchor="middle" opacity="1">format</text>
+<line x1="1844" y1="339" x2="1852" y2="339" stroke="#4F7A1A" stroke-width="1.2" opacity="1" marker-end="url(#arrow)"/>
+<rect x="1854" y="324" width="96" height="30" rx="8" fill="#EEF5E7" stroke="#C8F169" stroke-width="0.8" opacity="1"/>
+<text x="1902" y="343" font-family="Cascadia Mono, SFMono-Regular, Consolas, monospace" font-size="9" fill="#4F7A1A" font-weight="400" text-anchor="middle" opacity="1">build</text>
+<line x1="1952" y1="339" x2="1960" y2="339" stroke="#4F7A1A" stroke-width="1.2" opacity="1" marker-end="url(#arrow)"/>
+<rect x="1962" y="324" width="96" height="30" rx="8" fill="#EEF5E7" stroke="#C8F169" stroke-width="0.8" opacity="1"/>
+<text x="2010" y="343" font-family="Cascadia Mono, SFMono-Regular, Consolas, monospace" font-size="9" fill="#4F7A1A" font-weight="400" text-anchor="middle" opacity="1">typecheck</text>
+<line x1="2060" y1="339" x2="2068" y2="339" stroke="#4F7A1A" stroke-width="1.2" opacity="1" marker-end="url(#arrow)"/>
+<rect x="2070" y="324" width="96" height="30" rx="8" fill="#EEF5E7" stroke="#C8F169" stroke-width="0.8" opacity="1"/>
+<text x="2118" y="343" font-family="Cascadia Mono, SFMono-Regular, Consolas, monospace" font-size="9" fill="#4F7A1A" font-weight="400" text-anchor="middle" opacity="1">lint</text>
+<line x1="2168" y1="339" x2="2176" y2="339" stroke="#4F7A1A" stroke-width="1.2" opacity="1" marker-end="url(#arrow)"/>
+<rect x="2178" y="324" width="96" height="30" rx="8" fill="#EEF5E7" stroke="#C8F169" stroke-width="0.8" opacity="1"/>
+<text x="2226" y="343" font-family="Cascadia Mono, SFMono-Regular, Consolas, monospace" font-size="9" fill="#4F7A1A" font-weight="400" text-anchor="middle" opacity="1">test</text>
+<text x="1746" y="382" font-family="Microsoft YaHei, Noto Sans SC, Segoe UI, sans-serif" font-size="10.5" fill="#66756A" font-weight="400" text-anchor="start" opacity="1">GitHub Actions · 218 tests · Linux + PostgreSQL 16</text>
+<line x1="1746" y1="400" x2="2310" y2="400" stroke="#D8E2D4" />
+<text x="1746" y="426" font-family="Cascadia Mono, SFMono-Regular, Consolas, monospace" font-size="9.5" fill="#66756A" font-weight="400" text-anchor="start" opacity="1" letter-spacing="1.1">基础设施 / COMPOSE</text>
+<text x="1746" y="450" font-family="Microsoft YaHei, Noto Sans SC, Segoe UI, sans-serif" font-size="10.5" fill="#66756A" font-weight="400" text-anchor="start" opacity="1">PostgreSQL · Milvus · etcd · Redis（预留）</text>
+<text x="1746" y="472" font-family="Microsoft YaHei, Noto Sans SC, Segoe UI, sans-serif" font-size="10.5" fill="#66756A" font-weight="400" text-anchor="start" opacity="1">Attu :3100 · API :8000 · MCP :8001</text>
+<text x="1746" y="494" font-family="Microsoft YaHei, Noto Sans SC, Segoe UI, sans-serif" font-size="10.5" fill="#66756A" font-weight="400" text-anchor="start" opacity="1">Inference :8100 · Piper :8101</text>
+<rect x="1728" y="532" width="600" height="250" rx="18" fill="#FFFFFF" stroke="#D8E2D4" stroke-width="1.2" opacity="0.72"/>
+<text x="1746" y="560" font-family="Cascadia Mono, SFMono-Regular, Consolas, monospace" font-size="9.5" fill="#66756A" font-weight="400" text-anchor="start" opacity="1" letter-spacing="1.1">安全与约束 / GUARDRAILS</text>
+<circle cx="1750" cy="588" r="3" fill="#4F7A1A"/>
+<text x="1762" y="592" font-family="Microsoft YaHei, Noto Sans SC, Segoe UI, sans-serif" font-size="11" fill="#13231A" font-weight="700" text-anchor="start" opacity="1">JWT + refresh</text>
+<text x="1888" y="592" font-family="Microsoft YaHei, Noto Sans SC, Segoe UI, sans-serif" font-size="9.5" fill="#66756A" font-weight="400" text-anchor="start" opacity="1">业务接口统一鉴权，禁用用户拦截</text>
+<circle cx="1750" cy="626" r="3" fill="#4F7A1A"/>
+<text x="1762" y="630" font-family="Microsoft YaHei, Noto Sans SC, Segoe UI, sans-serif" font-size="11" fill="#13231A" font-weight="700" text-anchor="start" opacity="1">bcrypt</text>
+<text x="1888" y="630" font-family="Microsoft YaHei, Noto Sans SC, Segoe UI, sans-serif" font-size="9.5" fill="#66756A" font-weight="400" text-anchor="start" opacity="1">兼容旧库 $2b$ 哈希，cost 12</text>
+<circle cx="1750" cy="664" r="3" fill="#4F7A1A"/>
+<text x="1762" y="668" font-family="Microsoft YaHei, Noto Sans SC, Segoe UI, sans-serif" font-size="11" fill="#13231A" font-weight="700" text-anchor="start" opacity="1">用户隔离</text>
+<text x="1888" y="668" font-family="Microsoft YaHei, Noto Sans SC, Segoe UI, sans-serif" font-size="9.5" fill="#66756A" font-weight="400" text-anchor="start" opacity="1">所有查询按 user_id 过滤</text>
+<circle cx="1750" cy="702" r="3" fill="#4F7A1A"/>
+<text x="1762" y="706" font-family="Microsoft YaHei, Noto Sans SC, Segoe UI, sans-serif" font-size="11" fill="#13231A" font-weight="700" text-anchor="start" opacity="1">金额</text>
+<text x="1888" y="706" font-family="Microsoft YaHei, Noto Sans SC, Segoe UI, sans-serif" font-size="9.5" fill="#66756A" font-weight="400" text-anchor="start" opacity="1">BigInt「分」，不碰浮点</text>
+<circle cx="1750" cy="740" r="3" fill="#4F7A1A"/>
+<text x="1762" y="744" font-family="Microsoft YaHei, Noto Sans SC, Segoe UI, sans-serif" font-size="11" fill="#13231A" font-weight="700" text-anchor="start" opacity="1">密钥</text>
+<text x="1888" y="744" font-family="Microsoft YaHei, Noto Sans SC, Segoe UI, sans-serif" font-size="9.5" fill="#66756A" font-weight="400" text-anchor="start" opacity="1">LLM key 只落库，不回传前端</text>
+<rect x="1728" y="804" width="600" height="330" rx="18" fill="#FFFFFF" stroke="#D8E2D4" stroke-width="1.2" opacity="0.72"/>
+<text x="1746" y="832" font-family="Cascadia Mono, SFMono-Regular, Consolas, monospace" font-size="9.5" fill="#66756A" font-weight="400" text-anchor="start" opacity="1" letter-spacing="1.1">运行拓扑 / RUNTIME</text>
+<rect x="1746" y="852" width="150" height="48" rx="9" fill="#EEF5E7" stroke="#C8F169" stroke-width="1.2" opacity="1"/>
+<text x="1821" y="881" font-family="Microsoft YaHei, Noto Sans SC, Segoe UI, sans-serif" font-size="10.5" fill="#13231A" font-weight="700" text-anchor="middle" opacity="1">Browser</text>
+<rect x="1948" y="852" width="150" height="48" rx="9" fill="#EEF5E7" stroke="#C8F169" stroke-width="1.2" opacity="1"/>
+<text x="2023" y="881" font-family="Microsoft YaHei, Noto Sans SC, Segoe UI, sans-serif" font-size="10.5" fill="#13231A" font-weight="700" text-anchor="middle" opacity="1">API :8000</text>
+<rect x="2150" y="852" width="150" height="48" rx="9" fill="#EEF5E7" stroke="#C8F169" stroke-width="1.2" opacity="1"/>
+<text x="2225" y="881" font-family="Microsoft YaHei, Noto Sans SC, Segoe UI, sans-serif" font-size="10.5" fill="#13231A" font-weight="700" text-anchor="middle" opacity="1">MCP :8001</text>
+<rect x="1746" y="940" width="150" height="48" rx="9" fill="#FFFFFF" stroke="#D8E2D4" stroke-width="1.2" opacity="1"/>
+<text x="1821" y="969" font-family="Microsoft YaHei, Noto Sans SC, Segoe UI, sans-serif" font-size="10.5" fill="#13231A" font-weight="700" text-anchor="middle" opacity="1">PostgreSQL</text>
+<rect x="1948" y="940" width="150" height="48" rx="9" fill="#FFFFFF" stroke="#D8E2D4" stroke-width="1.2" opacity="1"/>
+<text x="2023" y="969" font-family="Microsoft YaHei, Noto Sans SC, Segoe UI, sans-serif" font-size="10.5" fill="#13231A" font-weight="700" text-anchor="middle" opacity="1">Inference</text>
+<rect x="2150" y="940" width="150" height="48" rx="9" fill="#FFFFFF" stroke="#D8E2D4" stroke-width="1.2" opacity="1"/>
+<text x="2225" y="969" font-family="Microsoft YaHei, Noto Sans SC, Segoe UI, sans-serif" font-size="10.5" fill="#13231A" font-weight="700" text-anchor="middle" opacity="1">Piper TTS</text>
+<line x1="1896" y1="876" x2="1948" y2="876" stroke="#173B2A" stroke-width="1.4" opacity="1" marker-end="url(#arrow)"/>
+<line x1="2098" y1="876" x2="2150" y2="876" stroke="#173B2A" stroke-width="1.4" opacity="1" marker-end="url(#arrow)"/>
+<line x1="2023" y1="900" x2="2023" y2="940" stroke="#173B2A" stroke-width="1.4" opacity="1" marker-end="url(#arrow)"/>
+<line x1="2098" y1="964" x2="2150" y2="964" stroke="#173B2A" stroke-width="1.4" opacity="1" marker-end="url(#arrow)"/>
+<line x1="1821" y1="900" x2="1821" y2="940" stroke="#173B2A" stroke-width="1.4" opacity="1" marker-end="url(#arrow)"/>
+<text x="1746" y="1024" font-family="Microsoft YaHei, Noto Sans SC, Segoe UI, sans-serif" font-size="9.5" fill="#66756A" font-weight="400" text-anchor="start" opacity="1">同源静态托管；TTS 可经 API 网关反向代理，避免直接暴露 sidecar。</text>
+<text x="1746" y="1050" font-family="Microsoft YaHei, Noto Sans SC, Segoe UI, sans-serif" font-size="9.5" fill="#66756A" font-weight="400" text-anchor="start" opacity="1">Milvus 仅在 RAG 开启时依赖；不可用时知识检索降级。</text>
+<text x="1746" y="1076" font-family="Microsoft YaHei, Noto Sans SC, Segoe UI, sans-serif" font-size="9.5" fill="#66756A" font-weight="400" text-anchor="start" opacity="1">移动端真机直接访问同一地址 + #/m。</text>
+<rect x="1728" y="1156" width="600" height="380" rx="18" fill="#FFFFFF" stroke="#D8E2D4" stroke-width="1.2" opacity="0.72"/>
+<text x="1746" y="1184" font-family="Cascadia Mono, SFMono-Regular, Consolas, monospace" font-size="9.5" fill="#66756A" font-weight="400" text-anchor="start" opacity="1" letter-spacing="1.1">本期边界 / SCOPE</text>
+<text x="1746" y="1216" font-family="Cascadia Mono, SFMono-Regular, Consolas, monospace" font-size="10" fill="#4F7A1A" font-weight="700" text-anchor="start" opacity="1">ASR</text>
+<text x="1818" y="1216" font-family="Microsoft YaHei, Noto Sans SC, Segoe UI, sans-serif" font-size="9.5" fill="#66756A" font-weight="400" text-anchor="start" opacity="1">未配置；当前仅文字输入</text>
+<text x="1746" y="1252" font-family="Cascadia Mono, SFMono-Regular, Consolas, monospace" font-size="10" fill="#4F7A1A" font-weight="700" text-anchor="start" opacity="1">Live2D</text>
+<text x="1818" y="1252" font-family="Microsoft YaHei, Noto Sans SC, Segoe UI, sans-serif" font-size="9.5" fill="#66756A" font-weight="400" text-anchor="start" opacity="1">Arch CC0；鲸鱼娘仅非商用</text>
+<text x="1746" y="1288" font-family="Cascadia Mono, SFMono-Regular, Consolas, monospace" font-size="10" fill="#4F7A1A" font-weight="700" text-anchor="start" opacity="1">RAG</text>
+<text x="1818" y="1288" font-family="Microsoft YaHei, Noto Sans SC, Segoe UI, sans-serif" font-size="9.5" fill="#66756A" font-weight="400" text-anchor="start" opacity="1">Milvus / inference 可选；失败降级</text>
+<text x="1746" y="1324" font-family="Cascadia Mono, SFMono-Regular, Consolas, monospace" font-size="10" fill="#4F7A1A" font-weight="700" text-anchor="start" opacity="1">历史引用</text>
+<text x="1818" y="1324" font-family="Microsoft YaHei, Noto Sans SC, Segoe UI, sans-serif" font-size="9.5" fill="#66756A" font-weight="400" text-anchor="start" opacity="1">详情页暂不返回 citations</text>
+<text x="1746" y="1360" font-family="Cascadia Mono, SFMono-Regular, Consolas, monospace" font-size="10" fill="#4F7A1A" font-weight="700" text-anchor="start" opacity="1">TTS</text>
+<text x="1818" y="1360" font-family="Microsoft YaHei, Noto Sans SC, Segoe UI, sans-serif" font-size="9.5" fill="#66756A" font-weight="400" text-anchor="start" opacity="1">Piper 中文 voice；可换 CosyVoice</text>
+<text x="1746" y="1396" font-family="Cascadia Mono, SFMono-Regular, Consolas, monospace" font-size="10" fill="#4F7A1A" font-weight="700" text-anchor="start" opacity="1">部署</text>
+<text x="1818" y="1396" font-family="Microsoft YaHei, Noto Sans SC, Segoe UI, sans-serif" font-size="9.5" fill="#66756A" font-weight="400" text-anchor="start" opacity="1">同源静态托管；sidecar 本地运行</text>
+<text x="1746" y="1432" font-family="Cascadia Mono, SFMono-Regular, Consolas, monospace" font-size="10" fill="#4F7A1A" font-weight="700" text-anchor="start" opacity="1">后续</text>
+<text x="1818" y="1432" font-family="Microsoft YaHei, Noto Sans SC, Segoe UI, sans-serif" font-size="9.5" fill="#66756A" font-weight="400" text-anchor="start" opacity="1">ASR、历史引用、移动悬浮入口</text>
+<text x="72" y="1576" font-family="Cascadia Mono, SFMono-Regular, Consolas, monospace" font-size="10.5" fill="#66756A" font-weight="400" text-anchor="start" opacity="1" letter-spacing="1.8">08</text>
+<text x="112" y="1576" font-family="Microsoft YaHei, Noto Sans SC, Segoe UI, sans-serif" font-size="16" fill="#13231A" font-weight="700" text-anchor="start" opacity="1">使用流程</text>
+<text x="188" y="1576" font-family="Cascadia Mono, SFMono-Regular, Consolas, monospace" font-size="10.5" fill="#66756A" font-weight="400" text-anchor="start" opacity="1" letter-spacing="1.1">/ USER JOURNEY</text>
+<line x1="72" y1="1588" x2="1692" y2="1588" stroke="#D8E2D4" stroke-width="1"/>
+<rect x="72" y="1592" width="2256" height="176" rx="18" fill="#FFFFFF" stroke="#D8E2D4" stroke-width="1.2" opacity="0.72"/>
+<text x="92" y="1620" font-family="Microsoft YaHei, Noto Sans SC, Segoe UI, sans-serif" font-size="11" fill="#66756A" font-weight="400" text-anchor="start" opacity="1">一次完整闭环：记录 → 理解 → 执行 → 反馈 → 陪伴 → 回看</text>
+<rect x="92" y="1638" width="298" height="108" rx="12" fill="#FFFFFF" stroke="#D8E2D4" stroke-width="1.2" opacity="1"/>
+<text x="106" y="1661" font-family="Cascadia Mono, SFMono-Regular, Consolas, monospace" font-size="9" fill="#4F7A1A" font-weight="400" text-anchor="start" opacity="1" letter-spacing="1.2">01</text>
+<text x="106" y="1684" font-family="Microsoft YaHei, Noto Sans SC, Segoe UI, sans-serif" font-size="13.5" fill="#13231A" font-weight="700" text-anchor="start" opacity="1">登录 / 注册</text>
+<text x="106" y="1706" font-family="Microsoft YaHei, Noto Sans SC, Segoe UI, sans-serif" font-size="9.8" fill="#66756A" font-weight="400" text-anchor="start" opacity="1">JWT + refresh</text>
+<text x="106" y="1722" font-family="Microsoft YaHei, Noto Sans SC, Segoe UI, sans-serif" font-size="9.8" fill="#66756A" font-weight="400" text-anchor="start" opacity="1">恢复会话</text>
+<line x1="390" y1="1692" x2="404" y2="1692" stroke="#4F7A1A" stroke-width="1.5" opacity="1" marker-end="url(#arrow)"/>
+<rect x="406" y="1638" width="298" height="108" rx="12" fill="#EEF5E7" stroke="#D8E2D4" stroke-width="1.2" opacity="1"/>
+<text x="420" y="1661" font-family="Cascadia Mono, SFMono-Regular, Consolas, monospace" font-size="9" fill="#4F7A1A" font-weight="400" text-anchor="start" opacity="1" letter-spacing="1.2">02</text>
+<text x="420" y="1684" font-family="Microsoft YaHei, Noto Sans SC, Segoe UI, sans-serif" font-size="13.5" fill="#13231A" font-weight="700" text-anchor="start" opacity="1">说一句 / 提问</text>
+<text x="420" y="1706" font-family="Microsoft YaHei, Noto Sans SC, Segoe UI, sans-serif" font-size="9.8" fill="#66756A" font-weight="400" text-anchor="start" opacity="1">「午饭 38」</text>
+<text x="420" y="1722" font-family="Microsoft YaHei, Noto Sans SC, Segoe UI, sans-serif" font-size="9.8" fill="#66756A" font-weight="400" text-anchor="start" opacity="1">「这个月还剩多少」</text>
+<line x1="704" y1="1692" x2="718" y2="1692" stroke="#4F7A1A" stroke-width="1.5" opacity="1" marker-end="url(#arrow)"/>
+<rect x="720" y="1638" width="298" height="108" rx="12" fill="#FFFFFF" stroke="#D8E2D4" stroke-width="1.2" opacity="1"/>
+<text x="734" y="1661" font-family="Cascadia Mono, SFMono-Regular, Consolas, monospace" font-size="9" fill="#4F7A1A" font-weight="400" text-anchor="start" opacity="1" letter-spacing="1.2">03</text>
+<text x="734" y="1684" font-family="Microsoft YaHei, Noto Sans SC, Segoe UI, sans-serif" font-size="13.5" fill="#13231A" font-weight="700" text-anchor="start" opacity="1">意图解析</text>
+<text x="734" y="1706" font-family="Microsoft YaHei, Noto Sans SC, Segoe UI, sans-serif" font-size="9.8" fill="#66756A" font-weight="400" text-anchor="start" opacity="1">JSON mode</text>
+<text x="734" y="1722" font-family="Microsoft YaHei, Noto Sans SC, Segoe UI, sans-serif" font-size="9.8" fill="#66756A" font-weight="400" text-anchor="start" opacity="1">zod 校验 + 兜底</text>
+<line x1="1018" y1="1692" x2="1032" y2="1692" stroke="#4F7A1A" stroke-width="1.5" opacity="1" marker-end="url(#arrow)"/>
+<rect x="1034" y="1638" width="298" height="108" rx="12" fill="#EEF5E7" stroke="#D8E2D4" stroke-width="1.2" opacity="1"/>
+<text x="1048" y="1661" font-family="Cascadia Mono, SFMono-Regular, Consolas, monospace" font-size="9" fill="#4F7A1A" font-weight="400" text-anchor="start" opacity="1" letter-spacing="1.2">04</text>
+<text x="1048" y="1684" font-family="Microsoft YaHei, Noto Sans SC, Segoe UI, sans-serif" font-size="13.5" fill="#13231A" font-weight="700" text-anchor="start" opacity="1">执行工具</text>
+<text x="1048" y="1706" font-family="Microsoft YaHei, Noto Sans SC, Segoe UI, sans-serif" font-size="9.8" fill="#66756A" font-weight="400" text-anchor="start" opacity="1">transaction / budget</text>
+<text x="1048" y="1722" font-family="Microsoft YaHei, Noto Sans SC, Segoe UI, sans-serif" font-size="9.8" fill="#66756A" font-weight="400" text-anchor="start" opacity="1">memory / knowledge</text>
+<line x1="1332" y1="1692" x2="1346" y2="1692" stroke="#4F7A1A" stroke-width="1.5" opacity="1" marker-end="url(#arrow)"/>
+<rect x="1348" y="1638" width="298" height="108" rx="12" fill="#FFFFFF" stroke="#D8E2D4" stroke-width="1.2" opacity="1"/>
+<text x="1362" y="1661" font-family="Cascadia Mono, SFMono-Regular, Consolas, monospace" font-size="9" fill="#4F7A1A" font-weight="400" text-anchor="start" opacity="1" letter-spacing="1.2">05</text>
+<text x="1362" y="1684" font-family="Microsoft YaHei, Noto Sans SC, Segoe UI, sans-serif" font-size="13.5" fill="#13231A" font-weight="700" text-anchor="start" opacity="1">生成回复</text>
+<text x="1362" y="1706" font-family="Microsoft YaHei, Noto Sans SC, Segoe UI, sans-serif" font-size="9.8" fill="#66756A" font-weight="400" text-anchor="start" opacity="1">自然语言</text>
+<text x="1362" y="1722" font-family="Microsoft YaHei, Noto Sans SC, Segoe UI, sans-serif" font-size="9.8" fill="#66756A" font-weight="400" text-anchor="start" opacity="1">引用 / 预算提醒</text>
+<line x1="1646" y1="1692" x2="1660" y2="1692" stroke="#4F7A1A" stroke-width="1.5" opacity="1" marker-end="url(#arrow)"/>
+<rect x="1662" y="1638" width="298" height="108" rx="12" fill="#EEF5E7" stroke="#D8E2D4" stroke-width="1.2" opacity="1"/>
+<text x="1676" y="1661" font-family="Cascadia Mono, SFMono-Regular, Consolas, monospace" font-size="9" fill="#4F7A1A" font-weight="400" text-anchor="start" opacity="1" letter-spacing="1.2">06</text>
+<text x="1676" y="1684" font-family="Microsoft YaHei, Noto Sans SC, Segoe UI, sans-serif" font-size="13.5" fill="#13231A" font-weight="700" text-anchor="start" opacity="1">语音 + 形象</text>
+<text x="1676" y="1706" font-family="Microsoft YaHei, Noto Sans SC, Segoe UI, sans-serif" font-size="9.8" fill="#66756A" font-weight="400" text-anchor="start" opacity="1">Piper WAV</text>
+<text x="1676" y="1722" font-family="Microsoft YaHei, Noto Sans SC, Segoe UI, sans-serif" font-size="9.8" fill="#66756A" font-weight="400" text-anchor="start" opacity="1">Live2D talking</text>
+<line x1="1960" y1="1692" x2="1974" y2="1692" stroke="#4F7A1A" stroke-width="1.5" opacity="1" marker-end="url(#arrow)"/>
+<rect x="1976" y="1638" width="298" height="108" rx="12" fill="#FFFFFF" stroke="#D8E2D4" stroke-width="1.2" opacity="1"/>
+<text x="1990" y="1661" font-family="Cascadia Mono, SFMono-Regular, Consolas, monospace" font-size="9" fill="#4F7A1A" font-weight="400" text-anchor="start" opacity="1" letter-spacing="1.2">07</text>
+<text x="1990" y="1684" font-family="Microsoft YaHei, Noto Sans SC, Segoe UI, sans-serif" font-size="13.5" fill="#13231A" font-weight="700" text-anchor="start" opacity="1">历史 / 关怀</text>
+<text x="1990" y="1706" font-family="Microsoft YaHei, Noto Sans SC, Segoe UI, sans-serif" font-size="9.8" fill="#66756A" font-weight="400" text-anchor="start" opacity="1">sessions / memories</text>
+<text x="1990" y="1722" font-family="Microsoft YaHei, Noto Sans SC, Segoe UI, sans-serif" font-size="9.8" fill="#66756A" font-weight="400" text-anchor="start" opacity="1">主动消息回流</text>
+<text x="92" y="1762" font-family="Microsoft YaHei, Noto Sans SC, Segoe UI, sans-serif" font-size="10" fill="#66756A" font-weight="400" text-anchor="start" opacity="1">记忆与会话持久化后，下一次对话自动带回上下文；主动关怀任务每 60s 检查一次。</text>
+<line x1="72" y1="1802" x2="2328" y2="1802" stroke="#D8E2D4"/>
+<text x="72" y="1824" font-family="Cascadia Mono, SFMono-Regular, Consolas, monospace" font-size="9.5" fill="#66756A" font-weight="400" text-anchor="start" opacity="1">e-diot · CyberBudget TypeScript rewrite · 架构图依据当前 main 分支代码结构整理</text>
+<text x="2328" y="1824" font-family="Cascadia Mono, SFMono-Regular, Consolas, monospace" font-size="9.5" fill="#66756A" font-weight="400" text-anchor="end" opacity="1">实线：已实现主链路 · 虚线：可选 / 降级 / 后续</text>
+</svg>
