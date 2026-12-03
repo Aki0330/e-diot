@@ -422,7 +422,7 @@ export function ChatPage({ active, onDataChanged }: ChatPageProps) {
     <div className="page chat-immersive-page">
       <div className="chat-immersive">
         <div className={`chat-stage-shell${inputOpen ? " input-open" : ""}`}>
-          <Live2DStage model={model} status={avatarStatus} />
+          <Live2DStage model={model} status={avatarStatus} active={active} />
 
           <div className="chat-topbar">
             <button type="button" className="chat-pill" onClick={openHistory}>

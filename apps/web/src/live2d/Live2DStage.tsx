@@ -84,6 +84,7 @@ export type AvatarModel = "arch" | "whale";
 export interface Live2DStageProps {
   readonly status: Live2DStatus;
   readonly model?: AvatarModel;
+  readonly active?: boolean;
   readonly className?: string;
 }
 
@@ -93,13 +94,19 @@ export interface Live2DStageProps {
  * 只负责渲染 + 简单状态，不碰聊天/TTS；TTS 播放时由父组件传 status="talking"，
  * 这里做简单的嘴巴开合，不做音频振幅/viseme。
  */
-export function Live2DStage({ status, model = "arch", className }: Live2DStageProps) {
+export function Live2DStage({
+  status,
+  model = "arch",
+  active = true,
+  className,
+}: Live2DStageProps) {
   const hostRef = useRef<HTMLDivElement | null>(null);
   const modelRef = useRef<Live2DModelLike | null>(null);
   const statusRef = useRef<Live2DStatus>(status);
   const mouthRef = useRef(0);
   const baseScaleRef = useRef(1);
   const zoomRef = useRef(1);
+  const fitRef = useRef<(() => void) | null>(null);
   const [phase, setPhase] = useState<"loading" | "ready" | "error">("loading");
 
   useEffect(() => {
@@ -148,6 +155,8 @@ export function Live2DStage({ status, model = "arch", className }: Live2DStagePr
           if (app === null) return;
           const width = Math.max(host.clientWidth, 1);
           const height = Math.max(host.clientHeight, 1);
+          // 页面被 display:none 时不要缩到 1x1；等重新可见后由 active/ResizeObserver 恢复。
+          if (host.clientWidth < 2 || host.clientHeight < 2) return;
           app.renderer.resize(width, height);
           modelInstance.scale.set(1);
           const baseScale =
@@ -156,6 +165,7 @@ export function Live2DStage({ status, model = "arch", className }: Live2DStagePr
           modelInstance.scale.set(baseScale);
           modelInstance.position.set(width / 2, height / 2);
         };
+        fitRef.current = fit;
         observer = new ResizeObserver(fit);
         observer.observe(host);
         fit();
@@ -200,11 +210,23 @@ export function Live2DStage({ status, model = "arch", className }: Live2DStagePr
     return () => {
       disposed = true;
       observer?.disconnect();
+      fitRef.current = null;
       modelRef.current = null;
       app?.destroy(true, { children: true });
       host.replaceChildren();
     };
   }, [model]);
+
+  useEffect(() => {
+    if (!active) return;
+    // display:none -> block 时 ResizeObserver 不保证触发；回到对话页主动再 fit 一次。
+    const frame = window.requestAnimationFrame(() => fitRef.current?.());
+    const timer = window.setTimeout(() => fitRef.current?.(), 120);
+    return () => {
+      window.cancelAnimationFrame(frame);
+      window.clearTimeout(timer);
+    };
+  }, [active]);
 
   return (
     <div className={`live2d-stage${className === undefined ? "" : ` ${className}`}`} ref={hostRef}>
