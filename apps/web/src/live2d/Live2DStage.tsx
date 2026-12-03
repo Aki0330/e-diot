@@ -43,7 +43,10 @@ declare global {
   }
 }
 
-const MODEL_URL = "/live2d/arch-chan/arch-chan.model3.json";
+const MODEL_URLS: Record<AvatarModel, string> = {
+  arch: "/live2d/arch-chan/arch-chan.model3.json",
+  whale: "/live2d/whale-girl/c_0120.model3.json",
+};
 const VENDOR_SCRIPTS = [
   "/live2d/vendor/pixi.min.js",
   "/live2d/vendor/live2dcubismcore.min.js",
@@ -76,8 +79,11 @@ async function ensureVendor(): Promise<void> {
   await vendorPromise;
 }
 
+export type AvatarModel = "arch" | "whale";
+
 export interface Live2DStageProps {
   readonly status: Live2DStatus;
+  readonly model?: AvatarModel;
   readonly className?: string;
 }
 
@@ -87,11 +93,13 @@ export interface Live2DStageProps {
  * 只负责渲染 + 简单状态，不碰聊天/TTS；TTS 播放时由父组件传 status="talking"，
  * 这里做简单的嘴巴开合，不做音频振幅/viseme。
  */
-export function Live2DStage({ status, className }: Live2DStageProps) {
+export function Live2DStage({ status, model = "arch", className }: Live2DStageProps) {
   const hostRef = useRef<HTMLDivElement | null>(null);
   const modelRef = useRef<Live2DModelLike | null>(null);
   const statusRef = useRef<Live2DStatus>(status);
   const mouthRef = useRef(0);
+  const baseScaleRef = useRef(1);
+  const zoomRef = useRef(1);
   const [phase, setPhase] = useState<"loading" | "ready" | "error">("loading");
 
   useEffect(() => {
@@ -104,6 +112,10 @@ export function Live2DStage({ status, className }: Live2DStageProps) {
     let observer: ResizeObserver | null = null;
     const host = hostRef.current;
     if (host === null) return;
+
+    setPhase("loading");
+    baseScaleRef.current = 1;
+    zoomRef.current = 1;
 
     void (async () => {
       try {
@@ -123,24 +135,26 @@ export function Live2DStage({ status, className }: Live2DStageProps) {
         app.view.className = "live2d-canvas";
         host.appendChild(app.view);
 
-        const model = await pixi.live2d.Live2DModel.from(MODEL_URL);
+        const modelInstance = await pixi.live2d.Live2DModel.from(MODEL_URLS[model]);
         if (disposed) {
           app.destroy(true, { children: true });
           return;
         }
-        model.anchor.set(0.5, 0.5);
-        app.stage.addChild(model);
-        modelRef.current = model;
+        modelInstance.anchor.set(0.5, 0.5);
+        app.stage.addChild(modelInstance);
+        modelRef.current = modelInstance;
 
         const fit = (): void => {
           if (app === null) return;
           const width = Math.max(host.clientWidth, 1);
           const height = Math.max(host.clientHeight, 1);
           app.renderer.resize(width, height);
-          model.scale.set(1);
-          const scale = Math.min(width / model.width, height / model.height) * 0.94;
-          model.scale.set(scale);
-          model.position.set(width / 2, height / 2);
+          modelInstance.scale.set(1);
+          const baseScale =
+            Math.min(width / modelInstance.width, height / modelInstance.height) * 0.94;
+          baseScaleRef.current = baseScale;
+          modelInstance.scale.set(baseScale);
+          modelInstance.position.set(width / 2, height / 2);
         };
         observer = new ResizeObserver(fit);
         observer.observe(host);
@@ -148,7 +162,7 @@ export function Live2DStage({ status, className }: Live2DStageProps) {
 
         const setParam = (id: string, value: number): void => {
           try {
-            const core = model.internalModel.coreModel;
+            const core = modelInstance.internalModel.coreModel;
             const index = core.getParameterIndex(id);
             if (index >= 0) core.setParameterValueByIndex(index, value);
           } catch {
@@ -167,6 +181,15 @@ export function Live2DStage({ status, className }: Live2DStageProps) {
           const target = statusRef.current === "talking" ? 0.45 + 0.45 * Math.sin(t * 12) : 0;
           mouthRef.current += (target - mouthRef.current) * 0.3;
           setParam("ParamMouthOpenY", mouthRef.current);
+
+          const targetZoom =
+            statusRef.current === "thinking"
+              ? 1.06
+              : statusRef.current === "talking"
+                ? 1.04
+                : 1 + Math.sin(t * 0.45) * 0.012;
+          zoomRef.current += (targetZoom - zoomRef.current) * 0.06;
+          modelInstance.scale.set(baseScaleRef.current * zoomRef.current);
         });
         setPhase("ready");
       } catch {
@@ -181,7 +204,7 @@ export function Live2DStage({ status, className }: Live2DStageProps) {
       app?.destroy(true, { children: true });
       host.replaceChildren();
     };
-  }, []);
+  }, [model]);
 
   return (
     <div className={`live2d-stage${className === undefined ? "" : ` ${className}`}`} ref={hostRef}>

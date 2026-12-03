@@ -1,11 +1,17 @@
-import { useCallback, useEffect, useRef, useState, type KeyboardEvent } from "react";
+import {
+  useCallback,
+  useEffect,
+  useRef,
+  useState,
+  type CSSProperties,
+  type KeyboardEvent,
+} from "react";
 
 import { api } from "../api/client.js";
 import type { ChatResponse, CitationItem, ChatSessionDetail, SessionItem } from "../api/types.js";
 import { useToast } from "../components/Toast.js";
-import { useMediaQuery } from "../hooks/useMediaQuery.js";
 import { useSpeech } from "../hooks/useSpeech.js";
-import { Live2DStage, type Live2DStatus } from "../live2d/Live2DStage.js";
+import { Live2DStage, type AvatarModel, type Live2DStatus } from "../live2d/Live2DStage.js";
 import { INTENT_LABELS, formatContent } from "../utils/format.js";
 
 const CATEGORY_LABELS: Record<string, string> = {
@@ -17,19 +23,13 @@ function citationCategoryLabel(category: string): string {
   return CATEGORY_LABELS[category] ?? category;
 }
 
-const SUGGESTIONS = [
-  "午餐花了50元",
-  "这个月餐饮花了多少",
-  "餐饮2000，交通500，购物1000",
-  "还剩多少预算",
-  "帮我看看最近的账单",
-];
-
 const AVATAR_STATUS_LABEL: Record<Live2DStatus, string> = {
   idle: "待机",
   thinking: "思考中",
   talking: "说话中",
 };
+
+const USER_BUBBLE_MS = 4000;
 
 interface ChatMessage {
   readonly role: "user" | "assistant";
@@ -61,62 +61,96 @@ function timeLabel(iso: string): string {
     : `${String(date.getHours()).padStart(2, "0")}:${String(date.getMinutes()).padStart(2, "0")}`;
 }
 
-interface SessionGroup {
-  readonly label: string;
-  readonly items: SessionItem[];
+function replyDuration(text: string): number {
+  return Math.min(30_000, 3000 + Math.ceil(text.length / 20) * 1000);
 }
 
-function groupSessions(sessions: readonly SessionItem[]): SessionGroup[] {
-  const groups: SessionGroup[] = [];
-  for (const session of sessions) {
-    const label = dayLabel(session.updated_at);
-    const last = groups[groups.length - 1];
-    if (last !== undefined && last.label === label) {
-      last.items.push(session);
-    } else {
-      groups.push({ label, items: [session] });
-    }
-  }
-  return groups;
+function initialModel(): AvatarModel {
+  if (typeof window === "undefined") return "arch";
+  const fromQuery = new URLSearchParams(window.location.search).get("model");
+  if (fromQuery === "whale" || fromQuery === "arch") return fromQuery;
+  return window.localStorage.getItem("cb_avatar_model") === "whale" ? "whale" : "arch";
 }
 
-interface SessionListProps {
-  readonly sessions: readonly SessionItem[];
-  readonly currentSessionId: string | null;
-  readonly onSelect: (sessionId: string) => void;
-  readonly onDelete: (sessionId: string) => void;
+interface MessageBodyProps {
+  readonly message: ChatMessage;
+  readonly feedbackDone: Record<number, string>;
+  readonly onFeedback: (
+    messageId: number | undefined,
+    value: "helpful" | "inaccurate" | "mute",
+  ) => void;
 }
 
-function SessionList({ sessions, currentSessionId, onSelect, onDelete }: SessionListProps) {
-  const groups = groupSessions(sessions);
+function MessageBody({ message, feedbackDone, onFeedback }: MessageBodyProps) {
   return (
-    <div className="session-groups">
-      {groups.map((group) => (
-        <div className="session-group" key={group.label}>
-          <div className="session-group-title">{group.label}</div>
-          {group.items.map((session) => (
-            <div
-              key={session.session_id}
-              className={`rail-session${session.session_id === currentSessionId ? " active" : ""}`}
-              onClick={() => onSelect(session.session_id)}
-            >
-              <span className="session-main">
-                <span className="t">{session.title || "未命名会话"}</span>
-                <span className="session-time">{timeLabel(session.updated_at)}</span>
-              </span>
-              <button
-                className="del"
-                onClick={(event) => {
-                  event.stopPropagation();
-                  onDelete(session.session_id);
-                }}
-              >
-                ✕
-              </button>
-            </div>
-          ))}
+    <div className="immersive-message-body">
+      {message.isProactive === true && (
+        <div className="immersive-message-meta">
+          <span className="badge amber tiny">主动消息</span>
         </div>
-      ))}
+      )}
+      <div
+        className="immersive-message-text"
+        dangerouslySetInnerHTML={{ __html: formatContent(message.content) }}
+      />
+      {message.role === "assistant" && message.intentType && message.graphPath && (
+        <div className="msg-trace">
+          {INTENT_LABELS[message.intentType] ?? message.intentType} · {message.graphPath}
+        </div>
+      )}
+      {message.role === "assistant" &&
+        message.citations !== undefined &&
+        message.citations.length > 0 && (
+          <div className="immersive-citations">
+            <div className="immersive-citations-title">📚 知识库来源</div>
+            {message.citations.map((citation, index) => (
+              <div className="immersive-citation" key={index}>
+                <span>
+                  来源[{index + 1}] · {citationCategoryLabel(citation.category)} · 相关度{" "}
+                  {citation.score.toFixed(4)}
+                </span>
+                <p>
+                  {citation.content.length > 120
+                    ? `${citation.content.slice(0, 120)}…`
+                    : citation.content}
+                </p>
+                {citation.tags.length > 0 && <small>🏷️ {citation.tags.join(" / ")}</small>}
+              </div>
+            ))}
+          </div>
+        )}
+      {message.isProactive === true && message.messageId !== undefined && (
+        <div className="immersive-feedback">
+          {feedbackDone[message.messageId] !== undefined ? (
+            <span className="profile-hint">
+              已反馈：
+              {feedbackDone[message.messageId] === "mute"
+                ? "暂停提醒"
+                : feedbackDone[message.messageId] === "inaccurate"
+                  ? "不准确"
+                  : "有帮助"}
+            </span>
+          ) : (
+            <>
+              <button
+                className="memory-btn"
+                onClick={() => onFeedback(message.messageId, "helpful")}
+              >
+                有帮助
+              </button>
+              <button
+                className="memory-btn"
+                onClick={() => onFeedback(message.messageId, "inaccurate")}
+              >
+                不准确
+              </button>
+              <button className="memory-btn" onClick={() => onFeedback(message.messageId, "mute")}>
+                暂时别提醒
+              </button>
+            </>
+          )}
+        </div>
+      )}
     </div>
   );
 }
@@ -128,33 +162,61 @@ export interface ChatPageProps {
   readonly onDataChanged: () => void;
 }
 
-/** 对话页：会话列表 + 消息流 + 输入框（对应旧 initChatPage 及全部 chat 交互） */
+/** 对话页：虚拟人主界面 + 气泡输入/回复 + 历史会话。 */
 export function ChatPage({ active, onDataChanged }: ChatPageProps) {
   const toast = useToast();
   const [sessions, setSessions] = useState<readonly SessionItem[]>([]);
   const [currentSessionId, setCurrentSessionId] = useState<string | null>(null);
   const [messages, setMessages] = useState<readonly ChatMessage[]>([]);
   const [input, setInput] = useState("");
+  const [inputOpen, setInputOpen] = useState(false);
   const [sending, setSending] = useState(false);
-  const [sessionsOpen, setSessionsOpen] = useState(false);
+  const [historyOpen, setHistoryOpen] = useState(false);
+  const [historyDetail, setHistoryDetail] = useState(false);
   const [feedbackDone, setFeedbackDone] = useState<Record<number, string>>({});
   const [ttsOn, setTtsOn] = useState(true);
-  const [companionOpen, setCompanionOpen] = useState(false);
-  const isMobile = useMediaQuery("(max-width: 1099px)");
+  const [model, setModel] = useState<AvatarModel>(initialModel);
+  const [userBubble, setUserBubble] = useState<string | null>(null);
+  const [replyBubble, setReplyBubble] = useState<ChatMessage | null>(null);
+  const [keyboardOffset, setKeyboardOffset] = useState(0);
+
+  const inputRef = useRef<HTMLTextAreaElement | null>(null);
+  const userTimerRef = useRef<number | null>(null);
+  const replyTimerRef = useRef<number | null>(null);
 
   const { speaking, speak, stop } = useSpeech();
   const avatarStatus: Live2DStatus = speaking ? "talking" : sending ? "thinking" : "idle";
+
+  const clearBubbleTimers = useCallback((): void => {
+    if (userTimerRef.current !== null) {
+      window.clearTimeout(userTimerRef.current);
+      userTimerRef.current = null;
+    }
+    if (replyTimerRef.current !== null) {
+      window.clearTimeout(replyTimerRef.current);
+      replyTimerRef.current = null;
+    }
+  }, []);
+
+  const showUserBubble = useCallback((text: string): void => {
+    if (userTimerRef.current !== null) window.clearTimeout(userTimerRef.current);
+    setUserBubble(text);
+    userTimerRef.current = window.setTimeout(() => setUserBubble(null), USER_BUBBLE_MS);
+  }, []);
+
+  const showReplyBubble = useCallback((message: ChatMessage): void => {
+    if (replyTimerRef.current !== null) window.clearTimeout(replyTimerRef.current);
+    setReplyBubble(message);
+    replyTimerRef.current = window.setTimeout(
+      () => setReplyBubble(null),
+      replyDuration(message.content),
+    );
+  }, []);
 
   const toggleTts = (): void => {
     setTtsOn((value) => !value);
     if (ttsOn) stop();
   };
-
-  const messagesRef = useRef<HTMLDivElement>(null);
-
-  useEffect(() => {
-    if (!active) stop();
-  }, [active, stop]);
 
   const loadSessions = useCallback(async (): Promise<void> => {
     try {
@@ -170,54 +232,89 @@ export function ChatPage({ active, onDataChanged }: ChatPageProps) {
   }, [loadSessions]);
 
   useEffect(() => {
-    if (!active) return;
-    const element = messagesRef.current;
-    if (element !== null) element.scrollTop = element.scrollHeight;
-  }, [active, messages, sending]);
+    if (!active) stop();
+  }, [active, stop]);
+
+  useEffect(() => {
+    return () => {
+      clearBubbleTimers();
+      stop();
+    };
+  }, [clearBubbleTimers, stop]);
+
+  useEffect(() => {
+    if (!inputOpen) return;
+    const element = inputRef.current;
+    if (element === null) return;
+    element.focus();
+    element.style.height = "auto";
+    element.style.height = `${Math.min(element.scrollHeight, 120)}px`;
+  }, [inputOpen]);
+
+  useEffect(() => {
+    const viewport = window.visualViewport;
+    if (viewport === null) return;
+    const update = (): void => {
+      setKeyboardOffset(Math.max(0, window.innerHeight - viewport.height - viewport.offsetTop));
+    };
+    update();
+    viewport.addEventListener("resize", update);
+    viewport.addEventListener("scroll", update);
+    return () => {
+      viewport.removeEventListener("resize", update);
+      viewport.removeEventListener("scroll", update);
+    };
+  }, []);
 
   const send = async (raw: string): Promise<void> => {
     const message = raw.trim();
     if (message === "" || sending) return;
 
     stop();
+    clearBubbleTimers();
+    setReplyBubble(null);
     setInput("");
+    setInputOpen(false);
     setSending(true);
+    showUserBubble(message);
     setMessages((prev) => [...prev, { role: "user", content: message }]);
 
     try {
       const data: ChatResponse = await api.chat(message, currentSessionId);
+      const reply: ChatMessage = {
+        role: "assistant",
+        content: data.response,
+        intentType: data.intent_type,
+        graphPath: data.graph_path,
+        citations: data.citations ?? [],
+      };
       setCurrentSessionId(data.session_id);
-      setMessages((prev) => [
-        ...prev,
-        {
-          role: "assistant",
-          content: data.response,
-          intentType: data.intent_type,
-          graphPath: data.graph_path,
-          citations: data.citations ?? [],
-        },
-      ]);
+      setMessages((prev) => [...prev, reply]);
+      setUserBubble(null);
       await loadSessions();
+      setSending(false);
+      showReplyBubble(reply);
       if (ttsOn && data.response.trim() !== "") void speak(data.response);
       if (/花了|赚了|买了|预算|分配/.test(message)) onDataChanged();
     } catch (error) {
-      setMessages((prev) => [
-        ...prev,
-        {
-          role: "assistant",
-          content: `抱歉，出了点问题：${error instanceof Error ? error.message : String(error)}`,
-        },
-      ]);
-    } finally {
+      const reply: ChatMessage = {
+        role: "assistant",
+        content: `抱歉，出了点问题：${error instanceof Error ? error.message : String(error)}`,
+      };
+      setMessages((prev) => [...prev, reply]);
+      setUserBubble(null);
       setSending(false);
+      showReplyBubble(reply);
     }
   };
 
   const switchSession = async (sessionId: string): Promise<void> => {
     if (sessionId === currentSessionId) return;
     stop();
+    clearBubbleTimers();
+    setUserBubble(null);
+    setReplyBubble(null);
     setCurrentSessionId(sessionId);
-    setMessages([]);
     try {
       const detail: ChatSessionDetail = await api.sessionDetail(sessionId);
       setMessages(
@@ -236,10 +333,22 @@ export function ChatPage({ active, onDataChanged }: ChatPageProps) {
     await loadSessions();
   };
 
+  const openSession = async (sessionId: string): Promise<void> => {
+    await switchSession(sessionId);
+    setHistoryDetail(true);
+  };
+
   const newSession = (): void => {
     stop();
+    clearBubbleTimers();
+    setUserBubble(null);
+    setReplyBubble(null);
     setCurrentSessionId(null);
     setMessages([]);
+    setInput("");
+    setInputOpen(false);
+    setHistoryOpen(false);
+    setHistoryDetail(false);
     void loadSessions();
   };
 
@@ -248,8 +357,13 @@ export function ChatPage({ active, onDataChanged }: ChatPageProps) {
     try {
       await api.deleteSession(sessionId);
       if (sessionId === currentSessionId) {
+        stop();
+        clearBubbleTimers();
+        setUserBubble(null);
+        setReplyBubble(null);
         setCurrentSessionId(null);
         setMessages([]);
+        setHistoryDetail(false);
       }
       await loadSessions();
     } catch {
@@ -273,9 +387,7 @@ export function ChatPage({ active, onDataChanged }: ChatPageProps) {
             : "谢谢反馈",
         "success",
       );
-      if (result.snooze_until !== null) {
-        setSessionsOpen(false);
-      }
+      if (result.snooze_until !== null) setHistoryOpen(false);
     } catch (cause) {
       toast(cause instanceof Error ? cause.message : String(cause), "error");
     }
@@ -288,338 +400,211 @@ export function ChatPage({ active, onDataChanged }: ChatPageProps) {
     }
   };
 
+  const openHistory = (): void => {
+    stop();
+    clearBubbleTimers();
+    setUserBubble(null);
+    setReplyBubble(null);
+    setHistoryOpen(true);
+    setHistoryDetail(false);
+    void loadSessions();
+  };
+
+  const closeHistory = (): void => {
+    setHistoryOpen(false);
+    setHistoryDetail(false);
+  };
+
+  const currentTitle =
+    sessions.find((session) => session.session_id === currentSessionId)?.title ?? "当前会话";
+
   return (
-    <div className="page">
-      <div className="page-head">
-        <div>
-          <p className="eyebrow">AI 助手 · 说句话就记好</p>
-          <h2 className="page-title">AI 助手</h2>
-          <p className="page-desc">日常怎么说话就怎么记；查花销、分预算，一句话也能问。</p>
-        </div>
-        <div className="head-side">
-          <button className="btn-primary" onClick={newSession}>
-            ＋ 新对话
-          </button>
-        </div>
-      </div>
+    <div className="page chat-immersive-page">
+      <div className="chat-immersive">
+        <div className="chat-stage-shell">
+          <Live2DStage model={model} status={avatarStatus} />
 
-      <div className="chat-page">
-        <section className="chat-panel">
-          <div className="chat-panel-head">
-            <span className="badge ink tiny">
-              {currentSessionId === null ? "新会话" : "会话中"}
-            </span>
-            {isMobile && (
-              <button
-                type="button"
-                className="chat-companion-pill"
-                onClick={() => setCompanionOpen(true)}
-                aria-label="打开小账"
-              >
-                <img src="/live2d/arch-chan/avatar.png" alt="" />
-                <span>
-                  <b>小账</b>
-                  <small>{AVATAR_STATUS_LABEL[avatarStatus]}</small>
-                </span>
-              </button>
-            )}
-            <div className="chat-panel-actions">
-              <button
-                className="memory-btn chat-sessions-btn"
-                onClick={() => setSessionsOpen(true)}
-              >
-                历史会话 {sessions.length}
-              </button>
-              <span className="badge lime tiny">自然语言</span>
-            </div>
-          </div>
-
-          <div className="chat-messages" ref={messagesRef}>
-            {messages.length === 0 && !sending && (
-              <div className="chat-welcome">
-                <div className="chat-welcome-emoji">👋</div>
-                <div className="chat-welcome-title">今天想记点什么？</div>
-                <div className="chat-welcome-sub">
-                  说一句就行，比如「早餐 12 块」。也可以让我帮你看看这个月的花销。
-                </div>
-                <div className="chat-suggestions">
-                  {SUGGESTIONS.map((suggestion) => (
-                    <button
-                      key={suggestion}
-                      className="chat-suggestion"
-                      onClick={() => void send(suggestion)}
-                    >
-                      {suggestion}
-                    </button>
-                  ))}
-                </div>
-              </div>
-            )}
-
-            {messages.map((message, index) => (
-              <div key={index} className={`message ${message.role}`}>
-                <div className="message-avatar">{message.role === "user" ? "😎" : "🤖"}</div>
-                <div>
-                  {message.isProactive === true && (
-                    <div className="proactive-head">
-                      <span className="badge amber tiny">主动消息</span>
-                    </div>
-                  )}
-                  <div
-                    className="message-bubble"
-                    dangerouslySetInnerHTML={{ __html: formatContent(message.content) }}
-                  />
-                  {message.role === "assistant" && message.intentType && message.graphPath && (
-                    <div className="msg-trace">
-                      {INTENT_LABELS[message.intentType] ?? message.intentType} ·{" "}
-                      {message.graphPath}
-                    </div>
-                  )}
-                  {message.role === "assistant" &&
-                    message.citations !== undefined &&
-                    message.citations.length > 0 && (
-                      <div className="msg-sources">
-                        <div className="msg-sources-title">📚 知识库来源</div>
-                        {message.citations.map((citation, citationIndex) => (
-                          <div className="msg-source" key={citationIndex}>
-                            <span className="msg-source-head">
-                              来源[{citationIndex + 1}] · {citationCategoryLabel(citation.category)}{" "}
-                              · 相关度 {citation.score.toFixed(4)}
-                            </span>
-                            <div className="msg-source-body">
-                              {citation.content.length > 120
-                                ? `${citation.content.slice(0, 120)}…`
-                                : citation.content}
-                            </div>
-                            {citation.tags.length > 0 && (
-                              <div className="msg-source-tags">🏷️ {citation.tags.join(" / ")}</div>
-                            )}
-                          </div>
-                        ))}
-                      </div>
-                    )}
-                  {message.isProactive === true && message.messageId !== undefined && (
-                    <div className="proactive-feedback">
-                      {feedbackDone[message.messageId] !== undefined ? (
-                        <span className="profile-hint">
-                          已反馈：
-                          {feedbackDone[message.messageId] === "mute"
-                            ? "暂停提醒"
-                            : feedbackDone[message.messageId] === "inaccurate"
-                              ? "不准确"
-                              : "有帮助"}
-                        </span>
-                      ) : (
-                        <>
-                          <button
-                            className="memory-btn"
-                            onClick={() => void sendFeedback(message.messageId, "helpful")}
-                          >
-                            有帮助
-                          </button>
-                          <button
-                            className="memory-btn"
-                            onClick={() => void sendFeedback(message.messageId, "inaccurate")}
-                          >
-                            不准确
-                          </button>
-                          <button
-                            className="memory-btn"
-                            onClick={() => void sendFeedback(message.messageId, "mute")}
-                          >
-                            暂时别提醒
-                          </button>
-                        </>
-                      )}
-                    </div>
-                  )}
-                </div>
-              </div>
-            ))}
-
-            {sending && (
-              <div className="typing-dots">
-                <span />
-                <span />
-                <span />
-              </div>
-            )}
-          </div>
-
-          <div className="chat-input-area">
-            <div className="chat-input-wrap">
-              <textarea
-                id="chat-input"
-                rows={1}
-                placeholder="输入消息..."
-                value={input}
-                onChange={(event) => {
-                  setInput(event.target.value);
-                  const element = event.currentTarget;
-                  element.style.height = "auto";
-                  element.style.height = `${Math.min(element.scrollHeight, 100)}px`;
-                }}
-                onKeyDown={handleKeyDown}
-              />
-            </div>
-            <button className="btn-send" disabled={sending} onClick={() => void send(input)}>
-              ➤
+          <div className="chat-topbar">
+            <button type="button" className="chat-pill" onClick={openHistory}>
+              历史会话
+            </button>
+            <button type="button" className={`chat-pill${ttsOn ? " on" : ""}`} onClick={toggleTts}>
+              {ttsOn ? "语音开" : "语音关"}
             </button>
           </div>
-        </section>
 
-        <aside className="chat-rail">
-          {!isMobile && (
-            <div className="chat-avatar-card">
-              <div className="chat-avatar-head">
-                <div>
-                  <span className="chat-avatar-kicker">E-DIOT · COMPANION</span>
-                  <b>小账</b>
-                </div>
-                <button
-                  type="button"
-                  className={`chat-avatar-voice${ttsOn ? " on" : ""}`}
-                  onClick={toggleTts}
-                >
-                  {ttsOn ? "语音开" : "语音关"}
-                </button>
-              </div>
-              <div className="chat-avatar-stage">
-                <Live2DStage status={avatarStatus} />
-                <span className={`chat-avatar-state ${avatarStatus}`}>
-                  {AVATAR_STATUS_LABEL[avatarStatus]}
-                </span>
-              </div>
-              <p className="chat-avatar-caption">
-                她被叫「小账」。说一句，她记下来；问她这个月花在哪，她会看着你答。
-              </p>
+          {userBubble !== null && (
+            <div className="chat-bubble chat-bubble-user" aria-live="polite">
+              {userBubble}
             </div>
           )}
 
-          <div className="rail-card">
-            <div className="rail-title">会话 / SESSIONS</div>
-            <div className="rail-sessions">
-              <SessionList
-                sessions={sessions}
-                currentSessionId={currentSessionId}
-                onSelect={(sessionId) => void switchSession(sessionId)}
-                onDelete={(sessionId) => void deleteSession(sessionId)}
-              />
-              {sessions.length === 0 && (
-                <p className="rail-empty">还没有历史会话，先聊一句试试。</p>
-              )}
-            </div>
-          </div>
-
-          <div className="rail-card">
-            <div className="rail-title">快速输入 / PROMPTS</div>
-            <div className="chat-suggestions">
-              {SUGGESTIONS.slice(0, 3).map((suggestion) => (
-                <button
-                  key={suggestion}
-                  className="chat-suggestion"
-                  onClick={() => void send(suggestion)}
-                >
-                  {suggestion}
-                </button>
-              ))}
-            </div>
-          </div>
-
-          <div className="rail-card">
-            <div className="rail-title">状态 / STATUS</div>
-            <div className="rail-status">
-              <div className="row">
-                <span>连接</span>
-                <b>ONLINE</b>
-              </div>
-              <div className="row">
-                <span>会话数</span>
-                <b>{sessions.length}</b>
-              </div>
-              <div className="row">
-                <span>数据</span>
-                <b>实时</b>
-              </div>
-            </div>
-          </div>
-        </aside>
-
-        {isMobile && companionOpen && (
-          <div className="chat-avatar-sheet-mask" onClick={() => setCompanionOpen(false)}>
-            <section
-              className="chat-avatar-sheet"
-              role="dialog"
-              aria-modal="true"
-              aria-label="小账"
-              onClick={(event) => event.stopPropagation()}
-            >
-              <div className="chat-avatar-sheet-grab" />
-              <div className="chat-avatar-sheet-head">
-                <div>
-                  <span className="chat-avatar-kicker">E-DIOT · COMPANION</span>
-                  <b>小账</b>
-                </div>
-                <button
-                  type="button"
-                  className="memory-btn"
-                  onClick={() => setCompanionOpen(false)}
-                >
-                  关闭
-                </button>
-              </div>
-              <div className="chat-avatar-sheet-stage">
-                <Live2DStage status={avatarStatus} />
-                <span className={`chat-avatar-state ${avatarStatus}`}>
+          {replyBubble !== null && (
+            <div className="chat-bubble chat-bubble-reply" aria-live="polite">
+              <div className="chat-bubble-head">
+                <span>小账</span>
+                <span className={`chat-bubble-status ${avatarStatus}`}>
                   {AVATAR_STATUS_LABEL[avatarStatus]}
                 </span>
               </div>
-              <div className="chat-avatar-sheet-foot">
-                <p>说一句，她记下来；问她这个月花在哪，她会看着你答。</p>
-                <button
-                  type="button"
-                  className={`chat-avatar-voice${ttsOn ? " on" : ""}`}
-                  onClick={toggleTts}
-                >
-                  {ttsOn ? "语音开" : "语音关"}
-                </button>
+              <div className="chat-bubble-scroll">
+                <MessageBody
+                  message={replyBubble}
+                  feedbackDone={feedbackDone}
+                  onFeedback={(messageId, value) => void sendFeedback(messageId, value)}
+                />
               </div>
-            </section>
-          </div>
-        )}
+            </div>
+          )}
 
-        {sessionsOpen && (
-          <div className="session-drawer-mask" onClick={() => setSessionsOpen(false)}>
-            <div className="session-drawer" onClick={(event) => event.stopPropagation()}>
-              <div className="drawer-head">
-                <b>历史会话</b>
-                <button className="memory-btn" onClick={() => setSessionsOpen(false)}>
+          <div
+            className="chat-input-dock"
+            style={{ "--keyboard-offset": `${keyboardOffset}px` } as CSSProperties}
+          >
+            {inputOpen ? (
+              <form
+                className="chat-input-bubble"
+                onSubmit={(event) => {
+                  event.preventDefault();
+                  void send(input);
+                }}
+              >
+                <textarea
+                  ref={inputRef}
+                  rows={1}
+                  placeholder="说一句，例如「午饭 38」"
+                  value={input}
+                  onChange={(event) => {
+                    setInput(event.target.value);
+                    const element = event.currentTarget;
+                    element.style.height = "auto";
+                    element.style.height = `${Math.min(element.scrollHeight, 120)}px`;
+                  }}
+                  onKeyDown={handleKeyDown}
+                />
+                <div className="chat-input-actions">
+                  <button
+                    type="button"
+                    className="chat-input-close"
+                    onClick={() => setInputOpen(false)}
+                  >
+                    收起
+                  </button>
+                  <button type="submit" className="chat-input-send" disabled={sending}>
+                    {sending ? "…" : "发送"}
+                  </button>
+                </div>
+              </form>
+            ) : (
+              <button
+                type="button"
+                className="chat-input-capsule"
+                onClick={() => setInputOpen(true)}
+              >
+                <span className="chat-input-dot" />
+                说一句，例如「午饭 38」
+              </button>
+            )}
+          </div>
+        </div>
+
+        {historyOpen && (
+          <section className="chat-history" aria-label="历史会话">
+            <header className="chat-history-head">
+              <div>
+                <span className="chat-history-kicker">HISTORY</span>
+                <h2>{historyDetail ? currentTitle : "会话记录"}</h2>
+              </div>
+              <div className="chat-history-actions">
+                <label className="history-model">
+                  形象
+                  <select
+                    value={model}
+                    onChange={(event) => {
+                      const next = event.target.value === "whale" ? "whale" : "arch";
+                      setModel(next);
+                      window.localStorage.setItem("cb_avatar_model", next);
+                    }}
+                  >
+                    <option value="arch">Arch-chan</option>
+                    <option value="whale">鲸鱼娘（非商用）</option>
+                  </select>
+                </label>
+                <button type="button" className="chat-pill" onClick={newSession}>
+                  ＋ 新对话
+                </button>
+                <button type="button" className="chat-pill" onClick={closeHistory}>
                   关闭
                 </button>
               </div>
-              <button
-                className="btn-primary"
-                onClick={() => {
-                  newSession();
-                  setSessionsOpen(false);
-                }}
-              >
-                ＋ 新对话
-              </button>
-              <div className="rail-sessions">
-                <SessionList
-                  sessions={sessions}
-                  currentSessionId={currentSessionId}
-                  onSelect={(sessionId) => {
-                    void switchSession(sessionId);
-                    setSessionsOpen(false);
-                  }}
-                  onDelete={(sessionId) => void deleteSession(sessionId)}
-                />
-                {sessions.length === 0 && <p className="profile-hint">还没有历史会话。</p>}
+            </header>
+
+            {historyDetail ? (
+              <div className="chat-history-detail">
+                <button
+                  type="button"
+                  className="chat-history-back"
+                  onClick={() => setHistoryDetail(false)}
+                >
+                  ← 返回会话列表
+                </button>
+                <div className="chat-history-messages">
+                  {messages.length === 0 ? (
+                    <p className="chat-history-empty">这个会话还没有消息。</p>
+                  ) : (
+                    messages.map((message, index) => (
+                      <div className={`history-message ${message.role}`} key={index}>
+                        <div className="history-message-role">
+                          {message.role === "user" ? "我" : "小账"}
+                        </div>
+                        <MessageBody
+                          message={message}
+                          feedbackDone={feedbackDone}
+                          onFeedback={(messageId, value) => void sendFeedback(messageId, value)}
+                        />
+                      </div>
+                    ))
+                  )}
+                </div>
               </div>
-            </div>
-          </div>
+            ) : (
+              <div className="chat-history-grid">
+                {sessions.length === 0 && (
+                  <div className="chat-history-empty">
+                    还没有历史会话，先聊一句，记录会出现在这里。
+                  </div>
+                )}
+                {sessions.map((session) => (
+                  <article
+                    className={`history-card${
+                      session.session_id === currentSessionId ? " active" : ""
+                    }`}
+                    key={session.session_id}
+                  >
+                    <button
+                      type="button"
+                      className="history-card-main"
+                      onClick={() => void openSession(session.session_id)}
+                    >
+                      <span className="history-card-date">
+                        {dayLabel(session.updated_at)} · {timeLabel(session.updated_at)}
+                      </span>
+                      <b>{session.title || "未命名会话"}</b>
+                      <span className="history-card-cta">打开详情 →</span>
+                    </button>
+                    <button
+                      type="button"
+                      className="history-card-delete"
+                      aria-label={`删除会话 ${session.title || "未命名会话"}`}
+                      onClick={() => void deleteSession(session.session_id)}
+                    >
+                      删除
+                    </button>
+                  </article>
+                ))}
+              </div>
+            )}
+          </section>
         )}
       </div>
     </div>
