@@ -15,6 +15,7 @@ export interface SidebarProps {
 /** 导航分组：情绪上「记录」是主线，管理类放一起，设置单独一块 */
 const GROUPS: readonly { key: string; mono: string }[] = [
   { key: "记录", mono: "RECORD" },
+  { key: "实验", mono: "LAB" },
   { key: "生活", mono: "LIFE" },
   { key: "设置", mono: "SYSTEM" },
 ];
