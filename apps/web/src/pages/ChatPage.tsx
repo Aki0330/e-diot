@@ -158,12 +158,14 @@ function MessageBody({ message, feedbackDone, onFeedback }: MessageBodyProps) {
 export interface ChatPageProps {
   readonly active: boolean;
   readonly sidebarCollapsed: boolean;
+  /** 移动端由 MobileApp 显式指定，避免 #/m 在桌面浏览器里被视口宽度误判 */
+  readonly layout?: "desktop" | "mobile";
   /** 记账/预算类消息后让数据页失效 */
   readonly onDataChanged: () => void;
 }
 
 /** 对话页：虚拟人主界面 + 气泡输入/回复 + 历史会话。 */
-export function ChatPage({ active, onDataChanged }: ChatPageProps) {
+export function ChatPage({ active, onDataChanged, layout = "desktop" }: ChatPageProps) {
   const toast = useToast();
   const [sessions, setSessions] = useState<readonly SessionItem[]>([]);
   const [currentSessionId, setCurrentSessionId] = useState<string | null>(null);
@@ -419,9 +421,12 @@ export function ChatPage({ active, onDataChanged }: ChatPageProps) {
     sessions.find((session) => session.session_id === currentSessionId)?.title ?? "当前会话";
 
   return (
-    <div className="page chat-immersive-page">
+    <div className={`page chat-immersive-page${layout === "mobile" ? " chat-mobile-layout" : ""}`}>
       <div className="chat-immersive">
-        <div className={`chat-stage-shell${inputOpen ? " input-open" : ""}`}>
+        <div
+          className={`chat-stage-shell${inputOpen ? " input-open" : ""}`}
+          style={{ "--keyboard-offset": `${keyboardOffset}px` } as CSSProperties}
+        >
           <Live2DStage model={model} status={avatarStatus} active={active} />
 
           <div className="chat-topbar">
@@ -457,10 +462,7 @@ export function ChatPage({ active, onDataChanged }: ChatPageProps) {
             </div>
           )}
 
-          <div
-            className="chat-input-dock"
-            style={{ "--keyboard-offset": `${keyboardOffset}px` } as CSSProperties}
-          >
+          <div className="chat-input-dock">
             {inputOpen ? (
               <form
                 className="chat-input-bubble"

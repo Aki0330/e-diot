@@ -117,6 +117,7 @@ export function MobileApp() {
               <ChatPage
                 active={chatActive}
                 sidebarCollapsed={false}
+                layout="mobile"
                 onDataChanged={() => setRefreshKey((value) => value + 1)}
               />
             </div>
