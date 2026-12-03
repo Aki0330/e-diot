@@ -16,7 +16,7 @@ import { fmt } from "../utils/format.js";
 export interface ProfilePageProps {
   readonly active: boolean;
   /** 移动端二级入口：预算 / 记忆 */
-  readonly onNavigateSecondary?: (view: "budget" | "memory") => void;
+  readonly onNavigateSecondary?: (view: "budget" | "memory" | "avatar") => void;
   /** 退出登录回调（桌面端接入，移动端顶栏已有退出） */
   readonly onLogout?: () => void;
 }
@@ -469,6 +469,9 @@ export function ProfilePage({ active, onNavigateSecondary, onLogout }: ProfilePa
               <span>🧠</span>
               <b>我的记忆</b>
               <small>看看它记住了什么</small>
+            </button>
+            <button className="memory-btn" onClick={() => onNavigateSecondary("avatar")}>
+              🤖 数字人（实验）
             </button>
           </div>
         </section>

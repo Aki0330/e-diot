@@ -389,3 +389,27 @@
   width: 100%;
   min-width: 0;
 }
+
+/* 手机框内的数字人页：压缩形象舞台，让对话输入可见 */
+.mobile-screen .avatar-page {
+  padding: 12px;
+  gap: 12px;
+}
+
+.mobile-screen .avatar-layout {
+  grid-template-columns: minmax(0, 1fr);
+}
+
+.mobile-screen .avatar-stage {
+  min-height: 240px;
+}
+
+.mobile-screen .avatar-chat {
+  min-height: 320px;
+  max-height: none;
+}
+
+.mobile-screen .avatar-head {
+  flex-direction: column;
+  align-items: flex-start;
+}
