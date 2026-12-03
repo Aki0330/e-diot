@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useMemo, useState } from "react";
+import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 
 import { api } from "../api/client.js";
 import type { TransactionDto } from "../api/types.js";
@@ -113,6 +113,8 @@ export function TransactionsPage({ active, refreshKey }: TransactionsPageProps) 
   const [applied, setApplied] = useState<RangeFilter>(EMPTY_FILTER);
   const [preset, setPreset] = useState<Preset>("all");
   const [panelOpen, setPanelOpen] = useState(false);
+  const [filterOpen, setFilterOpen] = useState(false);
+  const searchRef = useRef<HTMLTextAreaElement | null>(null);
   const [expanded, setExpanded] = useState<number | null>(null);
   const [formOpen, setFormOpen] = useState(false);
   const [editing, setEditing] = useState<TransactionDto | null>(null);
@@ -191,17 +193,32 @@ export function TransactionsPage({ active, refreshKey }: TransactionsPageProps) 
     applied.min !== "" ||
     applied.max !== "";
 
+  const filterParts: string[] = [];
+  if (preset === "7d") filterParts.push("近 7 天");
+  else if (preset === "month") filterParts.push("本月");
+  else if (preset === "lastMonth") filterParts.push("上月");
+  else if (preset === "custom") filterParts.push("自定义");
+  if (category !== "全部") filterParts.push(category);
+  if (keyword.trim() !== "") filterParts.push(`“${keyword.trim()}”`);
+  if (preset === "custom" && (applied.min !== "" || applied.max !== "")) {
+    filterParts.push("金额区间");
+  }
+  const filterSummary = filterParts.length > 0 ? filterParts.join(" · ") : "全部流水";
+  const filterCount = filterParts.length;
+
   const choosePreset = (next: Preset): void => {
     setPreset(next);
     if (next === "all") {
       setDraft(EMPTY_FILTER);
       setApplied(EMPTY_FILTER);
+      setFilterOpen(false);
       return;
     }
     if (next === "custom") return;
     const range = presetRange(next);
     setDraft(range);
     setApplied(range);
+    setFilterOpen(false);
   };
 
   const resetAll = (): void => {
@@ -295,164 +312,189 @@ export function TransactionsPage({ active, refreshKey }: TransactionsPageProps) 
         </div>
       </div>
 
-      <div className="stat-row">
-        <div className="stat-tile">
-          <span className="st-ico">💸</span>
-          <div>
-            <div className="st-k">支出</div>
-            <div className="st-v num">¥{fmt(totalExpense)}</div>
-          </div>
-          <span className="st-n">{expenseCount} 笔</span>
+      <div className="stat-strip">
+        <div className="stat-mini">
+          <span className="sm-k">支出</span>
+          <b className="sm-v num">¥{fmt(totalExpense)}</b>
+          <span className="sm-n">{expenseCount} 笔</span>
         </div>
-        <div className="stat-tile income">
-          <span className="st-ico">💰</span>
-          <div>
-            <div className="st-k">收入</div>
-            <div className="st-v num">+¥{fmt(totalIncome)}</div>
-          </div>
-          <span className="st-n">{incomeCount} 笔</span>
+        <div className="stat-mini income">
+          <span className="sm-k">收入</span>
+          <b className="sm-v num">+¥{fmt(totalIncome)}</b>
+          <span className="sm-n">{incomeCount} 笔</span>
         </div>
-        <div className="stat-tile">
-          <span className="st-ico">⚖️</span>
-          <div>
-            <div className="st-k">结余</div>
-            <div className="st-v num">¥{fmt(totalIncome - totalExpense)}</div>
-          </div>
-          <span className="st-n">收入 − 支出</span>
+        <div className="stat-mini">
+          <span className="sm-k">结余</span>
+          <b className="sm-v num">¥{fmt(totalIncome - totalExpense)}</b>
+          <span className="sm-n">收 − 支</span>
         </div>
       </div>
 
       <div className="filter-shell">
-        <div className="filter-bar">
-          <label className="search">
-            <span className="search-ico">🔎</span>
-            <input
-              value={keyword}
-              onChange={(event) => setKeyword(event.target.value)}
-              placeholder="搜备注、分类或金额"
-              aria-label="搜索交易"
-            />
-            {keyword !== "" && (
-              <button className="btn-text" type="button" onClick={() => setKeyword("")}>
-                清除
-              </button>
-            )}
-          </label>
-
+        <div className="filter-row">
           <button
             type="button"
-            className={`filter-toggle${panelOpen ? " on" : ""}`}
-            aria-expanded={panelOpen}
-            onClick={() => setPanelOpen((open) => !open)}
+            className={`filter-collapse${filterOpen ? " on" : ""}`}
+            aria-expanded={filterOpen}
+            onClick={() => setFilterOpen((open) => !open)}
           >
-            ⚙︎ 日期与金额
-            {activeFilters > 0 && <b className="ft-count">{activeFilters}</b>}
+            筛选
+            <span className="fc-arrow">{filterOpen ? "▴" : "▾"}</span>
+            {filterCount > 0 && <b className="fc-count">{filterCount}</b>}
           </button>
-
+          <span className="filter-summary">{filterSummary}</span>
           <span className="filter-result">{filtered.length} 条</span>
-        </div>
-
-        <div className="chip-row">
-          {PRESETS.map((item) => (
-            <button
-              key={item.id}
-              type="button"
-              className={`chip${preset === item.id ? " on" : ""}`}
-              onClick={() => choosePreset(item.id)}
-            >
-              {item.label}
-            </button>
-          ))}
-          {preset === "custom" && <span className="chip on">自定义</span>}
-        </div>
-
-        {panelOpen && (
-          <div className="filter-panel">
-            <div className="filter-grid">
-              <label>
-                开始日期
-                <input
-                  type="date"
-                  value={draft.from}
-                  onChange={(event) => setDraft({ ...draft, from: event.target.value })}
-                />
-              </label>
-              <label>
-                结束日期
-                <input
-                  type="date"
-                  value={draft.to}
-                  onChange={(event) => setDraft({ ...draft, to: event.target.value })}
-                />
-              </label>
-              <label>
-                最低金额
-                <input
-                  type="number"
-                  min="0"
-                  step="0.01"
-                  placeholder="0"
-                  value={draft.min}
-                  onChange={(event) => setDraft({ ...draft, min: event.target.value })}
-                />
-              </label>
-              <label>
-                最高金额
-                <input
-                  type="number"
-                  min="0"
-                  step="0.01"
-                  placeholder="不限"
-                  value={draft.max}
-                  onChange={(event) => setDraft({ ...draft, max: event.target.value })}
-                />
-              </label>
-            </div>
-            <div className="filter-actions">
-              <button
-                className="btn-primary btn-sm"
-                type="button"
-                onClick={() => {
-                  setApplied({ ...draft });
-                  setPreset("custom");
-                }}
-              >
-                应用
-              </button>
-              <button className="btn-ghost btn-sm" type="button" onClick={resetAll}>
-                重置
-              </button>
-            </div>
-          </div>
-        )}
-
-        <div className="cat-filter">
-          {categories.map((name) => (
-            <button
-              key={name}
-              type="button"
-              className={`chip${category === name ? " on" : ""}`}
-              onClick={() => setCategory(name)}
-            >
-              {name}
-              <span className="ct">
-                {name === "全部"
-                  ? transactions.length
-                  : transactions.filter((txn) => txn.category === name).length}
-              </span>
-            </button>
-          ))}
-        </div>
-
-        {hasFilter && (
-          <div className="filter-active-bar">
-            <span className="fab-ico">🎯</span>
-            <span className="fab-text">
-              已按条件筛选 · 命中 <b className="num">{filtered.length}</b> 条
-            </span>
+          {hasFilter && (
             <button className="btn-text" type="button" onClick={resetAll}>
-              清除筛选
+              清除
             </button>
+          )}
+        </div>
+
+        {filterOpen && (
+          <div className="filter-dropdown">
+            <label className="search">
+              <span className="search-ico">🔎</span>
+              <textarea
+                ref={(el) => {
+                  searchRef.current = el;
+                  if (el !== null) {
+                    el.style.height = "auto";
+                    el.style.height = `${el.scrollHeight}px`;
+                  }
+                }}
+                rows={1}
+                value={keyword}
+                onChange={(event) => {
+                  setKeyword(event.target.value);
+                  event.target.style.height = "auto";
+                  event.target.style.height = `${event.target.scrollHeight}px`;
+                }}
+                placeholder="搜备注、分类或金额"
+                aria-label="搜索交易"
+              />
+              {keyword !== "" && (
+                <button
+                  className="btn-text"
+                  type="button"
+                  onClick={() => {
+                    setKeyword("");
+                    if (searchRef.current !== null) {
+                      searchRef.current.style.height = "auto";
+                    }
+                  }}
+                >
+                  清除
+                </button>
+              )}
+            </label>
+
+            <div className="chip-row">
+              {PRESETS.map((item) => (
+                <button
+                  key={item.id}
+                  type="button"
+                  className={`chip${preset === item.id ? " on" : ""}`}
+                  onClick={() => choosePreset(item.id)}
+                >
+                  {item.label}
+                </button>
+              ))}
+              {preset === "custom" && <span className="chip on">自定义</span>}
+            </div>
+
+            <button
+              type="button"
+              className={`filter-toggle${panelOpen ? " on" : ""}`}
+              aria-expanded={panelOpen}
+              onClick={() => setPanelOpen((open) => !open)}
+            >
+              ⚙︎ 日期与金额
+              {activeFilters > 0 && <b className="ft-count">{activeFilters}</b>}
+            </button>
+
+            {panelOpen && (
+              <div className="filter-panel">
+                <div className="filter-grid">
+                  <label>
+                    开始日期
+                    <input
+                      type="date"
+                      value={draft.from}
+                      onChange={(event) => setDraft({ ...draft, from: event.target.value })}
+                    />
+                  </label>
+                  <label>
+                    结束日期
+                    <input
+                      type="date"
+                      value={draft.to}
+                      onChange={(event) => setDraft({ ...draft, to: event.target.value })}
+                    />
+                  </label>
+                  <label>
+                    最低金额
+                    <input
+                      type="number"
+                      min="0"
+                      step="0.01"
+                      placeholder="0"
+                      value={draft.min}
+                      onChange={(event) => setDraft({ ...draft, min: event.target.value })}
+                    />
+                  </label>
+                  <label>
+                    最高金额
+                    <input
+                      type="number"
+                      min="0"
+                      step="0.01"
+                      placeholder="不限"
+                      value={draft.max}
+                      onChange={(event) => setDraft({ ...draft, max: event.target.value })}
+                    />
+                  </label>
+                </div>
+                <div className="filter-actions">
+                  <button
+                    className="btn-primary btn-sm"
+                    type="button"
+                    onClick={() => {
+                      setApplied({ ...draft });
+                      setPreset("custom");
+                      setPanelOpen(false);
+                      setFilterOpen(false);
+                    }}
+                  >
+                    应用
+                  </button>
+                  <button className="btn-ghost btn-sm" type="button" onClick={resetAll}>
+                    重置
+                  </button>
+                </div>
+              </div>
+            )}
+
+            <div className="cat-filter">
+              {categories.map((name) => (
+                <button
+                  key={name}
+                  type="button"
+                  className={`chip${category === name ? " on" : ""}`}
+                  onClick={() => {
+                    setCategory(name);
+                    setFilterOpen(false);
+                  }}
+                >
+                  {name}
+                  <span className="ct">
+                    {name === "全部"
+                      ? transactions.length
+                      : transactions.filter((txn) => txn.category === name).length}
+                  </span>
+                </button>
+              ))}
+            </div>
           </div>
         )}
       </div>
