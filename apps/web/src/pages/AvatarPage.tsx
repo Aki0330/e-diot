@@ -129,6 +129,9 @@ export function AvatarPage({ active }: { readonly active: boolean }) {
           >
             {ttsOn ? "🔊 语音开" : "🔇 语音关"}
           </button>
+          <a className="avatar-tts" href="/live2d-fixture.html" target="_blank" rel="noreferrer">
+            🧪 Live2D Fixture
+          </a>
         </div>
       </header>
 

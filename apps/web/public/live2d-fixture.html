@@ -1,0 +1,374 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Live2D Fixture · Arch-chan</title>
+    <style>
+      :root {
+        --ink: #0b1220;
+        --lime: #c8f169;
+        --muted: #8b95a7;
+        --line: rgba(255, 255, 255, 0.14);
+      }
+      * {
+        box-sizing: border-box;
+      }
+      html,
+      body {
+        height: 100%;
+      }
+      body {
+        margin: 0;
+        background:
+          radial-gradient(900px 520px at 50% -10%, rgba(200, 241, 105, 0.16), transparent 65%),
+          linear-gradient(160deg, #0a101d 0%, #101a2b 52%, #070c15 100%);
+        color: #fff;
+        font-family:
+          "Noto Sans SC",
+          -apple-system,
+          "PingFang SC",
+          "Microsoft YaHei",
+          sans-serif;
+        display: flex;
+        flex-direction: column;
+        overflow: hidden;
+      }
+      header {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 16px;
+        padding: 16px 22px;
+        border-bottom: 1px solid var(--line);
+        flex: none;
+      }
+      .brand {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+      }
+      .mark {
+        width: 34px;
+        height: 34px;
+        border-radius: 10px;
+        background: rgba(200, 241, 105, 0.12);
+        border: 1px solid rgba(200, 241, 105, 0.35);
+        display: grid;
+        place-items: center;
+        font-size: 17px;
+      }
+      h1 {
+        margin: 0;
+        font-size: 15px;
+        letter-spacing: -0.01em;
+      }
+      header p {
+        margin: 3px 0 0;
+        color: var(--muted);
+        font-size: 11px;
+      }
+      .status {
+        font-family: ui-monospace, Menlo, Consolas, monospace;
+        font-size: 10px;
+        letter-spacing: 0.08em;
+        color: var(--lime);
+        border: 1px solid rgba(200, 241, 105, 0.3);
+        border-radius: 999px;
+        padding: 5px 10px;
+        white-space: nowrap;
+      }
+      main {
+        flex: 1;
+        min-height: 0;
+        display: grid;
+        grid-template-columns: minmax(0, 1fr) 300px;
+      }
+      #stage {
+        position: relative;
+        min-height: 0;
+      }
+      #stage canvas {
+        display: block;
+        width: 100%;
+        height: 100%;
+      }
+      #loading,
+      #error {
+        position: absolute;
+        inset: 0;
+        display: grid;
+        place-items: center;
+        color: var(--muted);
+        font-size: 12px;
+        pointer-events: none;
+      }
+      #error {
+        color: #fca5a5;
+        display: none;
+        padding: 24px;
+        text-align: center;
+        white-space: pre-wrap;
+      }
+      aside {
+        border-left: 1px solid var(--line);
+        padding: 18px;
+        display: flex;
+        flex-direction: column;
+        gap: 14px;
+        overflow-y: auto;
+      }
+      .panel {
+        border: 1px solid var(--line);
+        border-radius: 14px;
+        background: rgba(255, 255, 255, 0.04);
+        padding: 14px;
+      }
+      .panel h2 {
+        margin: 0 0 4px;
+        font-size: 12px;
+      }
+      .panel p {
+        margin: 0 0 10px;
+        color: var(--muted);
+        font-size: 10.5px;
+        line-height: 1.6;
+      }
+      .row {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 6px;
+      }
+      button {
+        cursor: pointer;
+        border: 1px solid var(--line);
+        border-radius: 9px;
+        background: rgba(255, 255, 255, 0.06);
+        color: #fff;
+        padding: 7px 10px;
+        font-size: 11px;
+        font-family: inherit;
+      }
+      button:hover {
+        background: rgba(255, 255, 255, 0.12);
+      }
+      button.on {
+        background: var(--lime);
+        border-color: var(--lime);
+        color: var(--ink);
+        font-weight: 700;
+      }
+      input[type="range"] {
+        width: 100%;
+        accent-color: var(--lime);
+      }
+      .small {
+        color: var(--muted);
+        font-size: 10px;
+        line-height: 1.6;
+      }
+      footer {
+        padding: 8px 22px;
+        border-top: 1px solid var(--line);
+        color: var(--muted);
+        font-size: 9.5px;
+        line-height: 1.5;
+        flex: none;
+      }
+      footer a {
+        color: var(--lime);
+      }
+      @media (max-width: 860px) {
+        main {
+          grid-template-columns: 1fr;
+          grid-template-rows: minmax(0, 1fr) auto;
+        }
+        aside {
+          border-left: 0;
+          border-top: 1px solid var(--line);
+          max-height: 38dvh;
+        }
+        header {
+          padding: 12px 14px;
+        }
+        footer {
+          display: none;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <header>
+      <div class="brand">
+        <span class="mark">🐋</span>
+        <div>
+          <h1>Live2D Fixture · Arch-chan</h1>
+          <p>CC0 1.0 · pixi-live2d-display · Cubism Core</p>
+        </div>
+      </div>
+      <span class="status" id="status">LOADING</span>
+    </header>
+
+    <main>
+      <div id="stage">
+        <div id="loading">正在加载模型…</div>
+        <div id="error"></div>
+      </div>
+      <aside>
+        <section class="panel">
+          <h2>状态</h2>
+          <p>对应 AvatarPage 的 idle / thinking / talking。</p>
+          <div class="row">
+            <button data-state="idle" class="on">idle</button>
+            <button data-state="thinking">thinking</button>
+            <button data-state="talking">talking</button>
+          </div>
+        </section>
+        <section class="panel">
+          <h2>口型</h2>
+          <p>手动测试 ParamMouthOpenY；talking 时会自动正弦开合。</p>
+          <input id="mouth" type="range" min="0" max="1" step="0.01" value="0" />
+          <div class="small">mouth = <span id="mouthValue">0.00</span></div>
+        </section>
+        <section class="panel">
+          <h2>表情</h2>
+          <p>模型自带 Mouse 表情，用于验证 expression 接口。</p>
+          <div class="row">
+            <button id="expression">播放 Mouse</button>
+            <button id="resetExpression">重置</button>
+          </div>
+        </section>
+        <section class="panel">
+          <h2>Fixture 信息</h2>
+          <div class="small" id="info">等待模型加载…</div>
+        </section>
+      </aside>
+    </main>
+
+    <footer>
+      模型：Arch-chan by RavioliMavioli，<a
+        href="https://github.com/Speykious/arch-chan"
+        target="_blank"
+        rel="noreferrer"
+        >Speykious/arch-chan</a
+      >，CC0 1.0。 运行时：pixi.js（MIT）、pixi-live2d-display（MIT）、Live2D Cubism Core（Live2D
+      SDK 许可）。
+    </footer>
+
+    <script src="/live2d/vendor/pixi.min.js"></script>
+    <script src="/live2d/vendor/live2dcubismcore.min.js"></script>
+    <script src="/live2d/vendor/cubism4.min.js"></script>
+    <script>
+      const stage = document.getElementById("stage");
+      const statusEl = document.getElementById("status");
+      const loadingEl = document.getElementById("loading");
+      const errorEl = document.getElementById("error");
+      const infoEl = document.getElementById("info");
+      const mouthInput = document.getElementById("mouth");
+      const mouthValue = document.getElementById("mouthValue");
+
+      let app;
+      let model;
+      let state = "idle";
+      let mouth = 0;
+      let clock = 0;
+
+      function setStatus(next) {
+        state = next;
+        statusEl.textContent = next.toUpperCase();
+        document.querySelectorAll("[data-state]").forEach((button) => {
+          button.classList.toggle("on", button.dataset.state === next);
+        });
+      }
+
+      function setParam(id, value) {
+        if (!model) return;
+        try {
+          const core = model.internalModel.coreModel;
+          const index = core.getParameterIndex(id);
+          if (index >= 0) core.setParameterValueByIndex(index, value);
+        } catch {
+          // 参数不存在时忽略，fixture 要保持可运行
+        }
+      }
+
+      function resize() {
+        if (!app || !model) return;
+        const { width, height } = stage.getBoundingClientRect();
+        app.renderer.resize(width, height);
+        // 先回到 1 倍，避免拿“已缩放后的 model.width”反复计算导致越缩越大
+        model.scale.set(1);
+        const baseWidth = model.width;
+        const baseHeight = model.height;
+        const scale = Math.min(width / baseWidth, height / baseHeight) * 0.9;
+        model.scale.set(scale);
+        model.position.set(width / 2, height / 2);
+      }
+
+      async function boot() {
+        try {
+          if (!window.PIXI || !PIXI.live2d) {
+            throw new Error("PIXI.live2d 未加载，请检查 vendor 脚本顺序");
+          }
+          app = new PIXI.Application({
+            backgroundAlpha: 0,
+            antialias: true,
+            autoStart: true,
+            resizeTo: stage,
+          });
+          stage.appendChild(app.view);
+
+          model = await PIXI.live2d.Live2DModel.from("/live2d/arch-chan/arch-chan.model3.json");
+          model.anchor.set(0.5, 0.5);
+          app.stage.addChild(model);
+
+          loadingEl.style.display = "none";
+          statusEl.textContent = "IDLE";
+          infoEl.textContent =
+            `size ${Math.round(model.width)} × ${Math.round(model.height)} px · ` +
+            `textures ${model.internalModel.textureManager?.textureCount ?? "?"} · ` +
+            `WebGL ${app.renderer.type === PIXI.RENDERER_TYPE.WEBGL ? "yes" : "no"}`;
+          resize();
+
+          app.ticker.add(() => {
+            clock += app.ticker.deltaMS / 1000;
+            const sway = state === "thinking" ? 0.4 : 1;
+            setParam("ParamAngleX", Math.sin(clock * 0.7) * 8 * sway);
+            setParam("ParamAngleY", Math.cos(clock * 0.5) * 4);
+            setParam("ParamAngleZ", Math.sin(clock * 0.45) * 3);
+            setParam("ParamBodyAngleZ", Math.sin(clock * 0.6) * 4 * sway);
+            setParam("ParamEyeBallX", Math.sin(clock * 0.9) * 0.35);
+
+            const auto = state === "talking" ? 0.5 + 0.5 * Math.sin(clock * 11) : 0;
+            mouth += (auto - mouth) * 0.22;
+            setParam("ParamMouthOpenY", mouth);
+            mouthValue.textContent = mouth.toFixed(2);
+            mouthInput.value = String(mouth);
+          });
+        } catch (error) {
+          loadingEl.style.display = "none";
+          errorEl.style.display = "grid";
+          errorEl.textContent = `Live2D 加载失败：\n${error instanceof Error ? error.message : String(error)}`;
+          statusEl.textContent = "ERROR";
+        }
+      }
+
+      document.querySelectorAll("[data-state]").forEach((button) => {
+        button.addEventListener("click", () => setStatus(button.dataset.state));
+      });
+      mouthInput.addEventListener("input", () => {
+        mouth = Number(mouthInput.value);
+        mouthValue.textContent = mouth.toFixed(2);
+        setParam("ParamMouthOpenY", mouth);
+      });
+      document.getElementById("expression").addEventListener("click", () => {
+        model?.expression("Mouse");
+      });
+      document.getElementById("resetExpression").addEventListener("click", () => {
+        model?.internalModel.motionManager.expressionManager?.resetExpression();
+      });
+      window.addEventListener("resize", resize);
+      boot();
+    </script>
+  </body>
+</html>

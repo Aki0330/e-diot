@@ -6,3 +6,7 @@ pnpm-lock.yaml
 .pnpm-store
 packages/db/migrations
 docs/e-diot-showcase.html
+
+# Live2D fixture 第三方资产与压缩运行时
+apps/web/public/live2d/vendor
+apps/web/public/live2d/arch-chan

@@ -12,6 +12,7 @@ export default tseslint.config(
       "**/coverage/**",
       "**/*.tsbuildinfo",
       ".cache/**",
+      "apps/web/public/live2d/**",
       "pnpm-lock.yaml",
     ],
   },
