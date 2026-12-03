@@ -11,3 +11,5 @@ docs/e-diot-showcase.html
 apps/web/public/live2d/vendor
 apps/web/public/live2d/arch-chan
 apps/web/public/live2d/whale-girl
+docs/architecture/*.svg
+docs/architecture/*.png
