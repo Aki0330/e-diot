@@ -2562,3 +2562,69 @@
   opacity: 0.92;
   pointer-events: none;
 }
+
+/* #/m is a 390px phone frame inside a desktop viewport: layout must be explicit, not media-query-only. */
+.chat-mobile-layout .chat-bubble-reply {
+  top: auto;
+  right: 12px;
+  bottom: calc(76px + env(safe-area-inset-bottom, 0px) + var(--keyboard-offset, 0px));
+  left: 12px;
+  display: flex;
+  width: auto;
+  max-height: min(42dvh, 320px);
+  flex-direction: column;
+  overflow: hidden;
+  border-radius: 18px;
+}
+
+.chat-mobile-layout .chat-bubble-reply::after {
+  display: none;
+}
+
+.chat-mobile-layout .chat-bubble-scroll {
+  min-height: 0;
+  max-height: none;
+  flex: 1;
+  overflow-y: auto;
+  -webkit-overflow-scrolling: touch;
+}
+
+.chat-mobile-layout .chat-stage-shell.input-open .chat-bubble-reply {
+  display: none;
+}
+
+.chat-mobile-layout .chat-bubble-user {
+  bottom: calc(84px + env(safe-area-inset-bottom, 0px) + var(--keyboard-offset, 0px));
+  max-width: calc(100% - 32px);
+}
+
+.chat-mobile-layout .chat-input-dock {
+  bottom: calc(12px + env(safe-area-inset-bottom, 0px) + var(--keyboard-offset, 0px));
+  width: calc(100% - 24px);
+}
+
+.chat-mobile-layout .chat-history {
+  padding: 16px 14px 24px;
+}
+
+.chat-mobile-layout .chat-history-head {
+  flex-direction: column;
+  gap: 10px;
+}
+
+.chat-mobile-layout .chat-history-actions {
+  justify-content: flex-start;
+}
+
+.chat-mobile-layout .chat-history-grid {
+  grid-template-columns: 1fr;
+}
+
+.chat-mobile-layout .history-message.user {
+  margin-left: 8%;
+}
+
+.chat-mobile-layout .chat-topbar {
+  top: 12px;
+  right: 12px;
+}
