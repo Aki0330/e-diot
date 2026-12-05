@@ -1,7 +1,7 @@
 # ASR 基线能力规划（评审稿）
 
-> 状态：**Implemented on `feat/asr-baseline` / 待合并评审**  
-> 分支：`docs/asr-baseline-plan`（规划）→ `feat/asr-baseline`（实现）  
+> 状态：**已实现并合入 main（`8297777`）**  
+> 分支：`docs/asr-baseline-plan`（规划）→ `feat/asr-baseline`（实现，已合并）  
 > 基线版本：`main@b371385`  
 > 目标：本期先用轻量基线模型跑通「语音输入 → 转写 → 回填对话框 → 发送给 Agent」的完整链路，不做流式、唤醒词、云端 ASR 或模型训练。
 >
@@ -26,7 +26,7 @@
 - 已实现 ChatPage 按住说话、16k WAV 编码、转写回填、错误降级；
 - 已通过 249 个前端/仓库测试 + 5 个 ASR mock 测试；
 - 已用 Chrome 假麦克风 + 中文 WAV 做浏览器 e2e：按住 2s → 松开 → 输入框回填，不自动发送；
-- 待评审/合并后进入 main。
+- 已合入 main（`8297777`）。
 
 ---
 
