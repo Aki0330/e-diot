@@ -1,8 +1,8 @@
 # ASR 基线能力规划（评审稿）
 
-> 状态：**Draft / 评审中（基线、交互、回填、Live2D、本地/云端通道已确认）**  
-> 分支：`docs/asr-baseline-plan`  
-> 基线版本：`main@cb28a6a`  
+> 状态：**Implemented on `feat/asr-baseline` / 待合并评审**  
+> 分支：`docs/asr-baseline-plan`（规划）→ `feat/asr-baseline`（实现）  
+> 基线版本：`main@b371385`  
 > 目标：本期先用轻量基线模型跑通「语音输入 → 转写 → 回填对话框 → 发送给 Agent」的完整链路，不做流式、唤醒词、云端 ASR 或模型训练。
 >
 > 已确认：**faster-whisper base（int8/CPU）**、**按住说话**、**转写后编辑再发送**、**不新增 Live2D listening 状态**、**本地 ASR 默认，但保留云端 provider 通道**、**音频不落库/不落盘**。
@@ -19,6 +19,14 @@
 | Live2D   | **不新增 `listening` 状态**；录音时保持 idle，转写时 thinking       |
 | 部署形态 | **本地 ASR 默认**；前端契约固定，sidecar 内部 provider 可替换为云端 |
 | 隐私     | 音频不落库/不落盘；只有用户发送后的文本按普通 chat message 入库     |
+
+### 实施状态（本分支）
+
+- 已实现本地 `services/asr`（faster-whisper base / int8 / CPU）；
+- 已实现 ChatPage 按住说话、16k WAV 编码、转写回填、错误降级；
+- 已通过 249 个前端/仓库测试 + 5 个 ASR mock 测试；
+- 已用 Chrome 假麦克风 + 中文 WAV 做浏览器 e2e：按住 2s → 松开 → 输入框回填，不自动发送；
+- 待评审/合并后进入 main。
 
 ---
 
@@ -197,13 +205,19 @@ interface AsrResult {
 
 ### 5.2 `POST /asr`
 
-`multipart/form-data`：
+请求体是 **raw `audio/wav`**（不是 multipart；避免 `UploadFile` 隐式落盘）：
 
-| 字段       | 类型   | 必填 | 说明                    |
-| ---------- | ------ | ---- | ----------------------- |
-| `audio`    | file   | 是   | 16kHz 单声道 WAV，PCM16 |
-| `language` | string | 否   | 默认 `zh`               |
-| `prompt`   | string | 否   | 可选上下文（本期不用）  |
+```http
+POST /asr?language=zh
+Content-Type: audio/wav
+
+<16kHz mono PCM16 WAV bytes>
+```
+
+| 参数       | 位置  | 必填 | 说明                    |
+| ---------- | ----- | ---- | ----------------------- |
+| `language` | query | 否   | 默认 `zh`               |
+| body       | body  | 是   | 16kHz 单声道 WAV，PCM16 |
 
 响应：
 
