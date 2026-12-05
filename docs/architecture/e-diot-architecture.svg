@@ -58,9 +58,9 @@
 <rect x="1228" y="214" width="4" height="134" rx="2" fill="#C98A2E"/>
 <text x="1244" y="235" font-family="Cascadia Mono, SFMono-Regular, Consolas, monospace" font-size="9" fill="#66756A" font-weight="400" text-anchor="start" opacity="1" letter-spacing="0.9">VOICE</text>
 <text x="1244" y="262" font-family="Microsoft YaHei, Noto Sans SC, Segoe UI, sans-serif" font-size="16" fill="#13231A" font-weight="700" text-anchor="start" opacity="1">语音与输入</text>
-<text x="1244" y="284" font-family="Microsoft YaHei, Noto Sans SC, Segoe UI, sans-serif" font-size="10.8" fill="#13231A" font-weight="400" text-anchor="start" opacity="1">ASR 规划：16k WAV → :8102 → 文本</text>
+<text x="1244" y="284" font-family="Microsoft YaHei, Noto Sans SC, Segoe UI, sans-serif" font-size="10.8" fill="#13231A" font-weight="400" text-anchor="start" opacity="1">ASR 本地：16k WAV → :8102 → 文本</text>
 <text x="1244" y="303" font-family="Microsoft YaHei, Noto Sans SC, Segoe UI, sans-serif" font-size="10.8" fill="#66756A" font-weight="400" text-anchor="start" opacity="0.9">Piper TTS：文本 → :8101 → Web Audio</text>
-<text x="1244" y="322" font-family="Microsoft YaHei, Noto Sans SC, Segoe UI, sans-serif" font-size="10.8" fill="#66756A" font-weight="400" text-anchor="start" opacity="0.9">录音 / 转写 / 回填 · 可编辑后发送</text>
+<text x="1244" y="322" font-family="Microsoft YaHei, Noto Sans SC, Segoe UI, sans-serif" font-size="10.8" fill="#66756A" font-weight="400" text-anchor="start" opacity="0.9">按住说话 · 转写回填 · 编辑后发送</text>
 <rect x="1244" y="306" width="236" height="26" rx="8" fill="#EEF5E7" stroke="#C8F169" stroke-width="1" opacity="1" stroke-dasharray="4 3"/>
 <text x="1258" y="323" font-family="Cascadia Mono, SFMono-Regular, Consolas, monospace" font-size="9.5" fill="#4F7A1A" font-weight="400" text-anchor="start" opacity="1">ASR 未配置 · 仅文字</text>
 <text x="72" y="390" font-family="Cascadia Mono, SFMono-Regular, Consolas, monospace" font-size="10.5" fill="#66756A" font-weight="400" text-anchor="start" opacity="1" letter-spacing="1.8">02</text>
@@ -205,16 +205,16 @@
 <text x="986" y="1164" font-family="Microsoft YaHei, Noto Sans SC, Segoe UI, sans-serif" font-size="10.8" fill="#13231A" font-weight="400" text-anchor="start" opacity="1">zh_CN-huayan-medium</text>
 <text x="986" y="1183" font-family="Microsoft YaHei, Noto Sans SC, Segoe UI, sans-serif" font-size="10.8" fill="#66756A" font-weight="400" text-anchor="start" opacity="0.9">22.05 kHz · WAV</text>
 <text x="986" y="1202" font-family="Microsoft YaHei, Noto Sans SC, Segoe UI, sans-serif" font-size="10.8" fill="#66756A" font-weight="400" text-anchor="start" opacity="0.9">失败回退 Web Speech</text>
-<rect x="1280" y="1094" width="396" height="212" rx="13" fill="#EEF5E7" stroke="#C98A2E" stroke-width="1.2" opacity="1" stroke-dasharray="6 4"/>
+<rect x="1280" y="1094" width="396" height="212" rx="13" fill="#FFFFFF" stroke="#D8E2D4" stroke-width="1.2" opacity="1"/>
 <rect x="1280" y="1094" width="4" height="212" rx="2" fill="#C98A2E"/>
-<text x="1296" y="1115" font-family="Cascadia Mono, SFMono-Regular, Consolas, monospace" font-size="9" fill="#C98A2E" font-weight="400" text-anchor="start" opacity="1" letter-spacing="0.9">PLANNED</text>
+<text x="1296" y="1115" font-family="Cascadia Mono, SFMono-Regular, Consolas, monospace" font-size="9" fill="#66756A" font-weight="400" text-anchor="start" opacity="1" letter-spacing="0.9">SPEECH</text>
 <text x="1296" y="1142" font-family="Microsoft YaHei, Noto Sans SC, Segoe UI, sans-serif" font-size="16" fill="#13231A" font-weight="700" text-anchor="start" opacity="1">ASR  :8102</text>
 <text x="1296" y="1164" font-family="Microsoft YaHei, Noto Sans SC, Segoe UI, sans-serif" font-size="10.8" fill="#13231A" font-weight="400" text-anchor="start" opacity="1">faster-whisper base · int8 CPU</text>
 <text x="1296" y="1183" font-family="Microsoft YaHei, Noto Sans SC, Segoe UI, sans-serif" font-size="10.8" fill="#66756A" font-weight="400" text-anchor="start" opacity="0.9">16k WAV → text + latency</text>
 <text x="1296" y="1202" font-family="Microsoft YaHei, Noto Sans SC, Segoe UI, sans-serif" font-size="10.8" fill="#66756A" font-weight="400" text-anchor="start" opacity="0.9">provider 可换 local/cloud</text>
-<text x="1296" y="1221" font-family="Microsoft YaHei, Noto Sans SC, Segoe UI, sans-serif" font-size="10.8" fill="#66756A" font-weight="400" text-anchor="start" opacity="0.9">POST /asr · 批式，不做流式</text>
+<text x="1296" y="1221" font-family="Microsoft YaHei, Noto Sans SC, Segoe UI, sans-serif" font-size="10.8" fill="#66756A" font-weight="400" text-anchor="start" opacity="0.9">POST /asr · 批式（本期）</text>
 <text x="1296" y="1240" font-family="Microsoft YaHei, Noto Sans SC, Segoe UI, sans-serif" font-size="10.8" fill="#66756A" font-weight="400" text-anchor="start" opacity="0.9">音频不落库 / 不落盘</text>
-<text x="1296" y="1284" font-family="Cascadia Mono, SFMono-Regular, Consolas, monospace" font-size="9" fill="#C98A2E" font-weight="400" text-anchor="start" opacity="1">ASR 规划见 docs/asr-baseline-plan.md</text>
+<text x="1296" y="1284" font-family="Cascadia Mono, SFMono-Regular, Consolas, monospace" font-size="9" fill="#C98A2E" font-weight="400" text-anchor="start" opacity="1">云端 provider 仅预留，本期不启用</text>
 <text x="72" y="1350" font-family="Cascadia Mono, SFMono-Regular, Consolas, monospace" font-size="10.5" fill="#66756A" font-weight="400" text-anchor="start" opacity="1" letter-spacing="1.8">06</text>
 <text x="112" y="1350" font-family="Microsoft YaHei, Noto Sans SC, Segoe UI, sans-serif" font-size="16" fill="#13231A" font-weight="700" text-anchor="start" opacity="1">数据层</text>
 <text x="172" y="1350" font-family="Cascadia Mono, SFMono-Regular, Consolas, monospace" font-size="10.5" fill="#66756A" font-weight="400" text-anchor="start" opacity="1" letter-spacing="1.1">/ DATA</text>
@@ -318,7 +318,7 @@
 <rect x="1728" y="1156" width="600" height="380" rx="18" fill="#FFFFFF" stroke="#D8E2D4" stroke-width="1.2" opacity="0.72"/>
 <text x="1746" y="1184" font-family="Cascadia Mono, SFMono-Regular, Consolas, monospace" font-size="9.5" fill="#66756A" font-weight="400" text-anchor="start" opacity="1" letter-spacing="1.1">本期边界 / SCOPE</text>
 <text x="1746" y="1216" font-family="Cascadia Mono, SFMono-Regular, Consolas, monospace" font-size="10" fill="#4F7A1A" font-weight="700" text-anchor="start" opacity="1">ASR</text>
-<text x="1818" y="1216" font-family="Microsoft YaHei, Noto Sans SC, Segoe UI, sans-serif" font-size="9.5" fill="#66756A" font-weight="400" text-anchor="start" opacity="1">规划：faster-whisper base；先批式</text>
+<text x="1818" y="1216" font-family="Microsoft YaHei, Noto Sans SC, Segoe UI, sans-serif" font-size="9.5" fill="#66756A" font-weight="400" text-anchor="start" opacity="1">本地 faster-whisper base；批式，云端仅预留</text>
 <text x="1746" y="1252" font-family="Cascadia Mono, SFMono-Regular, Consolas, monospace" font-size="10" fill="#4F7A1A" font-weight="700" text-anchor="start" opacity="1">Live2D</text>
 <text x="1818" y="1252" font-family="Microsoft YaHei, Noto Sans SC, Segoe UI, sans-serif" font-size="9.5" fill="#66756A" font-weight="400" text-anchor="start" opacity="1">Arch CC0；鲸鱼娘仅非商用</text>
 <text x="1746" y="1288" font-family="Cascadia Mono, SFMono-Regular, Consolas, monospace" font-size="10" fill="#4F7A1A" font-weight="700" text-anchor="start" opacity="1">RAG</text>

@@ -5,11 +5,14 @@ import {
   useState,
   type CSSProperties,
   type KeyboardEvent,
+  type PointerEvent as ReactPointerEvent,
 } from "react";
 
 import { api } from "../api/client.js";
+import { transcribeAudio } from "../api/asr.js";
 import type { ChatResponse, CitationItem, ChatSessionDetail, SessionItem } from "../api/types.js";
 import { useToast } from "../components/Toast.js";
+import { useAudioRecorder } from "../hooks/useAudioRecorder.js";
 import { useSpeech } from "../hooks/useSpeech.js";
 import { Live2DStage, type AvatarModel, type Live2DStatus } from "../live2d/Live2DStage.js";
 import { INTENT_LABELS, formatContent } from "../utils/format.js";
@@ -63,6 +66,13 @@ function timeLabel(iso: string): string {
 
 function replyDuration(text: string): number {
   return Math.min(30_000, 3000 + Math.ceil(text.length / 20) * 1000);
+}
+
+function formatDuration(ms: number): string {
+  const totalSeconds = Math.floor(ms / 1000);
+  const minutes = Math.floor(totalSeconds / 60);
+  const seconds = totalSeconds % 60;
+  return `${String(minutes).padStart(2, "0")}:${String(seconds).padStart(2, "0")}`;
 }
 
 function initialModel(): AvatarModel {
@@ -181,13 +191,57 @@ export function ChatPage({ active, onDataChanged, layout = "desktop" }: ChatPage
   const [userBubble, setUserBubble] = useState<string | null>(null);
   const [replyBubble, setReplyBubble] = useState<ChatMessage | null>(null);
   const [keyboardOffset, setKeyboardOffset] = useState(0);
+  const [asrState, setAsrState] = useState<"idle" | "transcribing">("idle");
+  const [asrError, setAsrError] = useState("");
+  const [holdOutside, setHoldOutside] = useState(false);
 
   const inputRef = useRef<HTMLTextAreaElement | null>(null);
   const userTimerRef = useRef<number | null>(null);
   const replyTimerRef = useRef<number | null>(null);
 
   const { speaking, speak, stop } = useSpeech();
-  const avatarStatus: Live2DStatus = speaking ? "talking" : sending ? "thinking" : "idle";
+
+  const transcribe = useCallback(async (audio: Blob): Promise<void> => {
+    setAsrState("transcribing");
+    setAsrError("");
+    try {
+      const result = await transcribeAudio(audio);
+      const text = result.text.trim();
+      if (text === "") {
+        setAsrError("没有听清，再试一次");
+        return;
+      }
+      setInput((prev) => (prev.trim() === "" ? text : `${prev} ${text}`));
+      setInputOpen(true);
+      window.setTimeout(() => inputRef.current?.focus(), 0);
+    } catch (cause) {
+      setAsrError(cause instanceof Error ? cause.message : "语音转写失败");
+    } finally {
+      setAsrState("idle");
+    }
+  }, []);
+
+  const {
+    recording: recordingAudio,
+    starting: startingAudio,
+    elapsedMs: recordingElapsed,
+    error: recorderError,
+    start: startRecording,
+    stop: stopRecording,
+    cancel: cancelRecording,
+    clearError: clearRecorderError,
+  } = useAudioRecorder({ onAutoStop: (audio) => void transcribe(audio) });
+
+  const avatarStatus: Live2DStatus = speaking
+    ? "talking"
+    : sending || asrState === "transcribing"
+      ? "thinking"
+      : "idle";
+  const asrEnabled = String(import.meta.env.VITE_ASR_ENABLED ?? "true") !== "false";
+  const canUseMic =
+    asrEnabled &&
+    typeof navigator !== "undefined" &&
+    navigator.mediaDevices?.getUserMedia !== undefined;
 
   const clearBubbleTimers = useCallback((): void => {
     if (userTimerRef.current !== null) {
@@ -234,8 +288,15 @@ export function ChatPage({ active, onDataChanged, layout = "desktop" }: ChatPage
   }, [loadSessions]);
 
   useEffect(() => {
-    if (!active) stop();
-  }, [active, stop]);
+    if (!active) {
+      stop();
+      cancelRecording();
+    }
+  }, [active, cancelRecording, stop]);
+
+  useEffect(() => {
+    if (!inputOpen && (recordingAudio || startingAudio)) cancelRecording();
+  }, [cancelRecording, inputOpen, recordingAudio, startingAudio]);
 
   useEffect(() => {
     return () => {
@@ -402,6 +463,45 @@ export function ChatPage({ active, onDataChanged, layout = "desktop" }: ChatPage
     }
   };
 
+  const handleMicDown = (): void => {
+    if (!canUseMic || sending || recordingAudio || startingAudio || asrState === "transcribing") {
+      return;
+    }
+    stop();
+    setAsrError("");
+    clearRecorderError();
+    setHoldOutside(false);
+    setInputOpen(true);
+    void startRecording();
+  };
+
+  const handleMicUp = async (): Promise<void> => {
+    if (!recordingAudio && !startingAudio) {
+      // start() 仍在等待权限时也要把 stopRequested 置位，避免权限返回后继续录音。
+      await stopRecording();
+      return;
+    }
+    if (holdOutside) {
+      cancelRecording();
+      setHoldOutside(false);
+      setAsrError("已取消录音");
+      return;
+    }
+    const audio = await stopRecording();
+    if (audio !== null) await transcribe(audio);
+  };
+
+  const handleMicMove = (event: ReactPointerEvent<HTMLButtonElement>): void => {
+    if (!recordingAudio) return;
+    const rect = event.currentTarget.getBoundingClientRect();
+    const outside =
+      event.clientX < rect.left ||
+      event.clientX > rect.right ||
+      event.clientY < rect.top ||
+      event.clientY > rect.bottom;
+    setHoldOutside(outside);
+  };
+
   const openHistory = (): void => {
     stop();
     clearBubbleTimers();
@@ -485,6 +585,55 @@ export function ChatPage({ active, onDataChanged, layout = "desktop" }: ChatPage
                   onKeyDown={handleKeyDown}
                 />
                 <div className="chat-input-actions">
+                  {canUseMic && (
+                    <button
+                      type="button"
+                      className={`chat-mic${recordingAudio ? " recording" : ""}${
+                        holdOutside ? " outside" : ""
+                      }`}
+                      disabled={sending || asrState === "transcribing"}
+                      aria-label="按住说话，松开转写"
+                      title="按住说话，松开转写"
+                      onPointerDown={(event) => {
+                        event.preventDefault();
+                        event.currentTarget.setPointerCapture(event.pointerId);
+                        handleMicDown();
+                      }}
+                      onPointerMove={handleMicMove}
+                      onPointerUp={(event) => {
+                        if (event.currentTarget.hasPointerCapture(event.pointerId)) {
+                          event.currentTarget.releasePointerCapture(event.pointerId);
+                        }
+                        void handleMicUp();
+                      }}
+                      onPointerCancel={() => {
+                        cancelRecording();
+                        setHoldOutside(false);
+                        setAsrError("已取消录音");
+                      }}
+                      onContextMenu={(event) => event.preventDefault()}
+                      onKeyDown={(event) => {
+                        if ((event.key === " " || event.key === "Enter") && !event.repeat) {
+                          event.preventDefault();
+                          handleMicDown();
+                        }
+                      }}
+                      onKeyUp={(event) => {
+                        if (event.key === " " || event.key === "Enter") {
+                          event.preventDefault();
+                          void handleMicUp();
+                        }
+                      }}
+                    >
+                      {startingAudio
+                        ? "…"
+                        : recordingAudio
+                          ? `${holdOutside ? "松手取消" : "●"} ${formatDuration(recordingElapsed)}`
+                          : asrState === "transcribing"
+                            ? "转写中…"
+                            : "🎙 按住说"}
+                    </button>
+                  )}
                   <button
                     type="button"
                     className="chat-input-close"
@@ -492,10 +641,21 @@ export function ChatPage({ active, onDataChanged, layout = "desktop" }: ChatPage
                   >
                     收起
                   </button>
-                  <button type="submit" className="chat-input-send" disabled={sending}>
+                  <button
+                    type="submit"
+                    className="chat-input-send"
+                    disabled={
+                      sending || recordingAudio || startingAudio || asrState === "transcribing"
+                    }
+                  >
                     {sending ? "…" : "发送"}
                   </button>
                 </div>
+                {(asrError !== "" || recorderError !== "") && (
+                  <p className="chat-asr-error" role="status">
+                    {asrError || recorderError}
+                  </p>
+                )}
               </form>
             ) : (
               <button

@@ -13,3 +13,4 @@ apps/web/public/live2d/arch-chan
 apps/web/public/live2d/whale-girl
 docs/architecture/*.svg
 docs/architecture/*.png
+.pytest_cache/

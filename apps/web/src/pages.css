@@ -2628,3 +2628,60 @@
   top: 12px;
   right: 12px;
 }
+
+/* ASR press-and-hold control */
+.chat-mic {
+  margin-right: auto;
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  background: var(--bg);
+  color: var(--text-secondary);
+  cursor: pointer;
+  font-size: 10.5px;
+  padding: 7px 11px;
+  touch-action: none;
+  user-select: none;
+}
+
+.chat-mic:hover {
+  border-color: var(--accent);
+  color: var(--accent-deep);
+}
+
+.chat-mic:disabled {
+  cursor: wait;
+  opacity: 0.6;
+}
+
+.chat-mic.recording {
+  border-color: #d97757;
+  background: #fff1ec;
+  color: #a33a1e;
+  animation: chat-mic-pulse 1s ease-in-out infinite;
+}
+
+.chat-mic.outside {
+  border-color: var(--text-muted);
+  background: var(--bg);
+  color: var(--text-muted);
+  animation: none;
+}
+
+@keyframes chat-mic-pulse {
+  50% {
+    box-shadow: 0 0 0 4px rgba(217, 119, 87, 0.15);
+  }
+}
+
+.chat-asr-error {
+  margin: 2px 2px 0;
+  color: #b91c1c;
+  font-size: 9.5px;
+  line-height: 1.5;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .chat-mic.recording {
+    animation: none;
+  }
+}
