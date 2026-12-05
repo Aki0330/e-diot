@@ -14,9 +14,9 @@ src/
 ├─ client.ts           pg Pool + drizzle 实例 + Executor 类型（连接或事务）
 ├─ repositories/       users / transactions / budgets / chat 的查询封装
 └─ services/
-   ├─ budget-merge.ts  MERGE 语义纯函数 + 写库回调
+   ├─ budget-merge.ts  分类预算合并校验与事务写入
    └─ budget-status.ts 超支判定与 BudgetStatus 组装
-migrations/            drizzle-kit 生成的 baseline（0000_*.sql + meta）
+migrations/            初始结构、后续 SQL 迁移及 Drizzle 元数据
 scripts/baseline.mjs   给已存在旧表的数据库打迁移基线
 ```
 
@@ -45,36 +45,25 @@ scripts/baseline.mjs   给已存在旧表的数据库打迁移基线
 ## 迁移工作流
 
 ```bash
-# 1. 改了 schema 之后生成迁移
-pnpm db:generate
+# 首次运行迁移工具时，先构建配置文件依赖的共享包
+pnpm --filter @cyberbudget/shared build
+# 改了 schema 后用 pnpm db:generate 生成迁移
 
-# 2a. 空库：直接迁移
+# 仅对与 0000_baseline.sql 结构一致且尚未登记的旧库，先运行 pnpm db:baseline
+# 空库和已登记的库都执行全部待应用的迁移
 pnpm db:migrate
-
-# 2b. 已有旧数据的库：先打基线（只写 drizzle.__drizzle_migrations，不执行 DDL）
-pnpm db:baseline
 ```
 
 `db:baseline` 会检查 `public.transactions` 是否存在，然后按 `migrations/meta/_journal.json`
-把迁移记录写入 `drizzle.__drizzle_migrations`。重复执行是幂等的。
+登记初始迁移，并按需创建迁移记录表 `drizzle.__drizzle_migrations`。重复执行是幂等的。
 
 ## 集成测试
 
-`src/repositories/repositories.test.ts` 需要 `TEST_DATABASE_URL` 指向**已应用迁移的空库**；
-未设置时整组跳过（所以 `pnpm test` 在没数据库的机器上也全绿）。
-
-```bash
-docker exec cyber-budget-postgres createdb -U postgres cyber_budget_it
-docker cp packages/db/migrations/0000_*.sql cyber-budget-postgres:/tmp/m.sql
-docker exec cyber-budget-postgres psql -U postgres -d cyber_budget_it -f /tmp/m.sql
-TEST_DATABASE_URL=postgresql://postgres:postgrespassword@localhost:5432/cyber_budget_it pnpm test
-```
-
-> Windows 上别用 PowerShell 管道把 SQL 灌进 `psql`（中文默认值 `'新对话'` 会被编码搞坏），用 `docker cp`。
+`src/repositories/repositories.test.ts` 使用 `TEST_DATABASE_URL` 指向已执行全部迁移的专用测试库。临时库的创建、迁移、全量回归和清理命令见[验收清单第三节](../../docs/acceptance-checklist.md#三复跑命令)。未设置该变量时，数据层和其他依赖数据库的测试组会跳过。
 
 ## 金额策略
 
-`numeric(12,2)` 的最小单位是「分」，所以 `@cyberbudget/shared/money.ts` 内部统一用 **BigInt 分**：
+`numeric(12,2)` 的最小单位是「分」，所以 `@cyberbudget/shared/money` 内部统一用 **BigInt 分**：
 
 - `parseCents("120.50")` → `12050n`，超过两位小数按四舍五入（与 Postgres numeric 一致）；
 - 求和/比较全整数运算，不存在 `0.1 + 0.2` 误差；
