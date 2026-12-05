@@ -5,7 +5,7 @@
 
 ## 1. 产品定位
 
-e-diot 是「会记账、会提醒、会陪聊」的智能记账应用：用户用自然语言说一句，系统完成交易记录、预算检查、查账、记忆沉淀与主动关怀；前端以虚拟人作为对话页主体，语音由本地 Piper TTS 生成。
+e-diot 是「会记账、会提醒、会陪聊」的智能记账应用：用户用自然语言说一句，系统完成交易记录、预算检查、查账、记忆沉淀与主动关怀；前端以虚拟人作为对话页主体，语音由本地 Piper TTS 生成，语音输入 ASR 处于规划阶段。
 
 ## 2. 产品能力
 
@@ -26,7 +26,7 @@ e-diot 是「会记账、会提醒、会陪聊」的智能记账应用：用户�
 - 桌面 Web：React 19 + Vite + TypeScript，左侧主导航，沉浸式虚拟人对话。
 - 移动端 `#/m`：同一套代码，4 个 Tab、安全区、键盘避让。
 - Live2D：PixiJS + Cubism Core，Arch-chan（CC0）默认，鲸鱼娘（CC BY-NC-SA，非商用）可切换。
-- 语音：文字输入 → Piper `/tts` → Web Audio 播放；ASR 尚未配置。
+- 语音：文字输入 → Piper `/tts` → Web Audio 播放；ASR 规划中（faster-whisper base，见 `docs/asr-baseline-plan.md`）。
 
 ### 接口层（BFF）
 
@@ -53,6 +53,7 @@ e-diot 是「会记账、会提醒、会陪聊」的智能记账应用：用户�
   - Python inference `:8100`；
   - knowledge 不可用时降级为空引用，不阻塞聊天。
 - `services/tts`：Piper `:8101`，`zh_CN-huayan-medium`，`POST /tts` 返回 WAV；失败回退 Web Speech。
+- `services/asr`（规划）：`:8102`，`POST /asr`，faster-whisper base int8 CPU；本期批式，不做流式。
 
 ### 数据层
 
@@ -65,7 +66,7 @@ e-diot 是「会记账、会提醒、会陪聊」的智能记账应用：用户�
 
 ```text
 登录/注册
-  → 说一句 / 提问
+  → 说一句 / 提问（文字，或 ASR 转写）
   → 意图解析（JSON + zod）
   → 执行工具（交易 / 预算 / 记忆 / 知识）
   → 生成回复（自然语言 + 引用 / 预算提醒）
@@ -84,7 +85,7 @@ e-diot 是「会记账、会提醒、会陪聊」的智能记账应用：用户�
 
 ## 5. 当前边界
 
-- ASR 未配置，当前仅文字输入。
+- ASR 规划中：当前仅文字输入，规划 faster-whisper base 批式转写，见 `docs/asr-baseline-plan.md`。
 - Live2D 默认 Arch-chan（CC0）；鲸鱼娘模型为非商用，商用前需替换。
 - Milvus / inference 为可选依赖，知识库关闭时聊天降级。
 - 历史会话详情暂不返回 citations（当前回复气泡有引用）。
@@ -92,15 +93,16 @@ e-diot 是「会记账、会提醒、会陪聊」的智能记账应用：用户�
 
 ## 6. 代码映射
 
-| 架构块        | 代码                                                             |
-| ------------- | ---------------------------------------------------------------- |
-| Web 壳 / 路由 | `apps/web/src/App.tsx`、`mobile/MobileApp.tsx`                   |
-| 沉浸式对话    | `apps/web/src/pages/ChatPage.tsx`、`pages.css`                   |
-| Live2D        | `apps/web/src/live2d/Live2DStage.tsx`、`apps/web/public/live2d/` |
-| 语音          | `apps/web/src/hooks/useSpeech.ts`、`api/tts.ts`、`services/tts/` |
-| API           | `apps/api/src/routes/`、`plugins/`、`services/`                  |
-| Agent         | `packages/agent/src/`                                            |
-| MCP           | `apps/mcp/src/`                                                  |
-| RAG           | `packages/knowledge/src/`、`services/inference/`                 |
-| 数据          | `packages/db/src/schema/`、`migrations/`                         |
-| CI / 交付     | `.github/workflows/ci.yml`、`docker-compose.yaml`                |
+| 架构块        | 代码                                                                    |
+| ------------- | ----------------------------------------------------------------------- |
+| Web 壳 / 路由 | `apps/web/src/App.tsx`、`mobile/MobileApp.tsx`                          |
+| 沉浸式对话    | `apps/web/src/pages/ChatPage.tsx`、`pages.css`                          |
+| Live2D        | `apps/web/src/live2d/Live2DStage.tsx`、`apps/web/public/live2d/`        |
+| 语音          | `apps/web/src/hooks/useSpeech.ts`、`api/tts.ts`、`services/tts/`        |
+| ASR（规划）   | `docs/asr-baseline-plan.md`、`services/asr/`、`apps/web/src/api/asr.ts` |
+| API           | `apps/api/src/routes/`、`plugins/`、`services/`                         |
+| Agent         | `packages/agent/src/`                                                   |
+| MCP           | `apps/mcp/src/`                                                         |
+| RAG           | `packages/knowledge/src/`、`services/inference/`                        |
+| 数据          | `packages/db/src/schema/`、`migrations/`                                |
+| CI / 交付     | `.github/workflows/ci.yml`、`docker-compose.yaml`                       |
