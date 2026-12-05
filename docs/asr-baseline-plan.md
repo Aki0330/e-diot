@@ -1,22 +1,24 @@
 # ASR 基线能力规划（评审稿）
 
-> 状态：**Draft / 评审中（基线、交互、回填、Live2D 已确认）**  
+> 状态：**Draft / 评审中（基线、交互、回填、Live2D、本地/云端通道已确认）**  
 > 分支：`docs/asr-baseline-plan`  
 > 基线版本：`main@cb28a6a`  
 > 目标：本期先用轻量基线模型跑通「语音输入 → 转写 → 回填对话框 → 发送给 Agent」的完整链路，不做流式、唤醒词、云端 ASR 或模型训练。
 >
-> 已确认：**faster-whisper base（int8/CPU）**、**按住说话**、**转写后编辑再发送**、**不新增 Live2D listening 状态**。
+> 已确认：**faster-whisper base（int8/CPU）**、**按住说话**、**转写后编辑再发送**、**不新增 Live2D listening 状态**、**本地 ASR 默认，但保留云端 provider 通道**、**音频不落库/不落盘**。
 
 ---
 
 ## 0. 决策记录
 
-| 决策     | 结论                                                          |
-| -------- | ------------------------------------------------------------- |
-| 基线模型 | **faster-whisper base，int8，CPU**；本期不做 GPU 依赖         |
-| 录音交互 | **按住说话**，松开结束并转写；不做点击开始/再点击停止         |
-| 转写结果 | **回填输入框，用户编辑后发送**；不自动发送                    |
-| Live2D   | **不新增 `listening` 状态**；录音时保持 idle，转写时 thinking |
+| 决策     | 结论                                                                |
+| -------- | ------------------------------------------------------------------- |
+| 基线模型 | **faster-whisper base，int8，CPU**；本期不做 GPU 依赖               |
+| 录音交互 | **按住说话**，松开结束并转写；不做点击开始/再点击停止               |
+| 转写结果 | **回填输入框，用户编辑后发送**；不自动发送                          |
+| Live2D   | **不新增 `listening` 状态**；录音时保持 idle，转写时 thinking       |
+| 部署形态 | **本地 ASR 默认**；前端契约固定，sidecar 内部 provider 可替换为云端 |
+| 隐私     | 音频不落库/不落盘；只有用户发送后的文本按普通 chat message 入库     |
 
 ---
 
@@ -35,7 +37,7 @@
 
 - 实时流式转写 / 边说边出字；
 - 唤醒词、声纹、说话人分离；
-- 云端 ASR / 第三方 API；
+- **本期不接云端 ASR**；但架构上保留 provider 通道（见 §4.2），后续可替换；
 - ASR 模型微调；
 - 数据库 schema 变更；
 - 自动发送（转写后必须由用户确认/编辑）。
@@ -112,18 +114,24 @@ ChatPage 输入气泡
 ```text
 ┌─────────────────────────────┐
 │ ChatPage 输入气泡            │
-│  [🎙 录音] → 16k mono WAV    │
+│  [🎙 按住] → 16k mono WAV    │
 └──────────────┬──────────────┘
-               │ POST /asr (multipart)
+               │ POST /asr（稳定契约）
                ▼
 ┌─────────────────────────────┐
-│ services/asr  :8102          │
-│ FastAPI + faster-whisper     │
-│ base / int8 / CPU            │
-│ GET /health  POST /asr       │
-└──────────────┬──────────────┘
-               │ { text, language, duration_ms, latency_ms }
-               ▼
+│ ASR Router / Provider 接口   │
+│  provider = local | cloud    │
+│  统一 AsrResult              │
+└───────┬──────────────┬──────┘
+        ▼              ▼
+┌──────────────┐  ┌─────────────────┐
+│ Local ASR    │  │ Cloud ASR        │
+│ :8102        │  │ 后续接入          │
+│ faster-whisper│ │ 服务端持有 key    │
+│ base/int8/CPU│  │ 显式开关 + 告知   │
+└──────┬───────┘  └─────────────────┘
+       │ { text, language, duration_ms, latency_ms, provider }
+       ▼
 ┌─────────────────────────────┐
 │ ChatPage 输入框（可编辑）      │
 │ 用户确认后 → /api/v1/chat     │
@@ -140,6 +148,33 @@ ChatPage 输入气泡
 - 与现有 `services/inference :8100`、`services/tts :8101` 保持同一模式；
 - 后续可替换为流式 WebSocket 服务，前端协议可渐进升级。
 
+### 4.2 Provider 演进通道（本期本地，后续可云端）
+
+前端只依赖稳定的 `POST /asr` 契约，不感知底层是本地还是云端：
+
+```ts
+interface AsrProvider {
+  transcribe(audio: Uint8Array, language: string): Promise<AsrResult>;
+}
+
+interface AsrResult {
+  text: string;
+  language: string;
+  durationMs: number;
+  latencyMs: number;
+  provider: "local" | "cloud";
+  model: string;
+}
+```
+
+- 本期实现 `LocalFasterWhisperProvider`；
+- 后续可加 `CloudAsrProvider`（Azure / Google / OpenAI / 阿里云等），只替换 provider，不改前端；
+- 生产建议 Browser → API 网关 `/api/v1/asr` → ASR router → provider；本地开发可直连 `:8102`，协议相同；
+- 云端 key **只放服务端**，不进浏览器；
+- `ASR_PROVIDER=local` 为默认；`cloud` 必须显式开启；
+- 不做“自动 fallback 到云端”：本地失败默认提示，避免在用户不知情时把音频发出去；
+- 云端模式若启用，必须单独做隐私告知/开关（本期不启用）。
+
 ---
 
 ## 5. API 设计草案
@@ -149,6 +184,7 @@ ChatPage 输入气泡
 ```json
 {
   "status": "ok",
+  "provider": "local",
   "engine": "faster-whisper",
   "model": "base",
   "device": "cpu",
@@ -177,6 +213,8 @@ ChatPage 输入气泡
   "language": "zh",
   "duration_ms": 3200,
   "latency_ms": 850,
+  "provider": "local",
+  "model": "base",
   "segments": [{ "start_ms": 0, "end_ms": 3200, "text": "午餐花了三十八元" }]
 }
 ```
@@ -351,6 +389,7 @@ services/asr/.venv/Scripts/python.exe -m uvicorn services.asr.app:app --port 810
 ```env
 # ASR sidecar
 ASR_ENABLED=true
+ASR_PROVIDER=local
 ASR_BASE_URL=http://127.0.0.1:8102
 VITE_ASR_URL=http://127.0.0.1:8102
 ASR_MODEL=base
@@ -359,6 +398,9 @@ ASR_COMPUTE_TYPE=int8
 ASR_LANGUAGE=zh
 ASR_MAX_SECONDS=60
 # ASR_MODEL_PATH=tools/models/asr/faster-whisper-base
+# 云端 provider 的 key 只放服务端，本期不启用
+# ASR_CLOUD_PROVIDER=
+# ASR_CLOUD_API_KEY=
 ```
 
 前端：
@@ -475,6 +517,14 @@ ASR_MAX_SECONDS=60
 
 “不落盘”是应用层承诺，无法绝对控制操作系统 swap、崩溃转储、浏览器磁盘缓存、网络抓包或代理缓冲。若验收要求更严格，需要额外关闭 swap、启用磁盘加密，并在网关层确认无 body 缓存。
 
+### 12.4 云端 provider 的额外约束（本期不启用）
+
+- 默认 `ASR_PROVIDER=local`，音频不出本机；
+- 若未来启用 `cloud`，必须在 UI 明确告知“音频将发送到第三方”，并单独取得用户同意；
+- 云端 key 只放服务端，不下发浏览器；
+- 不做“本地失败自动切云端”，避免用户在不知情时音频出境；
+- 云端模式的隐私政策、数据保留期、跨境传输需单独评审。
+
 ### 12.4 其他
 
 - 麦克风权限只在用户按住/点击时申请；
@@ -504,6 +554,7 @@ ASR_MAX_SECONDS=60
 
 ```text
 services/asr/app.py                 # 新增 sidecar
+services/asr/providers.py           # AsrProvider + local provider（预留 cloud）
 services/asr/requirements.txt       # 新增
 services/asr/README.md              # 新增
 scripts/start-asr.mjs               # 新增
@@ -534,6 +585,7 @@ docs/asr-baseline-plan.md           # 本文档
 | 录音交互 | **按住说话**；松开结束并转写，不做点击开始/再点击停止           |
 | 转写结果 | **回填输入框，用户编辑后发送**；不自动发送                      |
 | Live2D   | **不新增 `listening`**；录音 idle，转写 thinking                |
+| 部署形态 | **本地 ASR 默认**；`AsrProvider` 接口预留云端替换，前端契约不变 |
 | 隐私     | 应用层音频不落库/不落盘；用户发送的文本按普通 chat message 入库 |
 | 范围     | 本期不做流式 / 唤醒词 / 云端 ASR；定义见 §16                    |
 

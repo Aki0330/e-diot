@@ -211,8 +211,9 @@
 <text x="1296" y="1142" font-family="Microsoft YaHei, Noto Sans SC, Segoe UI, sans-serif" font-size="16" fill="#13231A" font-weight="700" text-anchor="start" opacity="1">ASR  :8102</text>
 <text x="1296" y="1164" font-family="Microsoft YaHei, Noto Sans SC, Segoe UI, sans-serif" font-size="10.8" fill="#13231A" font-weight="400" text-anchor="start" opacity="1">faster-whisper base · int8 CPU</text>
 <text x="1296" y="1183" font-family="Microsoft YaHei, Noto Sans SC, Segoe UI, sans-serif" font-size="10.8" fill="#66756A" font-weight="400" text-anchor="start" opacity="0.9">16k WAV → text + latency</text>
-<text x="1296" y="1202" font-family="Microsoft YaHei, Noto Sans SC, Segoe UI, sans-serif" font-size="10.8" fill="#66756A" font-weight="400" text-anchor="start" opacity="0.9">POST /asr · 批式，不做流式</text>
-<text x="1296" y="1221" font-family="Microsoft YaHei, Noto Sans SC, Segoe UI, sans-serif" font-size="10.8" fill="#66756A" font-weight="400" text-anchor="start" opacity="0.9">音频不落库 / 不落盘</text>
+<text x="1296" y="1202" font-family="Microsoft YaHei, Noto Sans SC, Segoe UI, sans-serif" font-size="10.8" fill="#66756A" font-weight="400" text-anchor="start" opacity="0.9">provider 可换 local/cloud</text>
+<text x="1296" y="1221" font-family="Microsoft YaHei, Noto Sans SC, Segoe UI, sans-serif" font-size="10.8" fill="#66756A" font-weight="400" text-anchor="start" opacity="0.9">POST /asr · 批式，不做流式</text>
+<text x="1296" y="1240" font-family="Microsoft YaHei, Noto Sans SC, Segoe UI, sans-serif" font-size="10.8" fill="#66756A" font-weight="400" text-anchor="start" opacity="0.9">音频不落库 / 不落盘</text>
 <text x="1296" y="1284" font-family="Cascadia Mono, SFMono-Regular, Consolas, monospace" font-size="9" fill="#C98A2E" font-weight="400" text-anchor="start" opacity="1">ASR 规划见 docs/asr-baseline-plan.md</text>
 <text x="72" y="1350" font-family="Cascadia Mono, SFMono-Regular, Consolas, monospace" font-size="10.5" fill="#66756A" font-weight="400" text-anchor="start" opacity="1" letter-spacing="1.8">06</text>
 <text x="112" y="1350" font-family="Microsoft YaHei, Noto Sans SC, Segoe UI, sans-serif" font-size="16" fill="#13231A" font-weight="700" text-anchor="start" opacity="1">数据层</text>

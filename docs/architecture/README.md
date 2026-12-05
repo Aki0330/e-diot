@@ -53,7 +53,7 @@ e-diot 是「会记账、会提醒、会陪聊」的智能记账应用：用户�
   - Python inference `:8100`；
   - knowledge 不可用时降级为空引用，不阻塞聊天。
 - `services/tts`：Piper `:8101`，`zh_CN-huayan-medium`，`POST /tts` 返回 WAV；失败回退 Web Speech。
-- `services/asr`（规划）：`:8102`，`POST /asr`，faster-whisper base int8 CPU；本期批式，不做流式。
+- `services/asr`（规划）：`:8102`，`POST /asr`，faster-whisper base int8 CPU；`AsrProvider` 接口预留云端替换，本期本地优先。
 
 ### 数据层
 
