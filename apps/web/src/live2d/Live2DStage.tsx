@@ -227,8 +227,18 @@ export function Live2DStage({
       if (handleContextLost !== null) {
         app?.view.removeEventListener("webglcontextlost", handleContextLost);
       }
-      app?.destroy(true, { children: true });
-      host.replaceChildren();
+      // 只移除自己插入的 canvas。绝不能调 host.replaceChildren()：
+      // host 里还有 React 管理的 loading / error 提示节点，一起清掉会让
+      // React 在后续 commit 删除这些节点时抛 removeChild NotFoundError（整页白屏）。
+      const view = app?.view ?? null;
+      try {
+        app?.destroy(true, { children: true });
+      } catch {
+        // 重复销毁或 webgl 上下文已丢失时忽略
+      }
+      if (view !== null && view.parentNode === host) {
+        host.removeChild(view);
+      }
     };
   }, [active, model, reloadKey]);
 
