@@ -1,0 +1,108 @@
+/* ═══════════════════════════════════════════════════════════
+   e-diot · 设计令牌（唯一真源）
+   Phase 1（2026-12-10）：把原先散落在 style.css / theme.css /
+   design.css 三个 :root 里的变量合并到这里，并按「方案 C」定色：
+     账本域（浅底）：中性灰白 + 翡翠绿强调色
+     沉浸域（深底）：深色 + 青柠签名色
+   本文件必须在 main.tsx 里第一个 import。
+   ═══════════════════════════════════════════════════════════ */
+
+:root {
+  /* ── 品牌 / 强调色（浅底域）──────────────────────────────
+     #047857 实测：浅底文字 5.16:1，白色文字填充 5.48:1，两用均达 WCAG AA。
+     旧值 #c8f169 作文字仅 1.29:1，已降级为 --signature，只许在深底域使用。 */
+  --primary: #047857;
+  --primary-light: #059669;
+  --primary-soft: rgba(4, 120, 87, 0.12);
+  --accent: #047857;
+  --accent-deep: #065f46;
+
+  /* 签名色（沉浸域专用）：深底上 14.63:1。只做填充/描边/图标，不配白字。 */
+  --signature: #c8f169;
+  --signature-soft: rgba(200, 241, 105, 0.18);
+  --signature-gradient: linear-gradient(135deg, #ddf9a6 0%, #c8f169 55%, #9fdd4a 100%);
+
+  /* Phase 2 之前仍需保留：15 处按钮/进度条在用这个渐变，Phase 2 统一去掉 */
+  --primary-gradient: linear-gradient(135deg, #ddf9a6 0%, #c8f169 55%, #9fdd4a 100%);
+
+  /* ── 语义色 ─────────────────────────────────────────── */
+  --success: #1d5b3a;
+  --success-soft: #e7f5e9;
+  --warning: #f59e0b;
+  --warning-soft: #fef4e2;
+  --danger: #ef4444;
+  --danger-soft: #fef2f2;
+
+  /* ── 中性色（账本域，浅底）──────────────────────────────
+     --text-muted 原为 #9aa3b2（约 2.4:1，不可读），改为 #6b7280（4.55:1）。 */
+  --ink: #111827;
+  --bg: #f4f6fa;
+  --bg-soft: #fafafa;
+  --card: #ffffff;
+  --border: #e3e8ef;
+  --border-color: #e4e4e7;
+  --line: #e6eaf1;
+  --line-soft: #eef2f7;
+  --text: #111827;
+  --text-secondary: #5b6472;
+  --text-muted: #6b7280;
+
+  /* ── 形状：圆角（Phase 2 收敛为 3 档）──────────────────── */
+  --radius-sm: 8px;
+  --radius: 12px;
+  --radius-lg: 16px;
+  --radius-xl: 20px;
+
+  /* ── 形状：阴影（两档 + 卡片专用）────────────────────── */
+  --shadow-sm: 0 1px 2px rgba(17, 24, 39, 0.06);
+  --shadow: 0 8px 24px -18px rgba(17, 24, 39, 0.35);
+  --shadow-lg: 0 4px 24px rgba(17, 24, 39, 0.1);
+  --card-shadow:
+    0 1px 2px rgba(15, 23, 42, 0.04),
+    0 18px 40px -34px rgba(15, 23, 42, 0.5);
+
+  /* ── 字号（Phase 2 收敛为 6 档并清掉 9px/9.5px/10.5px）── */
+  --font-xs: 11px;
+  --font-sm: 13px;
+  --font-md: 15px;
+  --font-lg: 18px;
+  --font-xl: 22px;
+  --font-xxl: 28px;
+  --mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+
+  /* ── 动效 ───────────────────────────────────────────────
+     内置 CSS 缓动太弱；这三条是参照 iOS/Linear 手感的强曲线。
+     --ease 是历史别名，指向最强进场曲线，全站 ~100 处 var(--ease)
+     因此自动获得更利落的收尾。 */
+  --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+  --ease-in-out: cubic-bezier(0.77, 0, 0.175, 1);
+  --ease-drawer: cubic-bezier(0.32, 0.72, 0, 1);
+  --ease: var(--ease-out);
+
+  /* UI 动效一律 < 300ms；弹窗/抽屉/toast 是白名单内的例外 */
+  --fast: 0.15s;
+  --normal: 0.25s;
+  --slow: 0.4s;
+
+  /* ── 布局 ───────────────────────────────────────────── */
+  --sidebar-w: 240px;
+  --keyboard-offset: 0px;
+}
+
+/* 沉浸域（Chat / Avatar）：深色表面 + 青柠签名色。
+   深底上青柠 14.63:1、正文 15.54:1，均远高于 AA。 */
+[data-surface="deep"],
+.deep-surface {
+  --bg: #0e1116;
+  --bg-soft: #151a21;
+  --card: #171d26;
+  --border: #232b36;
+  --line: #222a35;
+  --line-soft: #1b222c;
+  --text: #e6e9ee;
+  --text-secondary: #c3cad6;
+  --text-muted: #98a2b3;
+  --primary: #c8f169;
+  --primary-light: #ddf9a6;
+  --primary-soft: rgba(200, 241, 105, 0.14);
+}

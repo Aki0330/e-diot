@@ -2,13 +2,16 @@ import { StrictMode, useEffect, useState } from "react";
 import { createRoot } from "react-dom/client";
 
 import { App } from "./App.js";
+import { ErrorBoundary } from "./components/ErrorBoundary.js";
 import { ToastProvider } from "./components/Toast.js";
 import { MobileApp } from "./mobile/MobileApp.js";
+import "./tokens.css";
 import "./style.css";
 import "./theme.css";
 import "./pages.css";
 import "./design.css";
 import "./mobile.css";
+import "./interactions.css";
 
 const container = document.getElementById("root");
 if (container === null) {
@@ -38,8 +41,10 @@ function Root() {
 
 createRoot(container).render(
   <StrictMode>
-    <ToastProvider>
-      <Root />
-    </ToastProvider>
+    <ErrorBoundary>
+      <ToastProvider>
+        <Root />
+      </ToastProvider>
+    </ErrorBoundary>
   </StrictMode>,
 );

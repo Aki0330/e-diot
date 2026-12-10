@@ -1,0 +1,139 @@
+/* ═══════════════════════════════════════════════════════════
+   交互反馈层
+   必须在 main.tsx 里最后 import：这一层只负责「按压、悬停、
+   触屏门控、焦点环」，靠后加载赢过各页面自己的 hover 规则。
+   审计报告：docs/ui-craft-audit.md 的 B 类（B1/B3）。
+   ═══════════════════════════════════════════════════════════ */
+
+/* ── 按压反馈 ──────────────────────────────────────────────
+   原全站只有 1 处 :active。按压是"界面听见你了"的唯一信号，
+   所有可点元素统一 0.97 缩放；用 :is() 取得与 .btn-primary:hover
+   同级的特异性，靠后加载取胜，保证按下时的反馈不被 hover 吃掉。 */
+:is(
+  button,
+  [role="button"],
+  a.btn,
+  .btn-primary,
+  .btn-secondary,
+  .btn-ghost,
+  .btn-sm,
+  .btn-icon,
+  .btn-send,
+  .btn-session-new,
+  .btn-toggle-sidebar,
+  .nav-item,
+  .tab,
+  .tx-filter-chip,
+  .chat-suggestion,
+  .budget-cat-card,
+  .memory-btn,
+  .avatar-opt,
+  .persona-option,
+  .quick-item,
+  .auth-toggle
+):active {
+  transform: scale(0.97);
+}
+
+:is(
+  button,
+  [role="button"],
+  .btn-primary,
+  .btn-secondary,
+  .btn-ghost,
+  .btn-sm,
+  .btn-icon,
+  .btn-send,
+  .btn-session-new,
+  .btn-toggle-sidebar,
+  .nav-item,
+  .tab,
+  .tx-filter-chip,
+  .chat-suggestion,
+  .budget-cat-card,
+  .memory-btn,
+  .avatar-opt,
+  .persona-option,
+  .quick-item,
+  .auth-toggle
+) {
+  /* 去掉移动端点击时的灰色高亮块，改用上面的 scale 反馈 */
+  -webkit-tap-highlight-color: transparent;
+  transition-property: transform, background-color, border-color, color, box-shadow;
+  transition-duration: var(--fast);
+  transition-timing-function: var(--ease-out);
+}
+
+/* ── 触屏门控 ──────────────────────────────────────────────
+   触屏点一下会同时触发 hover，留下"点完亮半秒"的粘滞态。
+   这里在无悬停能力的设备上取消纯装饰的位移（Phase 2 会把
+   剩余 39 条 hover 规则在源码处包进 @media (hover: hover)）。 */
+@media (hover: none), (pointer: coarse) {
+  :is(
+    .btn-primary,
+    .btn-secondary,
+    .btn-ghost,
+    .btn-icon,
+    .btn-send,
+    .btn-session-new,
+    .btn-toggle-sidebar,
+    .nav-item,
+    .tab,
+    .tx-filter-chip,
+    .chat-suggestion,
+    .budget-cat-card,
+    .memory-btn,
+    .avatar-opt,
+    .persona-option
+  ):hover {
+    transform: none;
+  }
+}
+
+/* ── 键盘焦点 ──────────────────────────────────────────────
+   原来只有浏览器默认轮廓，被大量 border-radius 与深色底吃掉。
+   只在键盘操作时出现，不影响鼠标体验。 */
+:is(a, button, [role="button"], [tabindex], input, select, textarea):focus-visible {
+  outline: 2px solid var(--accent, #047857);
+  outline-offset: 2px;
+}
+
+/* ── 减少动态偏好 ──────────────────────────────────────────
+   位移类动效关掉；颜色/透明度过渡保留（它们是"更轻"，不是"全关"）。 */
+@media (prefers-reduced-motion: reduce) {
+  :is(
+    button,
+    [role="button"],
+    .btn-primary,
+    .btn-secondary,
+    .btn-ghost,
+    .btn-icon,
+    .nav-item,
+    .tab,
+    .tx-filter-chip,
+    .chat-suggestion,
+    .budget-cat-card,
+    .avatar-opt,
+    .persona-option
+  ) {
+    transition-duration: 1ms;
+  }
+
+  :is(
+    button,
+    [role="button"],
+    .btn-primary,
+    .btn-secondary,
+    .btn-ghost,
+    .btn-icon,
+    .nav-item,
+    .tab,
+    .tx-filter-chip,
+    .chat-suggestion,
+    .budget-cat-card,
+    .avatar-opt,
+    .persona-option
+  ):active {
+    transform: none;
+  }
+}

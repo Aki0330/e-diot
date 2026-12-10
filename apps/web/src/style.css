@@ -2,50 +2,7 @@
    e-diot — 小红书风格设计系统
    ═══════════════════════════════════════════════════════════ */
 
-:root {
-  /* 品牌色 */
-  --primary: #ff2442;
-  --primary-light: #ff6b6b;
-  --primary-soft: #fff0f0;
-  --primary-gradient: linear-gradient(135deg, #ff2442, #ff6b6b);
-
-  /* 功能色 */
-  --success: #07c160;
-  --success-soft: #e8f8ee;
-  --warning: #ff9500;
-  --warning-soft: #fff5e8;
-  --danger: #ff3b30;
-
-  /* 中性色 */
-  --bg: #f5f5f5;
-  --card: #ffffff;
-  --border: #f0f0f0;
-  --text: #1a1a1a;
-  --text-secondary: #999999;
-  --text-muted: #c0c0c0;
-
-  /* 圆角 & 阴影 */
-  --radius-sm: 8px;
-  --radius: 14px;
-  --radius-lg: 20px;
-  --radius-xl: 24px;
-  --shadow-sm: 0 1px 4px rgba(0, 0, 0, 0.04);
-  --shadow: 0 2px 12px rgba(0, 0, 0, 0.06);
-  --shadow-lg: 0 4px 24px rgba(0, 0, 0, 0.1);
-
-  /* 字号 */
-  --font-xs: 11px;
-  --font-sm: 13px;
-  --font-md: 15px;
-  --font-lg: 18px;
-  --font-xl: 22px;
-  --font-xxl: 28px;
-
-  /* 动画 */
-  --ease: cubic-bezier(0.4, 0, 0.2, 1);
-  --fast: 0.15s;
-  --normal: 0.25s;
-}
+/* 设计令牌已统一到 tokens.css（main.tsx 第一个 import） */
 
 /* ═══════════════════════════════════════════════════════════
    Reset & Base
@@ -98,19 +55,35 @@ a {
    ═══════════════════════════════════════════════════════════ */
 
 .btn-primary {
+  /* A3: 唯一真源。原 style / theme / design 三处定义，按最终生效值合并到这里 */
   background: var(--primary-gradient);
-  color: #fff;
-  font-weight: 600;
-  font-size: var(--font-md);
-  padding: 12px 28px;
-  border-radius: 50px;
-  transition: all var(--fast) var(--ease);
-  box-shadow: 0 4px 16px rgba(255, 36, 66, 0.25);
+  color: var(--ink);
+  font-weight: 700;
+  font-size: 13.5px;
+  padding: 11px 20px;
+  border-radius: 12px;
+  transition:
+    background-color var(--fast) var(--ease),
+    border-color var(--fast) var(--ease),
+    color var(--fast) var(--ease),
+    box-shadow var(--fast) var(--ease),
+    transform 160ms var(--ease-out);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.55),
+    0 12px 24px -18px rgba(159, 221, 74, 0.95);
 }
-.btn-primary:hover {
-  transform: translateY(-1px);
-  box-shadow: 0 6px 20px rgba(255, 36, 66, 0.35);
+@media (hover: hover) and (pointer: fine) {
+  .btn-primary:hover {
+    /* A3/B2: 合并三处 hover，去掉上浮；白色薄膜提亮代替 filter */
+    background-image:
+      linear-gradient(rgba(255, 255, 255, 0.18), rgba(255, 255, 255, 0.18)),
+      var(--primary-gradient);
+    box-shadow:
+      inset 0 1px 0 rgba(255, 255, 255, 0.55),
+      0 16px 26px -18px rgba(159, 221, 74, 1);
+  }
 }
+
 .btn-primary:active {
   transform: scale(0.97);
 }
@@ -127,11 +100,19 @@ a {
   padding: 10px 24px;
   border-radius: 50px;
   border: 1.5px solid var(--primary-light);
-  transition: all var(--fast) var(--ease);
+  transition:
+    background-color var(--fast) var(--ease),
+    border-color var(--fast) var(--ease),
+    color var(--fast) var(--ease),
+    box-shadow var(--fast) var(--ease),
+    transform 160ms var(--ease-out);
 }
-.btn-secondary:hover {
-  background: var(--primary-soft);
+@media (hover: hover) and (pointer: fine) {
+  .btn-secondary:hover {
+    background: var(--primary-soft);
+  }
 }
+
 
 .btn-text {
   color: var(--text-secondary);
@@ -140,9 +121,12 @@ a {
   border-radius: var(--radius-sm);
   transition: color var(--fast);
 }
-.btn-text:hover {
-  color: var(--text);
+@media (hover: hover) and (pointer: fine) {
+  .btn-text:hover {
+    color: var(--text);
+  }
 }
+
 
 .btn-icon {
   width: 40px;
@@ -154,12 +138,20 @@ a {
   background: var(--card);
   box-shadow: var(--shadow-sm);
   font-size: 18px;
-  transition: all var(--fast) var(--ease);
+  transition:
+    background-color var(--fast) var(--ease),
+    border-color var(--fast) var(--ease),
+    color var(--fast) var(--ease),
+    box-shadow var(--fast) var(--ease),
+    transform 160ms var(--ease-out);
 }
-.btn-icon:hover {
-  background: var(--primary-soft);
-  transform: scale(1.05);
+@media (hover: hover) and (pointer: fine) {
+  .btn-icon:hover {
+    background: var(--primary-soft);
+    transform: scale(1.05);
+  }
 }
+
 
 /* ═══════════════════════════════════════════════════════════
    Auth Page
@@ -254,9 +246,12 @@ a {
   cursor: pointer;
   margin-top: 8px;
 }
-.auth-toggle span:hover {
-  text-decoration: underline;
+@media (hover: hover) and (pointer: fine) {
+  .auth-toggle span:hover {
+    text-decoration: underline;
+  }
 }
+
 
 .auth-hint {
   font-size: var(--font-xs);
@@ -307,17 +302,25 @@ a {
   justify-content: center;
   cursor: pointer;
   color: var(--text-secondary);
-  transition: all var(--fast) var(--ease);
+  transition:
+    background-color var(--fast) var(--ease),
+    border-color var(--fast) var(--ease),
+    color var(--fast) var(--ease),
+    box-shadow var(--fast) var(--ease),
+    transform 160ms var(--ease-out);
   flex-shrink: 0;
   border: none;
 }
 .app.chat-active .btn-toggle-sidebar {
   display: flex;
 }
-.btn-toggle-sidebar:hover {
-  background: var(--primary-soft);
-  color: var(--primary);
+@media (hover: hover) and (pointer: fine) {
+  .btn-toggle-sidebar:hover {
+    background: var(--primary-soft);
+    color: var(--primary);
+  }
 }
+
 
 .logo-text {
   font-weight: 800;
@@ -376,7 +379,12 @@ a {
   padding: 6px 0;
   cursor: pointer;
   color: var(--text-muted);
-  transition: all var(--fast) var(--ease);
+  transition:
+    background-color var(--fast) var(--ease),
+    border-color var(--fast) var(--ease),
+    color var(--fast) var(--ease),
+    box-shadow var(--fast) var(--ease),
+    transform 160ms var(--ease-out);
 }
 
 .nav-item.active {
@@ -431,12 +439,20 @@ a {
   cursor: pointer;
   border: none;
   text-align: center;
-  transition: all var(--fast) var(--ease);
+  transition:
+    background-color var(--fast) var(--ease),
+    border-color var(--fast) var(--ease),
+    color var(--fast) var(--ease),
+    box-shadow var(--fast) var(--ease),
+    transform 160ms var(--ease-out);
   flex-shrink: 0;
 }
-.btn-session-new:hover {
-  background: #ffe0e0;
+@media (hover: hover) and (pointer: fine) {
+  .btn-session-new:hover {
+    background: #ffe0e0;
+  }
 }
+
 
 .session-list {
   flex: 1;
@@ -453,9 +469,12 @@ a {
   border-bottom: 1px solid var(--border);
   transition: background var(--fast);
 }
-.session-item:hover {
-  background: var(--bg);
+@media (hover: hover) and (pointer: fine) {
+  .session-item:hover {
+    background: var(--bg);
+  }
 }
+
 .session-item.active {
   background: var(--primary-soft);
   color: var(--primary);
@@ -480,13 +499,24 @@ a {
   justify-content: center;
   flex-shrink: 0;
 }
-.session-item:hover .session-delete {
+/* 功能性 hover 例外：删除按钮平时 display:none，若也包进 (hover:hover)
+   门控，触屏用户将永远看不到删除入口。这里不加门控，并补键盘可达路径。 */
+.session-item:hover .session-delete,
+.session-item:focus-within .session-delete {
   display: flex;
 }
-.session-delete:hover {
-  background: var(--danger);
-  color: #fff;
+@media (hover: none), (pointer: coarse) {
+  .session-delete {
+    display: flex;
+  }
 }
+@media (hover: hover) and (pointer: fine) {
+  .session-delete:hover {
+    background: var(--danger);
+    color: #fff;
+  }
+}
+
 
 /* ── Chat Main ── */
 .chat-main {
@@ -606,14 +636,22 @@ a {
   font-size: var(--font-sm);
   color: var(--text);
   cursor: pointer;
-  transition: all var(--fast) var(--ease);
+  transition:
+    background-color var(--fast) var(--ease),
+    border-color var(--fast) var(--ease),
+    color var(--fast) var(--ease),
+    box-shadow var(--fast) var(--ease),
+    transform 160ms var(--ease-out);
   white-space: nowrap;
 }
-.chat-suggestion:hover {
-  border-color: var(--primary-light);
-  background: var(--primary-soft);
-  color: var(--primary);
+@media (hover: hover) and (pointer: fine) {
+  .chat-suggestion:hover {
+    border-color: var(--primary-light);
+    background: var(--primary-soft);
+    color: var(--primary);
+  }
 }
+
 
 /* Message Bubbles */
 .message {
@@ -765,11 +803,19 @@ a {
   justify-content: center;
   flex-shrink: 0;
   box-shadow: 0 2px 8px rgba(255, 36, 66, 0.3);
-  transition: all var(--fast) var(--ease);
+  transition:
+    background-color var(--fast) var(--ease),
+    border-color var(--fast) var(--ease),
+    color var(--fast) var(--ease),
+    box-shadow var(--fast) var(--ease),
+    transform 160ms var(--ease-out);
 }
-.btn-send:hover {
-  transform: scale(1.05);
+@media (hover: hover) and (pointer: fine) {
+  .btn-send:hover {
+    transform: scale(1.05);
+  }
 }
+
 .btn-send:disabled {
   opacity: 0.5;
   cursor: not-allowed;
@@ -805,10 +851,13 @@ a {
     transform 0.2s var(--ease),
     box-shadow 0.2s var(--ease);
 }
-.summary-card:hover {
-  transform: translateY(-2px);
-  box-shadow: var(--shadow-lg);
+@media (hover: hover) and (pointer: fine) {
+  .summary-card:hover {
+    border-color: rgba(4, 120, 87, 0.28);
+    box-shadow: var(--shadow-lg);
+  }
 }
+
 
 .summary-card.full-width {
   grid-column: 1 / -1;
@@ -886,10 +935,13 @@ a {
     transform 0.2s var(--ease),
     box-shadow 0.2s var(--ease);
 }
-.category-item:hover {
-  transform: translateX(3px);
-  box-shadow: var(--shadow);
+@media (hover: hover) and (pointer: fine) {
+  .category-item:hover {
+    transform: translateX(3px);
+    box-shadow: var(--shadow);
+  }
 }
+
 
 .category-item .cat-header {
   display: flex;
@@ -946,10 +998,13 @@ a {
     transform 0.2s var(--ease),
     box-shadow 0.2s var(--ease);
 }
-.tx-mini-item:hover {
-  transform: translateX(3px);
-  box-shadow: var(--shadow);
+@media (hover: hover) and (pointer: fine) {
+  .tx-mini-item:hover {
+    transform: translateX(3px);
+    box-shadow: var(--shadow);
+  }
 }
+
 
 .tx-mini-icon {
   width: 42px;
@@ -1035,12 +1090,20 @@ a {
   box-shadow: var(--shadow-sm);
   position: relative;
   cursor: pointer;
-  transition: all var(--fast) var(--ease);
+  transition:
+    background-color var(--fast) var(--ease),
+    border-color var(--fast) var(--ease),
+    color var(--fast) var(--ease),
+    box-shadow var(--fast) var(--ease),
+    transform 160ms var(--ease-out);
 }
-.budget-cat-card:hover {
-  transform: translateY(-2px);
-  box-shadow: var(--shadow-lg);
+@media (hover: hover) and (pointer: fine) {
+  .budget-cat-card:hover {
+    border-color: rgba(4, 120, 87, 0.28);
+    box-shadow: var(--shadow-lg);
+  }
 }
+
 
 .budget-cat-card .bcc-emoji {
   font-size: 28px;
@@ -1184,7 +1247,12 @@ a {
   color: var(--text-secondary);
   border: 1px solid var(--border);
   cursor: pointer;
-  transition: all var(--fast) var(--ease);
+  transition:
+    background-color var(--fast) var(--ease),
+    border-color var(--fast) var(--ease),
+    color var(--fast) var(--ease),
+    box-shadow var(--fast) var(--ease),
+    transform 160ms var(--ease-out);
 }
 
 .tx-filter-chip.active {
@@ -1212,10 +1280,13 @@ a {
     transform 0.2s var(--ease),
     box-shadow 0.2s var(--ease);
 }
-.tx-item:hover {
-  transform: translateX(3px);
-  box-shadow: var(--shadow);
+@media (hover: hover) and (pointer: fine) {
+  .tx-item:hover {
+    transform: translateX(3px);
+    box-shadow: var(--shadow);
+  }
 }
+
 
 .tx-icon {
   width: 44px;

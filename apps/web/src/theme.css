@@ -4,37 +4,7 @@
    只做视觉与布局覆盖，不改页面 DOM 结构（App.tsx 仅新增 shell）
    ============================================================ */
 
-:root {
-  /* 品牌 / 语义色（覆盖旧小红书红） */
-  --primary: #c8f169;
-  --primary-light: #ddf9a6;
-  --primary-soft: rgba(200, 241, 105, 0.18);
-  --primary-gradient: linear-gradient(135deg, #ddf9a6 0%, #c8f169 55%, #9fdd4a 100%);
-  --success: #1d5b3a;
-  --success-soft: #e7f5e9;
-  --warning: #f59e0b;
-  --warning-soft: #fef4e2;
-  --danger: #ef4444;
-
-  /* 中性色 */
-  --ink: #111827;
-  --bg: #f4f6fa;
-  --card: #ffffff;
-  --border: #e3e8ef;
-  --text: #111827;
-  --text-secondary: #5b6472;
-  --text-muted: #9aa3b2;
-
-  /* 形状 */
-  --radius-sm: 8px;
-  --radius: 12px;
-  --radius-lg: 16px;
-  --radius-xl: 20px;
-  --shadow-sm: 0 1px 2px rgba(17, 24, 39, 0.06);
-  --shadow: 0 8px 24px -18px rgba(17, 24, 39, 0.35);
-  --mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
-  --sidebar-w: 236px;
-}
+/* 设计令牌已统一到 tokens.css（main.tsx 第一个 import） */
 
 body {
   background: var(--bg);
@@ -199,28 +169,21 @@ body {
 }
 
 /* ---------- 通用组件皮肤 ---------- */
-.btn-primary {
-  background: var(--primary-gradient);
-  color: var(--ink);
-  font-weight: 700;
-  box-shadow:
-    0 0 0 1px rgba(17, 24, 39, 0.06),
-    0 10px 24px -14px rgba(159, 221, 74, 0.9);
-}
+/* .btn-primary 的皮肤已合并到 style.css（唯一真源） */
 
-.btn-primary:hover {
-  filter: brightness(1.03);
-}
 
 .btn-secondary {
   background: transparent;
   color: var(--ink);
   border-color: var(--border);
 }
+@media (hover: hover) and (pointer: fine) {
 
-.btn-secondary:hover {
-  background: rgba(17, 24, 39, 0.04);
+  .btn-secondary:hover {
+    background: rgba(17, 24, 39, 0.04);
+  }
 }
+
 
 .btn-send {
   background: var(--ink);
@@ -284,11 +247,14 @@ body {
   background: var(--card);
   border-color: var(--border);
 }
+@media (hover: hover) and (pointer: fine) {
 
-.chat-suggestion:hover {
-  border-color: var(--primary);
-  box-shadow: 0 0 0 3px var(--primary-soft);
+  .chat-suggestion:hover {
+    border-color: var(--primary);
+    box-shadow: 0 0 0 3px var(--primary-soft);
+  }
 }
+
 
 .session-item.active {
   background: var(--primary-soft);
@@ -427,11 +393,14 @@ body {
       background 0.15s ease,
       color 0.15s ease;
   }
+@media (hover: hover) and (pointer: fine) {
 
-  .side-item:hover {
-    background: rgba(255, 255, 255, 0.06);
-    color: #fff;
-  }
+    .side-item:hover {
+      background: rgba(255, 255, 255, 0.06);
+      color: #fff;
+    }
+}
+
 
   .side-item.active {
     background: rgba(255, 255, 255, 0.08);
@@ -530,11 +499,14 @@ body {
     font-size: 12px;
     cursor: pointer;
   }
+@media (hover: hover) and (pointer: fine) {
 
-  .side-logout:hover {
-    background: rgba(255, 255, 255, 0.1);
-    color: #fff;
-  }
+    .side-logout:hover {
+      background: rgba(255, 255, 255, 0.1);
+      color: #fff;
+    }
+}
+
 
   .side-legend {
     display: flex;
@@ -698,7 +670,10 @@ body {
   text-align: center;
   text-decoration: none;
 }
+@media (hover: hover) and (pointer: fine) {
 
-.side-preview:hover {
-  background: rgba(200, 241, 105, 0.08);
+  .side-preview:hover {
+    background: rgba(200, 241, 105, 0.08);
+  }
 }
+
