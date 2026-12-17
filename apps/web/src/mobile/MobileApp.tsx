@@ -8,6 +8,7 @@ import { BudgetPage } from "../pages/BudgetPage.js";
 import { ChatPage } from "../pages/ChatPage.js";
 import { DashboardDetail, type DashboardDetailKind } from "../pages/DashboardDetail.js";
 import { DashboardPage } from "../pages/DashboardPage.js";
+import { DayDetail } from "../pages/DayDetail.js";
 import { MemoryPage } from "../pages/MemoryPage.js";
 import { ProfilePage } from "../pages/ProfilePage.js";
 import { TransactionsPage } from "../pages/TransactionsPage.js";
@@ -35,6 +36,7 @@ export function MobileApp() {
   const [tab, setTab] = useState<MobileTab>("chat");
   const [secondary, setSecondary] = useState<SecondaryView | null>(null);
   const [dashboardDetail, setDashboardDetail] = useState<DashboardDetailKind | null>(null);
+  const [dayDetail, setDayDetail] = useState<string | null>(null);
   const [refreshKey, setRefreshKey] = useState(0);
   const chatActive = tab === "chat" && secondary === null;
 
@@ -145,8 +147,18 @@ export function MobileApp() {
               className="mobile-page"
               style={{ display: tab === "transactions" ? "block" : "none" }}
             >
-              <TransactionsPage active={tab === "transactions"} refreshKey={refreshKey} />
+              <TransactionsPage
+                active={tab === "transactions"}
+                refreshKey={refreshKey}
+                onOpenDay={setDayDetail}
+              />
             </div>
+
+            {dayDetail !== null && (
+              <div className="mobile-subpage">
+                <DayDetail dayKey={dayDetail} onBack={() => setDayDetail(null)} />
+              </div>
+            )}
 
             <div className="mobile-page" style={{ display: tab === "profile" ? "block" : "none" }}>
               <ProfilePage
@@ -183,7 +195,7 @@ export function MobileApp() {
             )}
           </div>
 
-          {secondary === null && dashboardDetail === null && (
+          {secondary === null && dashboardDetail === null && dayDetail === null && (
             <nav className="mobile-tabs">
               {TABS.map((item) => (
                 <button

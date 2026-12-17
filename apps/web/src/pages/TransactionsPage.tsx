@@ -9,6 +9,7 @@ import { catEmoji, fmt } from "../utils/format.js";
 export interface TransactionsPageProps {
   readonly active: boolean;
   readonly refreshKey: number;
+  readonly onOpenDay?: (dayKey: string) => void;
 }
 
 interface RangeFilter {
@@ -104,7 +105,7 @@ function toLocalInput(iso: string | null): string {
 }
 
 /** 账单页：搜索 + 快捷时间段 + 高级筛选 + 手动新增/编辑/删除 */
-export function TransactionsPage({ active, refreshKey }: TransactionsPageProps) {
+export function TransactionsPage({ active, refreshKey, onOpenDay }: TransactionsPageProps) {
   const toast = useToast();
   const [transactions, setTransactions] = useState<readonly TransactionDto[]>([]);
   const [category, setCategory] = useState("全部");
@@ -306,8 +307,44 @@ export function TransactionsPage({ active, refreshKey }: TransactionsPageProps) 
           <p className="page-desc">每一笔都能翻到当时的原始备注，记错了也能随时改。</p>
         </div>
         <div className="head-side">
-          <button className="btn-primary" onClick={openCreate}>
-            ＋ 记一笔
+          <button
+            type="button"
+            className="head-icon-btn"
+            aria-label="搜索筛选"
+            aria-expanded={filterOpen}
+            onClick={() => setFilterOpen((open) => !open)}
+          >
+            <svg
+              width="18"
+              height="18"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              strokeWidth="2"
+              strokeLinecap="round"
+            >
+              <circle cx="11" cy="11" r="7" />
+              <path d="M21 21l-4.3-4.3" />
+            </svg>
+            {filterCount > 0 && <b className="hib-badge">{filterCount}</b>}
+          </button>
+          <button
+            type="button"
+            className="head-icon-btn primary"
+            aria-label="记一笔"
+            onClick={openCreate}
+          >
+            <svg
+              width="18"
+              height="18"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              strokeWidth="2"
+              strokeLinecap="round"
+            >
+              <path d="M12 5v14M5 12h14" />
+            </svg>
           </button>
         </div>
       </div>
@@ -330,27 +367,7 @@ export function TransactionsPage({ active, refreshKey }: TransactionsPageProps) 
         </div>
       </div>
 
-      <div className="filter-shell">
-        <div className="filter-row">
-          <button
-            type="button"
-            className={`filter-collapse${filterOpen ? " on" : ""}`}
-            aria-expanded={filterOpen}
-            onClick={() => setFilterOpen((open) => !open)}
-          >
-            筛选
-            <span className="fc-arrow">{filterOpen ? "▴" : "▾"}</span>
-            {filterCount > 0 && <b className="fc-count">{filterCount}</b>}
-          </button>
-          <span className="filter-summary">{filterSummary}</span>
-          <span className="filter-result">{filtered.length} 条</span>
-          {hasFilter && (
-            <button className="btn-text" type="button" onClick={resetAll}>
-              清除
-            </button>
-          )}
-        </div>
-
+      <div className={`filter-shell${filterOpen ? " open" : ""}`}>
         {filterOpen && (
           <div className="filter-dropdown">
             <label className="search">
@@ -495,6 +512,16 @@ export function TransactionsPage({ active, refreshKey }: TransactionsPageProps) 
                 </button>
               ))}
             </div>
+
+            <div className="filter-result-row">
+              <span className="filter-summary">{filterSummary}</span>
+              <span className="filter-result">{filtered.length} 条</span>
+              {hasFilter && (
+                <button className="btn-text" type="button" onClick={resetAll}>
+                  清除
+                </button>
+              )}
+            </div>
           </div>
         )}
       </div>
@@ -521,7 +548,12 @@ export function TransactionsPage({ active, refreshKey }: TransactionsPageProps) 
               .reduce((sum, txn) => sum + txn.amount, 0);
             return (
               <section className="daygroup" key={group.key}>
-                <div className="day-head">
+                <div
+                  className={`day-head${onOpenDay !== undefined ? " clickable" : ""}`}
+                  onClick={
+                    onOpenDay !== undefined ? () => onOpenDay(group.key) : undefined
+                  }
+                >
                   <div className="day-date">
                     {labelOf(group.key)}
                     <span className="day-week">{weekdayOf(group.key)}</span>
@@ -529,6 +561,7 @@ export function TransactionsPage({ active, refreshKey }: TransactionsPageProps) 
                   </div>
                   <span className="day-total">
                     {dayIncome > 0 ? `收入 +¥${fmt(dayIncome)}` : `支出 ¥${fmt(dayExpense)}`}
+                    {onOpenDay !== undefined && <span className="day-open">›</span>}
                   </span>
                 </div>
 

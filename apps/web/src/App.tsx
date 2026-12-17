@@ -10,6 +10,7 @@ import { BudgetPage } from "./pages/BudgetPage.js";
 import { ChatPage } from "./pages/ChatPage.js";
 import { DashboardDetail, type DashboardDetailKind } from "./pages/DashboardDetail.js";
 import { DashboardPage } from "./pages/DashboardPage.js";
+import { DayDetail } from "./pages/DayDetail.js";
 import { MemoryPage } from "./pages/MemoryPage.js";
 import { ProfilePage } from "./pages/ProfilePage.js";
 import { TransactionsPage } from "./pages/TransactionsPage.js";
@@ -33,6 +34,7 @@ export function App() {
   const [sidebarCollapsed, setSidebarCollapsed] = useState(false);
   const [refreshKey, setRefreshKey] = useState(0);
   const [dashboardDetail, setDashboardDetail] = useState<DashboardDetailKind | null>(null);
+  const [dayDetail, setDayDetail] = useState<string | null>(null);
 
   const loadUser = useCallback(async (): Promise<void> => {
     if (getToken() === "") {
@@ -146,8 +148,18 @@ export function App() {
             className="page-wrapper"
             style={{ display: tab === "transactions" ? "block" : "none" }}
           >
-            <TransactionsPage active={tab === "transactions"} refreshKey={refreshKey} />
+            <TransactionsPage
+              active={tab === "transactions"}
+              refreshKey={refreshKey}
+              onOpenDay={setDayDetail}
+            />
           </div>
+
+          {dayDetail !== null && (
+            <div className="dd-overlay">
+              <DayDetail dayKey={dayDetail} onBack={() => setDayDetail(null)} />
+            </div>
+          )}
           <div className="page-wrapper" style={{ display: tab === "profile" ? "block" : "none" }}>
             <ProfilePage active={tab === "profile"} onLogout={logout} />
           </div>

@@ -2,6 +2,7 @@ import { useCallback, useEffect, useState, type Dispatch, type SetStateAction } 
 
 import { api } from "../api/client.js";
 import type { DashboardData, TransactionDto as Transaction } from "../api/types.js";
+import { HexChart } from "../components/HexChart.js";
 import { catEmoji, fmt } from "../utils/format.js";
 import {
   computeInsights,
@@ -11,6 +12,24 @@ import {
   saveFeedback,
   type InsightFeedback,
 } from "../utils/insights.js";
+
+/** 分类色板（六边形图用，与 emoji 语义对应的稳定色） */
+const CATEGORY_COLORS: Record<string, string> = {
+  餐饮: "#f59e0b",
+  交通: "#3b82f6",
+  购物: "#ec4899",
+  娱乐: "#8b5cf6",
+  住房: "#10b981",
+  医疗: "#ef4444",
+  教育: "#06b6d4",
+  工资: "#84cc16",
+  分红: "#f43f5e",
+  其他: "#9ca3af",
+};
+
+function categoryColor(category: string): string {
+  return CATEGORY_COLORS[category] ?? CATEGORY_COLORS.其他 ?? "#9ca3af";
+}
 
 export type DashboardDetailKind = "trend" | "category" | "insights" | "weekly";
 
@@ -243,6 +262,14 @@ function CategoryDetail({
 }) {
   const rows = [...categories].sort((a, b) => b.percentage - a.percentage);
   const totalSpent = rows.reduce((sum0, row) => sum0 + row.spent, 0);
+  const [view, setView] = useState<"hex" | "list">("hex");
+
+  const hexData = rows.map((row) => ({
+    label: row.category,
+    value: row.spent,
+    color: categoryColor(row.category),
+  }));
+
   return (
     <>
       <div className="card dd-chart-card">
@@ -253,12 +280,33 @@ function CategoryDetail({
         <p className="dd-sub">月预算 ¥{fmt(budget)} · 共 {rows.length} 个分类</p>
       </div>
 
-      <div className="dd-section-title">分类分布</div>
+      <div className="dd-section-title dd-section-head">
+        <span>分类分布</span>
+        <div className="dd-seg">
+          <button
+            type="button"
+            className={`dd-seg-btn${view === "hex" ? " on" : ""}`}
+            onClick={() => setView("hex")}
+          >
+            六边形
+          </button>
+          <button
+            type="button"
+            className={`dd-seg-btn${view === "list" ? " on" : ""}`}
+            onClick={() => setView("list")}
+          >
+            列表
+          </button>
+        </div>
+      </div>
+
       {rows.length === 0 ? (
         <div className="card-empty">
           <span>🍃</span>
           <p>这个月还没有分类支出，记两笔就能看到分布。</p>
         </div>
+      ) : view === "hex" ? (
+        <HexChart data={hexData} />
       ) : (
         <div className="dist">
           {rows.map((row) => (
