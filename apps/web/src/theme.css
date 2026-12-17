@@ -326,7 +326,7 @@ body {
     display: grid;
     place-items: center;
     font-size: 17px;
-    border-radius: 10px;
+    border-radius: var(--radius-sm);
     background: rgba(200, 241, 105, 0.12);
     border: 1px solid rgba(200, 241, 105, 0.35);
   }
@@ -376,7 +376,7 @@ body {
     gap: 11px;
     padding: 9px 10px;
     border: 0;
-    border-radius: 10px;
+    border-radius: var(--radius-sm);
     background: none;
     color: rgba(255, 255, 255, 0.62);
     text-align: left;
@@ -407,7 +407,7 @@ body {
     transform: translateY(-50%);
     width: 3px;
     height: 18px;
-    border-radius: 0 2px 2px 0;
+    border-radius: 0 var(--radius-sm) var(--radius-sm) 0;
     background: var(--primary);
     box-shadow: 0 0 10px rgba(16, 24, 40, 0.16);
   }
@@ -485,7 +485,7 @@ body {
   .side-logout {
     padding: 7px 10px;
     border: 1px solid rgba(255, 255, 255, 0.1);
-    border-radius: 8px;
+    border-radius: var(--radius-sm);
     background: rgba(255, 255, 255, 0.05);
     color: rgba(255, 255, 255, 0.72);
     font-size: 12px;
@@ -572,17 +572,15 @@ body {
     transform: none;
     padding: 6px;
     border: 1px solid var(--border);
-    border-radius: 16px;
-    background: rgba(255, 255, 255, 0.92);
-    -webkit-backdrop-filter: blur(14px);
-    backdrop-filter: blur(14px);
+    border-radius: var(--radius-lg);
+    background: rgba(255, 255, 255, 0.96);
     box-shadow: 0 14px 34px -16px rgba(17, 24, 39, 0.45);
   }
 
   .nav-item {
     gap: 3px;
     padding: 7px 2px 6px;
-    border-radius: 12px;
+    border-radius: var(--radius);
     color: var(--text-muted);
   }
 
@@ -656,7 +654,7 @@ body {
   display: block;
   padding: 7px 10px;
   border: 1px dashed rgba(200, 241, 105, 0.4);
-  border-radius: 8px;
+  border-radius: var(--radius-sm);
   color: var(--primary);
   font-size: 12px;
   text-align: center;

@@ -48,11 +48,13 @@
   --text-secondary: #5b6472;
   --text-muted: #6b7280;
 
-  /* ── 形状：圆角（Phase 2 收敛为 3 档）──────────────────── */
+  /* ── 形状：圆角（Phase 2 收敛为 3 档）────────────────────
+     --radius-sm 8 小控件 / --radius 12 常规 / --radius-lg 16 卡片容器；
+     --radius-xl 是历史别名，并入大档（保留变量名避免改调用方）。 */
   --radius-sm: 8px;
   --radius: 12px;
   --radius-lg: 16px;
-  --radius-xl: 20px;
+  --radius-xl: var(--radius-lg);
 
   /* ── 形状：阴影（两档 + 卡片专用）────────────────────── */
   --shadow-sm: 0 1px 2px rgba(17, 24, 39, 0.06);
