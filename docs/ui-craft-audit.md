@@ -157,3 +157,25 @@
 **门控时发现并修掉的回归**：`.session-item:hover .session-delete { display: flex }` 是**功能性** hover（删除按钮平时 `display:none`，靠悬停出现）。若一并包进 `(hover:hover)`，触屏用户将永远看不到删除入口。已单独处理：该规则不加门控，补 `:focus-within` 键盘路径，并在 `(hover:none)` 下常显删除按钮。**结论：所有「靠 hover 才出现」的规则都不能盲目门控，B3 的机械包裹必须逐条甄别。**
 
 **Phase 1.5 后剩余 P0**：仅 **A1**（`@layer` 分层），按计划放到 Phase 2 开头（重复定义已合并，此时锁顺序验证面最小）。
+
+### Phase 2 · 材质收敛（2026-12-17，已提交 `ac5dd17` / `497d4d3` / `25294d7`）
+
+| 项 | 内容 | 扫描结果 |
+|---|---|---|
+| D1 渐变 | 主按钮渐变改为 `var(--accent)`；账本域径向光晕、`advice` 渐变底、`auth-page` 浅色渐变、分类条渐变、hover 白膜渐变全部改纯色；扫描线/网格删除 | `gradient(` 33 → **9**：7 处深色域 linear-gradient 表面 + 1 处 `.avatar-stage-foot` 底部渐隐 + 1 个未被引用的 `--signature-gradient` 令牌 |
+| D2 背景纹理 | `page-container` 径向光晕、`hero-card::after` / `sidebar::after` 扫描线、`auth-page` repeating 网格删除 | 0 处 `repeating-linear-gradient` |
+| D3 阴影 | 原生 elevation 阴影全部改用 `--shadow-sm` / `--shadow` / `--shadow-lg` / `--card-shadow`；装饰性光晕（auth-mark、hero-bar、状态点、侧栏激活条、`.btn-primary` 青柠 glow）删除 | 59 处 `box-shadow`：37 处走 token，19 处是状态环/焦点环/inset 指示条（保留），1 处 `.mobile-frame` 设备外框 |
+| D4 毛玻璃 | 删除 6 处装饰性 `backdrop-filter`（聊天气泡/胶囊/按钮/底部导航/状态徽标），背景提高不透明度；`.bottom-nav` 改 96% 白 | 10 → **2**：`.chat-avatar-sheet-mask` 遮罩、`.chat-history` 磨砂历史层 |
+| D5 圆角 | 圆角收敛为 `--radius-sm 8px` / `--radius 12px` / `--radius-lg 16px` 三档 + 全圆（999px / 50%）；`--radius-xl` 并入大档；硬编码 `9/10/11/12/13/14/16/18/20/22/24/50/3/2px` 与复合圆角全部换 token；`pages/avatar.css` 一并纳入 | 取值表只剩 token 三档 + 全圆 + 设备外框 36/46px；气泡尾巴单角 4/5px 保留 |
+
+**验证**：每步 `pnpm --filter @cyberbudget/web build` 通过（CSS 108.42 → 106.49 kB / gzip 19.01 kB）。
+
+**已知取舍**：`--radius-xl` 保留为别名；`--signature-gradient` 目前无引用；`.mobile-tabs` 等深色浮层仍用设备自己的阴影档位（移动端外框 `mobile-frame` 的设备阴影不计入 UI elevation）。
+
+**Phase 2 后剩余**：
+
+- **A1** `@layer` 分层 —— 未做（`@layer` 0 处）
+- **C3–C8** 动效：布局属性长过渡、`@keyframes` 入场（15 个）、popover 的 `transform-origin`、reduced-motion 全关（5 处）、Modal/Toast 无退出动画、`infinite` 常驻循环（9 处）
+- **E1–E4** 排版：`font-size` 字面量 333 处，其中 **104 处 ≤10.5px**；`letter-spacing` 59 处；字面量字号 33 种；仅 43 处走 `var(--font-*)`
+- **F1–F5** 组件：Modal 无 `role="dialog"`/Esc/焦点陷阱；手搓 Toast 未换 Sonner；emoji 图标约 38 个；内联 `style={{}}` 39 处；空状态 emoji
+- **收尾** `DESIGN.md` 未写
