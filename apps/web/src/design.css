@@ -29,8 +29,6 @@ a {
   max-width: 1120px;
 }
 
-
-
 /* ---------- 页头 ---------- */
 .page-head {
   align-items: flex-end;
@@ -78,7 +76,6 @@ a {
 /* ---------- 按钮 ---------- */
 /* .btn-primary 的尺寸与皮肤已合并到 style.css（唯一真源） */
 
-
 .btn-sm {
   padding: 8px 14px;
   border-radius: var(--radius-sm);
@@ -103,14 +100,12 @@ a {
     background 0.15s ease;
 }
 @media (hover: hover) and (pointer: fine) {
-
   .btn-ghost:hover {
     border-color: #cbd5e1;
     color: var(--ink);
     background: #f8fafc;
   }
 }
-
 
 /* ---------- 卡片 ---------- */
 /* .card 的尺寸已合并到 pages.css（唯一真源） */
@@ -518,13 +513,11 @@ a {
     transform 0.15s ease;
 }
 @media (hover: hover) and (pointer: fine) {
-
   .avatar-opt:hover {
     background: #fff;
     border-color: rgba(4, 120, 87, 0.45);
   }
 }
-
 
 .avatar-opt.on {
   background: var(--primary-soft);
@@ -587,7 +580,6 @@ a {
   box-shadow: var(--card-shadow);
   color: #fff;
 }
-
 
 .hero-main,
 .hero-side {
@@ -906,12 +898,10 @@ a {
   text-align: left;
 }
 @media (hover: hover) and (pointer: fine) {
-
   .advice-link:hover {
     text-decoration: underline;
   }
 }
-
 
 /* ============================================================
    账单页
@@ -938,13 +928,11 @@ a {
     border-color 0.15s ease;
 }
 @media (hover: hover) and (pointer: fine) {
-
   .stat-tile:hover {
     border-color: rgba(4, 120, 87, 0.28);
     box-shadow: var(--shadow);
   }
 }
-
 
 .st-ico {
   width: 34px;
@@ -1051,12 +1039,10 @@ a {
     background 0.15s ease;
 }
 @media (hover: hover) and (pointer: fine) {
-
   .filter-collapse:hover {
     border-color: #cbd5e1;
   }
 }
-
 
 .filter-collapse.on {
   border-color: #111a2c;
@@ -1164,13 +1150,11 @@ a {
     background 0.15s ease;
 }
 @media (hover: hover) and (pointer: fine) {
-
   .filter-toggle:hover {
     border-color: #cbd5e1;
     color: var(--ink);
   }
 }
-
 
 .filter-toggle.on {
   border-color: #111a2c;
@@ -1216,12 +1200,10 @@ a {
     color 0.15s ease;
 }
 @media (hover: hover) and (pointer: fine) {
-
   .chip:hover {
     border-color: #cbd5e1;
   }
 }
-
 
 .filter-panel {
   display: flex;
@@ -1322,12 +1304,10 @@ a {
   transition: background 0.15s ease;
 }
 @media (hover: hover) and (pointer: fine) {
-
   .trow-btn:hover {
     background: #f8fafc;
   }
 }
-
 
 .trow-main {
   flex: 1;
@@ -1408,14 +1388,12 @@ a {
   color: #fff;
 }
 @media (hover: hover) and (pointer: fine) {
-
   .me-hero .btn-ghost:hover {
     background: rgba(255, 255, 255, 0.12);
     border-color: rgba(255, 255, 255, 0.24);
     color: #fff;
   }
 }
-
 
 .me-hero-actions {
   margin-left: auto;
@@ -1440,14 +1418,12 @@ a {
     color 0.15s ease;
 }
 @media (hover: hover) and (pointer: fine) {
-
   .me-hero .btn-logout:hover {
     background: rgba(248, 113, 113, 0.28);
     border-color: rgba(248, 113, 113, 0.7);
     color: #fff;
   }
 }
-
 
 .me-avatar-panel,
 .card-extra {
@@ -1500,13 +1476,11 @@ a {
     background 0.15s ease;
 }
 @media (hover: hover) and (pointer: fine) {
-
   .persona-option:hover {
     background: #fff;
     box-shadow: 0 0 0 1px rgba(16, 24, 40, 0.16);
   }
 }
-
 
 .persona-option.active {
   background: rgba(200, 241, 105, 0.18);
@@ -1556,12 +1530,10 @@ a {
   transition: background 0.15s ease;
 }
 @media (hover: hover) and (pointer: fine) {
-
   .advanced-head:hover {
     background: #fafbfd;
   }
 }
-
 
 .advanced-right {
   display: flex;
@@ -1618,13 +1590,11 @@ a {
     background 0.15s ease;
 }
 @media (hover: hover) and (pointer: fine) {
-
   .quick-link:hover {
     border-color: rgba(159, 221, 74, 0.65);
     background: #fff;
   }
 }
-
 
 .quick-link span {
   font-size: 18px;
@@ -1683,13 +1653,11 @@ a {
     transform 0.15s ease;
 }
 @media (hover: hover) and (pointer: fine) {
-
   .side-item:hover {
     background: rgba(255, 255, 255, 0.06);
     transform: translateX(2px);
   }
 }
-
 
 .side-item.active {
   background: rgba(200, 241, 105, 0.1);
@@ -1815,14 +1783,12 @@ a {
   font-size: 13px;
 }
 @media (hover: hover) and (pointer: fine) {
-
   /* ---------- 对话页细节 ---------- */
   .chat-suggestion:hover {
     background: #fff;
     color: var(--ink);
   }
 }
-
 
 .chat-welcome-title {
   letter-spacing: -0.02em;
@@ -2176,13 +2142,11 @@ a {
     border-color 0.15s ease;
 }
 @media (hover: hover) and (pointer: fine) {
-
   .ia-btn:hover {
     color: var(--ink);
     border-color: #cbd5e1;
   }
 }
-
 
 .weekly-nav {
   display: flex;
@@ -2199,13 +2163,11 @@ a {
   cursor: pointer;
 }
 @media (hover: hover) and (pointer: fine) {
-
   .wn-btn:hover {
     border-color: #cbd5e1;
     color: var(--ink);
   }
 }
-
 
 .weekly-stats {
   display: grid;

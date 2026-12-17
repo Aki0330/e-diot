@@ -106,7 +106,6 @@ a {
   }
 }
 
-
 .btn-text {
   color: var(--text-secondary);
   font-size: var(--font-sm);
@@ -119,7 +118,6 @@ a {
     color: var(--text);
   }
 }
-
 
 .btn-icon {
   width: 40px;
@@ -144,7 +142,6 @@ a {
     transform: scale(1.05);
   }
 }
-
 
 /* ═══════════════════════════════════════════════════════════
    Auth Page
@@ -245,7 +242,6 @@ a {
   }
 }
 
-
 .auth-hint {
   font-size: var(--font-xs);
   color: var(--text-muted);
@@ -313,7 +309,6 @@ a {
     color: var(--primary);
   }
 }
-
 
 .logo-text {
   font-weight: 800;
@@ -446,7 +441,6 @@ a {
   }
 }
 
-
 .session-list {
   flex: 1;
   overflow-y: auto;
@@ -509,7 +503,6 @@ a {
     color: #fff;
   }
 }
-
 
 /* ── Chat Main ── */
 .chat-main {
@@ -644,7 +637,6 @@ a {
     color: var(--primary);
   }
 }
-
 
 /* Message Bubbles */
 .message {
@@ -851,7 +843,6 @@ a {
   }
 }
 
-
 .summary-card.full-width {
   grid-column: 1 / -1;
 }
@@ -935,7 +926,6 @@ a {
   }
 }
 
-
 .category-item .cat-header {
   display: flex;
   justify-content: space-between;
@@ -997,7 +987,6 @@ a {
     box-shadow: var(--shadow);
   }
 }
-
 
 .tx-mini-icon {
   width: 42px;
@@ -1096,7 +1085,6 @@ a {
     box-shadow: var(--shadow-lg);
   }
 }
-
 
 .budget-cat-card .bcc-emoji {
   font-size: 28px;
@@ -1279,7 +1267,6 @@ a {
     box-shadow: var(--shadow);
   }
 }
-
 
 .tx-icon {
   width: 44px;

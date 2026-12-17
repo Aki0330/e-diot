@@ -60,9 +60,7 @@
   --shadow-sm: 0 1px 2px rgba(17, 24, 39, 0.06);
   --shadow: 0 8px 24px -18px rgba(17, 24, 39, 0.35);
   --shadow-lg: 0 4px 24px rgba(17, 24, 39, 0.1);
-  --card-shadow:
-    0 1px 2px rgba(15, 23, 42, 0.04),
-    0 18px 40px -34px rgba(15, 23, 42, 0.5);
+  --card-shadow: 0 1px 2px rgba(15, 23, 42, 0.04), 0 18px 40px -34px rgba(15, 23, 42, 0.5);
 
   /* ── 字号（Phase 2 收敛为 6 档并清掉 9px/9.5px/10.5px）── */
   --font-xs: 11px;

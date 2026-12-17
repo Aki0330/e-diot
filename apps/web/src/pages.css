@@ -1120,12 +1120,10 @@
   cursor: pointer;
 }
 @media (hover: hover) and (pointer: fine) {
-
   .rail-session:hover {
     background: var(--bg);
   }
 }
-
 
 .rail-session.active {
   background: var(--primary-soft);
@@ -1266,12 +1264,10 @@
     background 0.15s ease;
 }
 @media (hover: hover) and (pointer: fine) {
-
   .persona-option:hover {
     border-color: var(--primary);
   }
 }
-
 
 .persona-option.active {
   border-color: var(--primary);
@@ -1416,7 +1412,6 @@
   font-family: inherit;
 }
 @media (hover: hover) and (pointer: fine) {
-
   .memory-btn:hover {
     border-color: var(--primary);
     color: var(--ink);
@@ -1427,7 +1422,6 @@
     color: var(--danger);
   }
 }
-
 
 .memory-btn.btn-primary {
   background: var(--primary-gradient);
@@ -1976,12 +1970,10 @@
     border-color 160ms ease;
 }
 @media (hover: hover) and (pointer: fine) {
-
   .chat-pill:hover {
     background: rgba(255, 255, 255, 0.95);
   }
 }
-
 
 .chat-pill.on {
   border-color: rgba(63, 107, 18, 0.28);
@@ -2315,13 +2307,11 @@
     background 150ms ease;
 }
 @media (hover: hover) and (pointer: fine) {
-
   .history-card:hover {
     border-color: rgba(63, 107, 18, 0.35);
     background: rgba(255, 255, 255, 0.88);
   }
 }
-
 
 .history-card.active {
   border-color: rgba(63, 107, 18, 0.45);
@@ -2375,12 +2365,10 @@
   padding: 4px;
 }
 @media (hover: hover) and (pointer: fine) {
-
   .history-card-delete:hover {
     color: #b91c1c;
   }
 }
-
 
 .chat-history-empty {
   grid-column: 1 / -1;
@@ -2650,13 +2638,11 @@
   user-select: none;
 }
 @media (hover: hover) and (pointer: fine) {
-
   .chat-mic:hover {
     border-color: var(--accent);
     color: var(--accent-deep);
   }
 }
-
 
 .chat-mic:disabled {
   cursor: wait;

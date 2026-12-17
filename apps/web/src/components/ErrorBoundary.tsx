@@ -50,13 +50,15 @@ export class ErrorBoundary extends Component<ErrorBoundaryProps, ErrorBoundarySt
         </pre>
         <details>
           <summary style={{ cursor: "pointer", color: "#4b5563" }}>堆栈</summary>
-          <pre style={{ whiteSpace: "pre-wrap", wordBreak: "break-word", fontSize: 12, opacity: 0.75 }}>
+          <pre
+            style={{ whiteSpace: "pre-wrap", wordBreak: "break-word", fontSize: 12, opacity: 0.75 }}
+          >
             {error.stack ?? "(无堆栈)"}
           </pre>
         </details>
         <p style={{ marginTop: 20, color: "#6b7280" }}>
-          恢复方式：刷新页面；若仍失败，先在控制台执行{" "}
-          <code>localStorage.clear()</code> 清掉本地 token 再刷新。
+          恢复方式：刷新页面；若仍失败，先在控制台执行 <code>localStorage.clear()</code> 清掉本地
+          token 再刷新。
         </p>
       </div>
     );
