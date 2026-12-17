@@ -23,7 +23,8 @@
   --signature-gradient: linear-gradient(135deg, #ddf9a6 0%, #c8f169 55%, #9fdd4a 100%);
 
   /* Phase 2 之前仍需保留：15 处按钮/进度条在用这个渐变，Phase 2 统一去掉 */
-  --primary-gradient: linear-gradient(135deg, #ddf9a6 0%, #c8f169 55%, #9fdd4a 100%);
+  /* Phase 2：去掉渐变，直接用强调色；变量名保留避免 15 处引用同时改 */
+  --primary-gradient: var(--accent);
 
   /* ── 语义色 ─────────────────────────────────────────── */
   --success: #1d5b3a;

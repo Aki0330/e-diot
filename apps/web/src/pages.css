@@ -168,8 +168,7 @@
 
 /* ---------- 总支出卡 ---------- */
 .total-card {
-  background:
-    radial-gradient(560px 260px at 100% 0%, rgba(200, 241, 105, 0.14), transparent 70%), var(--ink);
+  background: var(--ink);
   color: #fff;
   border-radius: var(--radius-lg);
   padding: 20px;
@@ -2182,7 +2181,7 @@
   height: 7px;
   border-radius: 999px;
   background: var(--accent);
-  box-shadow: 0 0 0 4px rgba(200, 241, 105, 0.22);
+  box-shadow: 0 0 0 4px rgba(16, 24, 40, 0.16);
 }
 
 .chat-input-bubble {

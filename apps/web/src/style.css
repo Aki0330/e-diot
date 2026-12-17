@@ -56,8 +56,8 @@ a {
 
 .btn-primary {
   /* A3: 唯一真源。原 style / theme / design 三处定义，按最终生效值合并到这里 */
-  background: var(--primary-gradient);
-  color: var(--ink);
+  background: var(--accent);
+  color: #fff;
   font-weight: 700;
   font-size: 13.5px;
   padding: 11px 20px;
@@ -802,7 +802,7 @@ a {
   align-items: center;
   justify-content: center;
   flex-shrink: 0;
-  box-shadow: 0 2px 8px rgba(255, 36, 66, 0.3);
+  box-shadow: 0 2px 8px rgba(16, 24, 40, 0.16);
   transition:
     background-color var(--fast) var(--ease),
     border-color var(--fast) var(--ease),
@@ -1059,7 +1059,7 @@ a {
   border-radius: var(--radius-lg);
   padding: 24px 20px;
   color: #fff;
-  box-shadow: 0 4px 24px rgba(255, 36, 66, 0.3);
+  box-shadow: 0 4px 24px rgba(16, 24, 40, 0.16);
 }
 
 .budget-total-card .btc-label {

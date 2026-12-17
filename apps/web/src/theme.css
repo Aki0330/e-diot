@@ -32,14 +32,7 @@ body {
 }
 
 .page-container {
-  background-image:
-    radial-gradient(680px 320px at 100% 0%, rgba(200, 241, 105, 0.1), transparent 65%),
-    linear-gradient(rgba(17, 24, 39, 0.035) 1px, transparent 1px),
-    linear-gradient(90deg, rgba(17, 24, 39, 0.035) 1px, transparent 1px);
-  background-size:
-    auto,
-    44px 44px,
-    44px 44px;
+  background: var(--bg);
 }
 
 .page-container.chat-mode {
@@ -82,8 +75,7 @@ body {
 
 /* ---------- 顶栏 ---------- */
 .top-bar {
-  background: rgba(255, 255, 255, 0.88);
-  backdrop-filter: blur(10px);
+  background: #ffffff;
   border-bottom: 1px solid var(--border);
 }
 
@@ -138,7 +130,7 @@ body {
 
 .dot.lime {
   background: #7fc21f;
-  box-shadow: 0 0 8px rgba(200, 241, 105, 0.9);
+  box-shadow: 0 0 8px rgba(16, 24, 40, 0.16);
 }
 
 .dot.dim {
@@ -417,7 +409,7 @@ body {
     height: 18px;
     border-radius: 0 2px 2px 0;
     background: var(--primary);
-    box-shadow: 0 0 10px rgba(200, 241, 105, 0.8);
+    box-shadow: 0 0 10px rgba(16, 24, 40, 0.16);
   }
 
   .side-icon {
