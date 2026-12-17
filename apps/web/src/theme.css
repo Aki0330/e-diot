@@ -41,10 +41,7 @@ body {
 
 /* ---------- 登录/注册页（深色赛博入口） ---------- */
 .auth-page {
-  background:
-    radial-gradient(720px 420px at 50% 0%, rgba(200, 241, 105, 0.18), transparent 70%),
-    repeating-linear-gradient(180deg, rgba(255, 255, 255, 0.03) 0 1px, transparent 1px 44px),
-    linear-gradient(180deg, #0b1220 0%, #111827 60%, #0b1220 100%);
+  background: linear-gradient(180deg, #0b1220 0%, #111827 60%, #0b1220 100%);
 }
 
 .auth-title {
@@ -130,7 +127,6 @@ body {
 
 .dot.lime {
   background: #7fc21f;
-  box-shadow: 0 0 8px rgba(16, 24, 40, 0.16);
 }
 
 .dot.dim {
@@ -262,7 +258,7 @@ body {
 }
 
 .modal-sheet {
-  box-shadow: 0 -18px 60px -30px rgba(17, 24, 39, 0.5);
+  box-shadow: var(--shadow-lg);
 }
 
 .spinner {
@@ -300,16 +296,7 @@ body {
     padding: 24px 14px 16px;
   }
 
-  .sidebar::after {
-    content: "";
-    position: absolute;
-    inset: 0;
-    pointer-events: none;
-    background:
-      radial-gradient(420px 220px at 10% 0%, rgba(200, 241, 105, 0.14), transparent 70%),
-      repeating-linear-gradient(180deg, rgba(255, 255, 255, 0.03) 0 1px, transparent 1px 44px);
-  }
-
+  
   .side-brand {
     display: flex;
     align-items: center;
@@ -409,7 +396,6 @@ body {
     height: 18px;
     border-radius: 0 var(--radius-sm) var(--radius-sm) 0;
     background: var(--primary);
-    box-shadow: 0 0 10px rgba(16, 24, 40, 0.16);
   }
 
   .side-icon {
@@ -574,7 +560,7 @@ body {
     border: 1px solid var(--border);
     border-radius: var(--radius-lg);
     background: rgba(255, 255, 255, 0.96);
-    box-shadow: 0 14px 34px -16px rgba(17, 24, 39, 0.45);
+    box-shadow: var(--shadow);
   }
 
   .nav-item {

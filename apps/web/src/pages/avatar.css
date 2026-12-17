@@ -62,9 +62,8 @@
 .avatar-stage {
   position: relative;
   min-height: 540px;
-  border-radius: 24px;
-  background:
-    radial-gradient(80% 60% at 50% 0%, rgba(201, 242, 107, 0.18), transparent 65%), #1c211d;
+  border-radius: var(--radius-lg);
+  background: #1c211d;
   overflow: hidden;
   display: flex;
   flex-direction: column;
@@ -122,7 +121,7 @@
   min-height: 540px;
   max-height: 640px;
   border: 1px solid #e2dccd;
-  border-radius: 20px;
+  border-radius: var(--radius-lg);
   background: #fffdf7;
   overflow: hidden;
 }
@@ -199,7 +198,7 @@
 }
 
 .avatar-bubble {
-  border-radius: 14px;
+  border-radius: var(--radius-lg);
   padding: 10px 13px;
   font-size: 14px;
   line-height: 1.65;

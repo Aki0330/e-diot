@@ -68,19 +68,12 @@ a {
     color var(--fast) var(--ease),
     box-shadow var(--fast) var(--ease),
     transform 160ms var(--ease-out);
-  box-shadow:
-    inset 0 1px 0 rgba(255, 255, 255, 0.55),
-    0 12px 24px -18px rgba(159, 221, 74, 0.95);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.28);
 }
 @media (hover: hover) and (pointer: fine) {
   .btn-primary:hover {
     /* A3/B2: 合并三处 hover，去掉上浮；白色薄膜提亮代替 filter */
-    background-image:
-      linear-gradient(rgba(255, 255, 255, 0.18), rgba(255, 255, 255, 0.18)),
-      var(--primary-gradient);
-    box-shadow:
-      inset 0 1px 0 rgba(255, 255, 255, 0.55),
-      0 16px 26px -18px rgba(159, 221, 74, 1);
+    background: var(--accent-deep);
   }
 }
 
@@ -162,7 +155,7 @@ a {
   display: flex;
   align-items: center;
   justify-content: center;
-  background: linear-gradient(180deg, #fff0f0 0%, #f5f5f5 60%);
+  background: var(--bg);
   padding: 20px;
 }
 
@@ -802,7 +795,7 @@ a {
   align-items: center;
   justify-content: center;
   flex-shrink: 0;
-  box-shadow: 0 2px 8px rgba(16, 24, 40, 0.16);
+  box-shadow: var(--shadow-sm);
   transition:
     background-color var(--fast) var(--ease),
     border-color var(--fast) var(--ease),
@@ -972,10 +965,10 @@ a {
 }
 
 .cat-bar-fill.over {
-  background: linear-gradient(90deg, var(--danger), var(--warning));
+  background: var(--danger);
 }
 .cat-bar-fill.warn {
-  background: linear-gradient(90deg, var(--warning), #ffd60a);
+  background: var(--warning);
 }
 
 /* Recent Transactions (mini) */
@@ -1059,7 +1052,7 @@ a {
   border-radius: var(--radius-lg);
   padding: 24px 20px;
   color: #fff;
-  box-shadow: 0 4px 24px rgba(16, 24, 40, 0.16);
+  box-shadow: var(--shadow-lg);
 }
 
 .budget-total-card .btc-label {

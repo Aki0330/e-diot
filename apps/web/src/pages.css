@@ -429,7 +429,7 @@
 
 /* ---------- 建议卡 ---------- */
 .advice {
-  background: linear-gradient(180deg, #fffdf3, var(--card));
+  background: var(--card);
   border: 1px solid #f1e4c0;
   border-radius: var(--radius-lg);
   padding: 18px;
@@ -1534,7 +1534,7 @@
   gap: 10px;
   padding: 16px;
   background: var(--card);
-  box-shadow: -12px 0 40px rgba(17, 24, 39, 0.22);
+  box-shadow: var(--shadow-lg);
   overflow-y: auto;
 }
 
@@ -1698,9 +1698,7 @@
   overflow: hidden;
   border: 1px solid rgba(220, 241, 190, 0.12);
   border-radius: var(--radius);
-  background:
-    radial-gradient(120% 80% at 50% 0%, rgba(200, 241, 105, 0.12), transparent 58%),
-    linear-gradient(180deg, #1a2b23 0%, #101d17 100%);
+  background: linear-gradient(180deg, #1a2b23 0%, #101d17 100%);
 }
 
 .live2d-stage {
@@ -1828,7 +1826,7 @@
   padding: 8px 14px calc(14px + env(safe-area-inset-bottom));
   border-radius: var(--radius-lg) var(--radius-lg) 0 0;
   background: var(--card);
-  box-shadow: 0 -24px 60px -30px rgba(8, 16, 12, 0.55);
+  box-shadow: var(--shadow-lg);
   animation: chat-avatar-sheet-in 180ms ease-out;
 }
 
@@ -1883,9 +1881,7 @@
   min-height: 260px;
   overflow: hidden;
   border-radius: var(--radius-lg);
-  background:
-    radial-gradient(120% 80% at 50% 0%, rgba(200, 241, 105, 0.14), transparent 58%),
-    linear-gradient(180deg, #1a2b23 0%, #101d17 100%);
+  background: linear-gradient(180deg, #1a2b23 0%, #101d17 100%);
 }
 
 .chat-avatar-sheet-foot {
@@ -1938,9 +1934,7 @@
   height: 100%;
   min-height: 0;
   overflow: hidden;
-  background:
-    radial-gradient(880px 520px at 92% -8%, rgba(200, 241, 105, 0.18), transparent 64%),
-    radial-gradient(620px 420px at 15% 105%, rgba(63, 107, 18, 0.08), transparent 70%), var(--bg);
+  background: var(--bg);
 }
 
 .chat-stage-shell {
@@ -2033,7 +2027,7 @@
   font-size: 13px;
   line-height: 1.6;
   transform: translateX(-50%);
-  box-shadow: 0 16px 34px -24px rgba(8, 16, 12, 0.65);
+  box-shadow: var(--shadow);
 }
 
 .chat-bubble-reply {
@@ -2044,7 +2038,7 @@
   border: 1px solid rgba(20, 37, 29, 0.12);
   border-radius: var(--radius-lg) var(--radius-lg) var(--radius-lg) var(--radius-sm);
   background: rgba(255, 255, 252, 0.96);
-  box-shadow: 0 24px 64px -42px rgba(8, 16, 12, 0.55);
+  box-shadow: var(--shadow);
 }
 
 .chat-bubble-head {
@@ -2168,7 +2162,7 @@
   font-size: 12px;
   padding: 13px 18px;
   text-align: left;
-  box-shadow: 0 18px 44px -34px rgba(8, 16, 12, 0.55);
+  box-shadow: var(--shadow);
   animation: chat-bubble-in 220ms ease-out both;
 }
 
@@ -2188,7 +2182,7 @@
   border: 1px solid rgba(20, 37, 29, 0.16);
   border-radius: var(--radius-lg);
   background: rgba(255, 255, 252, 0.97);
-  box-shadow: 0 24px 60px -40px rgba(8, 16, 12, 0.55);
+  box-shadow: var(--shadow);
   animation: chat-bubble-in 200ms ease-out both;
 }
 

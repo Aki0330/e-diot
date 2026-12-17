@@ -12,8 +12,7 @@
   gap: 12px;
   padding: 20px 16px;
   overflow: auto;
-  background:
-    radial-gradient(900px 500px at 50% 0%, rgba(200, 241, 105, 0.12), transparent 65%), #0b1220;
+  background: #0b1220;
 }
 
 .mobile-frame {
@@ -184,7 +183,7 @@
   padding: 8px 10px calc(8px + env(safe-area-inset-bottom, 0px));
   background: #ffffff;
   border-top: 1px solid var(--border);
-  box-shadow: 0 -6px 18px -14px rgba(15, 23, 42, 0.35);
+  box-shadow: var(--shadow);
 }
 
 .mobile-tab {

@@ -29,17 +29,7 @@ a {
   max-width: 1120px;
 }
 
-.page-container {
-  background-image:
-    radial-gradient(760px 380px at 88% -6%, rgba(200, 241, 105, 0.14), transparent 62%),
-    radial-gradient(560px 300px at 0% 0%, rgba(99, 102, 241, 0.05), transparent 65%);
-  background-repeat: no-repeat;
-  background-size: auto;
-}
 
-.page-container.chat-mode {
-  background-image: none;
-}
 
 /* ---------- 页头 ---------- */
 .page-head {
@@ -196,10 +186,7 @@ a {
   height: 100vh;
   padding: 28px 20px;
   overflow-y: auto;
-  background:
-    radial-gradient(900px 520px at 12% -10%, rgba(200, 241, 105, 0.16), transparent 60%),
-    radial-gradient(680px 420px at 100% 100%, rgba(99, 102, 241, 0.14), transparent 65%),
-    linear-gradient(160deg, #0a101d 0%, #101a2b 52%, #070c15 100%);
+  background: linear-gradient(160deg, #0a101d 0%, #101a2b 52%, #070c15 100%);
 }
 
 .auth-shell {
@@ -232,7 +219,6 @@ a {
   border-radius: var(--radius);
   background: rgba(200, 241, 105, 0.1);
   border: 1px solid rgba(200, 241, 105, 0.32);
-  box-shadow: 0 0 34px -12px rgba(16, 24, 40, 0.16);
 }
 
 .auth-wordmark {
@@ -370,9 +356,7 @@ a {
   padding: 28px;
   border-radius: var(--radius-lg);
   background: #fff;
-  box-shadow:
-    0 40px 90px -50px rgba(0, 0, 0, 0.9),
-    0 0 0 1px rgba(255, 255, 255, 0.08);
+  box-shadow: var(--shadow-lg);
 }
 
 .auth-card-head h2 {
@@ -599,25 +583,11 @@ a {
   margin-bottom: 16px;
   border-radius: var(--radius-lg);
   border: 1px solid rgba(200, 241, 105, 0.16);
-  background:
-    radial-gradient(680px 300px at 0% 0%, rgba(200, 241, 105, 0.16), transparent 62%),
-    linear-gradient(135deg, #131d31 0%, #0b1220 68%);
-  box-shadow: 0 30px 70px -52px rgba(11, 18, 32, 1);
+  background: linear-gradient(135deg, #131d31 0%, #0b1220 68%);
+  box-shadow: var(--card-shadow);
   color: #fff;
 }
 
-.hero-card::after {
-  content: "";
-  position: absolute;
-  inset: 0;
-  pointer-events: none;
-  background: repeating-linear-gradient(
-    180deg,
-    rgba(255, 255, 255, 0.03) 0 1px,
-    transparent 1px 44px
-  );
-  mask-image: linear-gradient(180deg, rgba(0, 0, 0, 0.9), transparent 85%);
-}
 
 .hero-main,
 .hero-side {
@@ -675,7 +645,6 @@ a {
   height: 100%;
   border-radius: 999px;
   background: var(--primary-gradient);
-  box-shadow: 0 0 14px rgba(16, 24, 40, 0.16);
   transition: width 0.6s var(--ease);
 }
 
@@ -919,7 +888,7 @@ a {
   flex-direction: column;
   border-radius: var(--radius-lg);
   border-color: #f0e6cc;
-  background: linear-gradient(180deg, #fffdf5, #fff);
+  background: var(--card);
 }
 
 .advice-head {
@@ -972,7 +941,7 @@ a {
 
   .stat-tile:hover {
     border-color: rgba(4, 120, 87, 0.28);
-    box-shadow: 0 10px 24px -20px rgba(15, 23, 42, 0.18);
+    box-shadow: var(--shadow);
   }
 }
 
@@ -1397,9 +1366,7 @@ a {
   padding: 20px 22px;
   margin-bottom: 14px;
   border-radius: var(--radius-lg);
-  background:
-    radial-gradient(520px 240px at 100% 0%, rgba(200, 241, 105, 0.16), transparent 62%),
-    linear-gradient(135deg, #131d31, #0b1220 70%);
+  background: linear-gradient(135deg, #131d31, #0b1220 70%);
   color: #fff;
 }
 
@@ -1897,7 +1864,7 @@ a {
   border-radius: var(--radius-lg);
   font-size: 13px;
   background: #111a2c;
-  box-shadow: 0 22px 44px -28px rgba(15, 23, 42, 0.9);
+  box-shadow: var(--shadow-lg);
 }
 
 .toast::before {
