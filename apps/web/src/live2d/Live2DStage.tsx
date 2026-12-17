@@ -101,6 +101,7 @@ export function Live2DStage({
   className,
 }: Live2DStageProps) {
   const hostRef = useRef<HTMLDivElement | null>(null);
+  const canvasRef = useRef<HTMLCanvasElement | null>(null);
   const modelRef = useRef<Live2DModelLike | null>(null);
   const statusRef = useRef<Live2DStatus>(status);
   const mouthRef = useRef(0);
@@ -144,6 +145,7 @@ export function Live2DStage({
         });
         app.view.className = "live2d-canvas";
         host.appendChild(app.view);
+        canvasRef.current = app.view;
 
         // 隐藏/GPU 回收可能丢上下文；丢掉旧 canvas，下一次 effect 重新创建。
         handleContextLost = (event: Event): void => {
@@ -228,7 +230,9 @@ export function Live2DStage({
         app?.view.removeEventListener("webglcontextlost", handleContextLost);
       }
       app?.destroy(true, { children: true });
-      host.replaceChildren();
+      // 只移除自己插入的 canvas，不动 React 管理的子节点（避免 removeChild 冲突导致白屏）
+      canvasRef.current?.remove();
+      canvasRef.current = null;
     };
   }, [active, model, reloadKey]);
 
