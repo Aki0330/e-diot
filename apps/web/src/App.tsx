@@ -8,6 +8,7 @@ import { AuthPage } from "./pages/AuthPage.js";
 import { AvatarPage } from "./pages/AvatarPage.js";
 import { BudgetPage } from "./pages/BudgetPage.js";
 import { ChatPage } from "./pages/ChatPage.js";
+import { DashboardDetail, type DashboardDetailKind } from "./pages/DashboardDetail.js";
 import { DashboardPage } from "./pages/DashboardPage.js";
 import { MemoryPage } from "./pages/MemoryPage.js";
 import { ProfilePage } from "./pages/ProfilePage.js";
@@ -31,6 +32,7 @@ export function App() {
   const [tab, setTab] = useState<Tab>(tabFromHash);
   const [sidebarCollapsed, setSidebarCollapsed] = useState(false);
   const [refreshKey, setRefreshKey] = useState(0);
+  const [dashboardDetail, setDashboardDetail] = useState<DashboardDetailKind | null>(null);
 
   const loadUser = useCallback(async (): Promise<void> => {
     if (getToken() === "") {
@@ -125,8 +127,18 @@ export function App() {
               refreshKey={refreshKey}
               user={user}
               onNavigate={setTab}
+              onNavigateDetail={setDashboardDetail}
             />
           </div>
+
+          {dashboardDetail !== null && (
+            <div className="dd-overlay">
+              <DashboardDetail
+                kind={dashboardDetail}
+                onBack={() => setDashboardDetail(null)}
+              />
+            </div>
+          )}
           <div className="page-wrapper" style={{ display: tab === "budget" ? "block" : "none" }}>
             <BudgetPage active={tab === "budget"} refreshKey={refreshKey} />
           </div>
