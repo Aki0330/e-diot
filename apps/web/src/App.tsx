@@ -8,7 +8,9 @@ import { AuthPage } from "./pages/AuthPage.js";
 import { AvatarPage } from "./pages/AvatarPage.js";
 import { BudgetPage } from "./pages/BudgetPage.js";
 import { ChatPage } from "./pages/ChatPage.js";
+import { DashboardDetail, type DashboardDetailKind } from "./pages/DashboardDetail.js";
 import { DashboardPage } from "./pages/DashboardPage.js";
+import { DayDetail } from "./pages/DayDetail.js";
 import { MemoryPage } from "./pages/MemoryPage.js";
 import { ProfilePage } from "./pages/ProfilePage.js";
 import { TransactionsPage } from "./pages/TransactionsPage.js";
@@ -31,6 +33,8 @@ export function App() {
   const [tab, setTab] = useState<Tab>(tabFromHash);
   const [sidebarCollapsed, setSidebarCollapsed] = useState(false);
   const [refreshKey, setRefreshKey] = useState(0);
+  const [dashboardDetail, setDashboardDetail] = useState<DashboardDetailKind | null>(null);
+  const [dayDetail, setDayDetail] = useState<string | null>(null);
 
   const loadUser = useCallback(async (): Promise<void> => {
     if (getToken() === "") {
@@ -125,8 +129,18 @@ export function App() {
               refreshKey={refreshKey}
               user={user}
               onNavigate={setTab}
+              onNavigateDetail={setDashboardDetail}
             />
           </div>
+
+          {dashboardDetail !== null && (
+            <div className="dd-overlay">
+              <DashboardDetail
+                kind={dashboardDetail}
+                onBack={() => setDashboardDetail(null)}
+              />
+            </div>
+          )}
           <div className="page-wrapper" style={{ display: tab === "budget" ? "block" : "none" }}>
             <BudgetPage active={tab === "budget"} refreshKey={refreshKey} />
           </div>
@@ -134,8 +148,18 @@ export function App() {
             className="page-wrapper"
             style={{ display: tab === "transactions" ? "block" : "none" }}
           >
-            <TransactionsPage active={tab === "transactions"} refreshKey={refreshKey} />
+            <TransactionsPage
+              active={tab === "transactions"}
+              refreshKey={refreshKey}
+              onOpenDay={setDayDetail}
+            />
           </div>
+
+          {dayDetail !== null && (
+            <div className="dd-overlay">
+              <DayDetail dayKey={dayDetail} onBack={() => setDayDetail(null)} />
+            </div>
+          )}
           <div className="page-wrapper" style={{ display: tab === "profile" ? "block" : "none" }}>
             <ProfilePage active={tab === "profile"} onLogout={logout} />
           </div>
