@@ -550,9 +550,7 @@ export function TransactionsPage({ active, refreshKey, onOpenDay }: Transactions
               <section className="daygroup" key={group.key}>
                 <div
                   className={`day-head${onOpenDay !== undefined ? " clickable" : ""}`}
-                  onClick={
-                    onOpenDay !== undefined ? () => onOpenDay(group.key) : undefined
-                  }
+                  onClick={onOpenDay !== undefined ? () => onOpenDay(group.key) : undefined}
                 >
                   <div className="day-date">
                     {labelOf(group.key)}

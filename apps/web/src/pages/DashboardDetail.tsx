@@ -1,7 +1,11 @@
 import { useCallback, useEffect, useState, type Dispatch, type SetStateAction } from "react";
 
 import { api } from "../api/client.js";
-import type { DashboardData, TransactionDto as Transaction } from "../api/types.js";
+import type {
+  DashboardCategory,
+  DashboardData,
+  TransactionDto as Transaction,
+} from "../api/types.js";
 import { HexChart } from "../components/HexChart.js";
 import { catEmoji, fmt } from "../utils/format.js";
 import {
@@ -64,6 +68,7 @@ export function detailTitle(kind: DashboardDetailKind): string {
 export function detailSummary(
   kind: DashboardDetailKind,
   transactions: readonly Transaction[],
+  categories: readonly DashboardCategory[],
 ): { primary: string; secondary: string } {
   switch (kind) {
     case "trend": {
@@ -73,14 +78,23 @@ export function detailSummary(
       return { primary: `¥${fmt(total)}`, secondary: `日均 ¥${fmt(avg)}` };
     }
     case "category": {
-      const month = lastDays(transactions, 30);
-      const top = topCategory(month);
-      return top === null
-        ? { primary: "0 类", secondary: "暂无记录" }
-        : { primary: `${unique(month).length} 类`, secondary: `${top.category}占 ${Math.round(top.pct)}%` };
+      // 与二级页 CategoryDetail 同源：都用 dashboard 返回的当月 categories
+      const total = categories.reduce((sum0, row) => sum0 + row.spent, 0);
+      const top = [...categories].sort((a, b) => b.spent - a.spent)[0];
+      if (top === undefined || total <= 0) {
+        return { primary: `${categories.length} 类`, secondary: "暂无记录" };
+      }
+      return {
+        primary: `${categories.length} 类`,
+        secondary: `${top.category}占 ${Math.round((top.spent / total) * 100)}%`,
+      };
     }
     case "insights": {
-      const n = computeInsights(transactions).length;
+      // 与二级页 InsightsDetail 同源：用户点了「不再显示」的洞察不计入
+      const feedback = loadFeedback();
+      const n = computeInsights(transactions).filter(
+        (insight) => feedback[insight.kind] !== "hidden",
+      ).length;
       return { primary: `${n} 条新发现`, secondary: n > 0 ? "从账单里看出规律" : "记几笔后会更多" };
     }
     case "weekly": {
@@ -147,31 +161,19 @@ export function DashboardDetail({ kind, onBack }: DashboardDetailProps) {
 }
 
 function lastDays(txns: readonly Transaction[], days: number): Transaction[] {
-  const from = new Date();
-  from.setHours(0, 0, 0, 0);
-  from.setDate(from.getDate() - days);
-  return txns.filter((txn) => {
-    const d = new Date(txn.transaction_time);
-    return txn.type === "EXPENSE" && d >= from;
-  });
+  // 与 TrendDetail 的 7 天窗口完全一致：今天往前 days-1 天，共 days 个自然日
+  const now = new Date();
+  const keys = new Set<string>();
+  for (let i = 0; i < days; i++) {
+    keys.add(dayKey(new Date(now.getFullYear(), now.getMonth(), now.getDate() - i)));
+  }
+  return txns.filter(
+    (txn) => txn.type === "EXPENSE" && keys.has(dayKey(new Date(txn.transaction_time))),
+  );
 }
 
 function sum(txns: readonly Transaction[]): number {
   return txns.reduce((total, txn) => total + txn.amount, 0);
-}
-
-function unique(txns: readonly Transaction[]): string[] {
-  return [...new Set(txns.map((txn) => txn.category))];
-}
-
-function topCategory(txns: readonly Transaction[]): { category: string; pct: number } | null {
-  if (txns.length === 0) return null;
-  const byCat = new Map<string, number>();
-  for (const txn of txns) byCat.set(txn.category, (byCat.get(txn.category) ?? 0) + txn.amount);
-  const total = sum(txns);
-  const top = [...byCat.entries()].sort((a, b) => b[1] - a[1])[0];
-  if (top === undefined || total <= 0) return null;
-  return { category: top[0], pct: (top[1] / total) * 100 };
 }
 
 function TrendDetail({ transactions }: { transactions: readonly Transaction[] }) {
@@ -233,10 +235,13 @@ function TrendDetail({ transactions }: { transactions: readonly Transaction[] })
                 <div className="dd-daily-main">
                   <span className="dd-daily-label">{item.label}</span>
                   <span className="dd-daily-count">
-                    {transactions.filter(
-                      (txn) =>
-                        txn.type === "EXPENSE" && dayKey(new Date(txn.transaction_time)) === item.key,
-                    ).length}{" "}
+                    {
+                      transactions.filter(
+                        (txn) =>
+                          txn.type === "EXPENSE" &&
+                          dayKey(new Date(txn.transaction_time)) === item.key,
+                      ).length
+                    }{" "}
                     笔支出
                   </span>
                 </div>
@@ -248,7 +253,9 @@ function TrendDetail({ transactions }: { transactions: readonly Transaction[] })
             ))}
         </div>
       )}
-      <p className="dd-foot-note">合计 ¥{fmt(total)} · 共 {count} 天有记录</p>
+      <p className="dd-foot-note">
+        合计 ¥{fmt(total)} · 共 {count} 天有记录
+      </p>
     </>
   );
 }
@@ -277,7 +284,9 @@ function CategoryDetail({
           <span>分类支出合计</span>
           <b className="num">¥{fmt(totalSpent)}</b>
         </div>
-        <p className="dd-sub">月预算 ¥{fmt(budget)} · 共 {rows.length} 个分类</p>
+        <p className="dd-sub">
+          月预算 ¥{fmt(budget)} · 共 {rows.length} 个分类
+        </p>
       </div>
 
       <div className="dd-section-title dd-section-head">
@@ -314,7 +323,9 @@ function CategoryDetail({
               <div className="icon-tile">{catEmoji(row.category)}</div>
               <div className="dist-name-wrap">
                 <span className="dist-name">{row.category}</span>
-                <span className={`dist-state ${row.percentage >= 100 ? "over" : row.percentage >= 80 ? "near" : "normal"}`}>
+                <span
+                  className={`dist-state ${row.percentage >= 100 ? "over" : row.percentage >= 80 ? "near" : "normal"}`}
+                >
                   {row.percentage >= 100
                     ? `超 ¥${fmt(Math.max(row.spent - row.budget, 0))}`
                     : `剩 ¥${fmt(Math.max(row.budget - row.spent, 0))}`}
@@ -353,7 +364,10 @@ function InsightsDetail({ transactions }: { transactions: readonly Transaction[]
           {visible.map((insight) => {
             const rating = feedback[insight.kind];
             return (
-              <div className={`insight-item${rating === "helpful" ? " rated" : ""}`} key={insight.kind}>
+              <div
+                className={`insight-item${rating === "helpful" ? " rated" : ""}`}
+                key={insight.kind}
+              >
                 <div className="insight-head">
                   <b className="insight-title">{insight.title}</b>
                   {rating === "helpful" && <span className="badge lime tiny">有帮助</span>}
@@ -369,13 +383,25 @@ function InsightsDetail({ transactions }: { transactions: readonly Transaction[]
                   </div>
                 )}
                 <div className="insight-actions">
-                  <button type="button" className="ia-btn" onClick={() => rate(insight.kind, "helpful", setFeedback)}>
+                  <button
+                    type="button"
+                    className="ia-btn"
+                    onClick={() => rate(insight.kind, "helpful", setFeedback)}
+                  >
                     有帮助
                   </button>
-                  <button type="button" className="ia-btn" onClick={() => rate(insight.kind, "inaccurate", setFeedback)}>
+                  <button
+                    type="button"
+                    className="ia-btn"
+                    onClick={() => rate(insight.kind, "inaccurate", setFeedback)}
+                  >
                     不准确
                   </button>
-                  <button type="button" className="ia-btn" onClick={() => rate(insight.kind, "hidden", setFeedback)}>
+                  <button
+                    type="button"
+                    className="ia-btn"
+                    onClick={() => rate(insight.kind, "hidden", setFeedback)}
+                  >
                     不再显示
                   </button>
                 </div>
@@ -388,7 +414,10 @@ function InsightsDetail({ transactions }: { transactions: readonly Transaction[]
   );
 }
 
-function useStateFeedback(): [Record<string, InsightFeedback>, Dispatch<SetStateAction<Record<string, InsightFeedback>>>] {
+function useStateFeedback(): [
+  Record<string, InsightFeedback>,
+  Dispatch<SetStateAction<Record<string, InsightFeedback>>>,
+] {
   const [feedback, setFeedback] = useState<Record<string, InsightFeedback>>(() => loadFeedback());
   return [feedback, setFeedback];
 }
@@ -396,7 +425,9 @@ function useStateFeedback(): [Record<string, InsightFeedback>, Dispatch<SetState
 function rate(
   kind: string,
   value: InsightFeedback,
-  setFeedback: (fn: (prev: Record<string, InsightFeedback>) => Record<string, InsightFeedback>) => void,
+  setFeedback: (
+    fn: (prev: Record<string, InsightFeedback>) => Record<string, InsightFeedback>,
+  ) => void,
 ): void {
   setFeedback((prev) => {
     const next = { ...prev, [kind]: value };

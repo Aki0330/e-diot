@@ -51,9 +51,7 @@ export function DayDetail({ dayKey, onBack }: DayDetailProps) {
       const res = await api.transactions({ from, to });
       setTransactions(
         res.transactions.filter(
-          (txn) =>
-            txn.transaction_time !== null &&
-            txn.transaction_time.slice(0, 10) === dayKey,
+          (txn) => txn.transaction_time !== null && txn.transaction_time.slice(0, 10) === dayKey,
         ),
       );
       setError(null);
@@ -75,9 +73,7 @@ export function DayDetail({ dayKey, onBack }: DayDetailProps) {
   );
   const dayIncome = useMemo(
     () =>
-      transactions
-        .filter((txn) => txn.type === "INCOME")
-        .reduce((sum, txn) => sum + txn.amount, 0),
+      transactions.filter((txn) => txn.type === "INCOME").reduce((sum, txn) => sum + txn.amount, 0),
     [transactions],
   );
 
@@ -149,7 +145,8 @@ export function DayDetail({ dayKey, onBack }: DayDetailProps) {
                     <div className="dd-daily-main">
                       <span className="dd-daily-label">{txn.note ?? txn.category}</span>
                       <span className="dd-daily-count">
-                        {timeOf(txn.transaction_time)} · {txn.category} · {isIncome ? "收入" : "支出"}
+                        {timeOf(txn.transaction_time)} · {txn.category} ·{" "}
+                        {isIncome ? "收入" : "支出"}
                       </span>
                     </div>
                     <b className={`dd-daily-amt${isIncome ? " income" : ""}`}>

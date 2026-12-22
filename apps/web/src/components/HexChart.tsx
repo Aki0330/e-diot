@@ -18,8 +18,7 @@ export interface HexChartProps {
 }
 
 /** 六边形符号（SVG path，中心朝上） */
-const HEX_PATH =
-  "path://M0,-1 L0.866,-0.5 L0.866,0.5 L0,1 L-0.866,0.5 L-0.866,-0.5 Z";
+const HEX_PATH = "path://M0,-1 L0.866,-0.5 L0.866,0.5 L0,1 L-0.866,0.5 L-0.866,-0.5 Z";
 
 interface HexPoint {
   readonly x: number;
@@ -98,11 +97,7 @@ export function HexChart({ data, onSelect }: HexChartProps) {
     // 计算点的实际范围，设置对称坐标让蜂窝居中
     const allX = seriesData.map((d) => d.value[0]);
     const allY = seriesData.map((d) => d.value[1]);
-    const maxAbs = Math.max(
-      ...allX.map((v) => Math.abs(v)),
-      ...allY.map((v) => Math.abs(v)),
-      2,
-    );
+    const maxAbs = Math.max(...allX.map((v) => Math.abs(v)), ...allY.map((v) => Math.abs(v)), 2);
     const padExtent = maxAbs + 2;
 
     chart.setOption({

@@ -213,7 +213,7 @@ export function DashboardPage({
 
       <div className="dash-entries">
         {ENTRY_ITEMS.map((item) => {
-          const summary = detailSummary(item.kind, transactions);
+          const summary = detailSummary(item.kind, transactions, data.categories);
           return (
             <button
               type="button"

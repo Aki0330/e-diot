@@ -128,7 +128,9 @@ export function MobileApp() {
 
             <div
               className="mobile-page"
-              style={{ display: tab === "dashboard" && dashboardDetail === null ? "block" : "none" }}
+              style={{
+                display: tab === "dashboard" && dashboardDetail === null ? "block" : "none",
+              }}
             >
               <DashboardPage
                 active={tab === "dashboard" && dashboardDetail === null}

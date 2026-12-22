@@ -135,10 +135,7 @@ export function App() {
 
           {dashboardDetail !== null && (
             <div className="dd-overlay">
-              <DashboardDetail
-                kind={dashboardDetail}
-                onBack={() => setDashboardDetail(null)}
-              />
+              <DashboardDetail kind={dashboardDetail} onBack={() => setDashboardDetail(null)} />
             </div>
           )}
           <div className="page-wrapper" style={{ display: tab === "budget" ? "block" : "none" }}>
