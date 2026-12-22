@@ -222,7 +222,8 @@ App.tsx     登录态 + 桌面侧栏 / 移动底部导航 + 6 页（页面常驻
   拼入意图解析与回复 prompt；超出预算时优先保留最新消息。
 - **记忆 Tab（P0-3）**：PostgreSQL `memories` 表（类型/来源/状态/置信度），新增即「待确认」，
   确认后按 `边界 > 目标 > 偏好 > 习惯` 取前 8 条注入回复 prompt（1200 字符预算）；
-  支持查看依据、纠正、软删除；存储决策见 [docs/memory-storage-decision.md](docs/memory-storage-decision.md)。
+  支持查看依据、纠正、软删除；存储决策见 [docs/memory-storage-decision.md](docs/memory-storage-decision.md)，
+  v2 记忆机制设计见 [docs/memory-v2-design.md](docs/memory-v2-design.md)。
 - **主动关怀（P0-4）**：进程内调度器每 60s 检查一次，`care_time` 后 2 小时内补发；规则为
   `budget_over > budget_near > inactivity(≥3 天无记录)`；频控 low 1/周、medium 1/天、high 2/天；
   免打扰跨午夜、`snooze` 自动生效；消息写入会话并标记「主动消息」，支持有帮助/不准确/暂时别提醒。
