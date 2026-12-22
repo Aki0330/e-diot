@@ -297,6 +297,10 @@
   gap: 10px;
 }
 
+.mobile-screen .dash-entries {
+  grid-template-columns: minmax(0, 1fr);
+}
+
 .mobile-screen .ov-grid > * {
   grid-column: span 1 !important;
 }
