@@ -1,4 +1,4 @@
-import { useState, type FormEvent } from "react";
+import { useEffect, useRef, useState, type FormEvent } from "react";
 
 import { api, setTokens } from "../api/client.js";
 import { AvatarPicker } from "../components/AvatarPicker.js";
@@ -34,6 +34,27 @@ export function AuthPage({ onAuthenticated }: { onAuthenticated: () => Promise<v
   const [loginPassword, setLoginPassword] = useState("");
   const [reg, setReg] = useState({ username: "", phone: "", email: "", password: "" });
   const [avatar, setAvatarState] = useState<string>(() => getAvatar());
+  const autoLoginTried = useRef(false);
+
+  // 开发期便利：URL 带 ?demo=1 时自动用演示账号登录（生产构建不生效）
+  useEffect(() => {
+    if (!import.meta.env.DEV) return;
+    if (autoLoginTried.current) return;
+    if (!new URLSearchParams(window.location.search).has("demo")) return;
+    autoLoginTried.current = true;
+    void (async () => {
+      setBusy(true);
+      try {
+        const data = await api.login("13900000088", "UiCheck123");
+        setTokens(data.access_token, data.refresh_token);
+        await onAuthenticated();
+      } catch (error) {
+        toast(error instanceof Error ? error.message : "自动登录失败", "error");
+      } finally {
+        setBusy(false);
+      }
+    })();
+  }, [onAuthenticated, toast]);
 
   const submitLogin = async (event: FormEvent): Promise<void> => {
     event.preventDefault();
