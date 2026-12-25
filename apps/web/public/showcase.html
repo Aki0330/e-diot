@@ -3,7 +3,7 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>E-diot 智账 · 产品汇报</title>
+    <title>J-BUDDY · 记伴 · 产品汇报</title>
     <style>
       /* === TOKENS === */
       :root {
@@ -269,33 +269,6 @@
         padding-left: 68px;
       }
 
-      /* === SCENES === */
-      .scenes {
-        margin-top: 30px;
-        border-top: 1px solid var(--line);
-      }
-      .scene {
-        display: grid;
-        grid-template-columns: 132px 1fr;
-        gap: 28px;
-        align-items: baseline;
-        padding: 26px 0;
-        border-bottom: 1px solid var(--line);
-      }
-      .scene .time {
-        font-family: var(--num);
-        font-size: 22px;
-        letter-spacing: 0.08em;
-        color: var(--muted);
-      }
-      .scene p {
-        font-size: 28px;
-        line-height: 1.5;
-      }
-      .scene p b {
-        font-weight: 700;
-      }
-
       /* === FLOW === */
       .flow {
         display: grid;
@@ -353,59 +326,29 @@
       }
       .phones figure {
         margin: 0;
+        text-align: center;
       }
       .phones img {
         display: block;
-        width: 100%;
-        height: 590px;
+        width: 259px;
+        height: 560px;
+        margin: 0 auto;
         object-fit: contain;
         object-position: bottom;
+        border: 1px solid rgba(30, 34, 35, 0.14);
+        border-radius: 18px;
+        background: #fff;
         filter: drop-shadow(0 28px 40px rgba(30, 34, 35, 0.18));
       }
       .phones figcaption {
-        margin-top: 14px;
+        display: inline-block;
+        max-width: 300px;
+        margin: 14px auto 0;
+        text-align: left;
         font-size: 22px;
         color: var(--muted);
         border-top: 1px solid var(--line);
         padding-top: 12px;
-      }
-
-      /* === TABLE === */
-      table {
-        width: 100%;
-        border-collapse: collapse;
-        margin-top: 30px;
-        font-size: 24px;
-        line-height: 1.4;
-      }
-      th,
-      td {
-        text-align: left;
-        padding: 20px 18px;
-        border-bottom: 1px solid var(--line);
-        vertical-align: middle;
-      }
-      th {
-        font-family: var(--num);
-        font-size: 20px;
-        letter-spacing: 0.1em;
-        text-transform: uppercase;
-        color: var(--muted);
-        font-weight: 500;
-        border-bottom: 1px solid var(--ink);
-      }
-      td:first-child {
-        color: var(--ink);
-        font-weight: 700;
-        width: 200px;
-      }
-      td {
-        color: var(--ink-2);
-      }
-      td.us {
-        color: var(--ink);
-        font-weight: 700;
-        border-left: 3px solid var(--lime-deep);
       }
 
       /* === POINTS === */
@@ -438,42 +381,356 @@
         color: var(--muted);
       }
 
-      /* === PLAN === */
-      .plan {
+      /* === PAINS === */
+      .pains-wrap {
+        display: grid;
+        grid-template-columns: 1.62fr 0.78fr;
+        gap: 46px;
+        flex: 1;
+        min-height: 0;
+        padding-top: 8px;
+      }
+      .pains-wrap .col {
         display: flex;
         flex-direction: column;
         justify-content: center;
       }
-      .phase {
+      .pains {
         display: grid;
-        grid-template-columns: 170px 1fr;
-        gap: 24px;
-        padding: 26px 0;
-        border-top: 1px solid var(--line);
+        grid-auto-flow: column;
+        grid-template-rows: repeat(3, auto);
+        grid-template-columns: 1fr 1fr;
+        column-gap: 38px;
+        row-gap: 24px;
+        margin-top: 30px;
       }
-      .phase:last-child {
+      .pain {
+        border-top: 1px solid var(--line);
+        padding-top: 14px;
+      }
+      .pain.after {
+        border-top-color: rgba(182, 80, 58, 0.45);
+      }
+      .pain .id {
+        font-family: var(--num);
+        font-size: 18px;
+        letter-spacing: 0.16em;
+        color: var(--clay);
+      }
+      .pain h3 {
+        margin-top: 8px;
+        font-size: 31px;
+        font-weight: 800;
+        letter-spacing: -0.01em;
+      }
+      .pain p {
+        margin-top: 8px;
+        font-size: 22px;
+        line-height: 1.5;
+        color: var(--muted);
+      }
+      .pains-wrap .bleed {
+        position: relative;
+        margin-right: -120px;
+        overflow: hidden;
+      }
+      .pains-wrap .bleed img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        object-position: 50% 70%;
+      }
+      .pains-wrap .bleed figcaption {
+        position: absolute;
+        left: 24px;
+        bottom: 22px;
+        right: 24px;
+        font-size: 20px;
+        line-height: 1.4;
+        color: rgba(255, 255, 255, 0.85);
+        text-shadow: 0 1px 8px rgba(0, 0, 0, 0.45);
+      }
+      .groupnote {
+        margin-top: 22px;
+        font-size: 21px;
+        color: var(--muted);
+        letter-spacing: 0.02em;
+      }
+      .groupnote b {
+        color: var(--ink);
+        font-weight: 700;
+      }
+
+      /* === MAP (痛点 -> 做法) === */
+      .maplist {
+        margin-top: 30px;
+        border-top: 1px solid var(--ink);
+      }
+      .maprow {
+        display: grid;
+        grid-template-columns: 76px 1.02fr 40px 1.1fr;
+        gap: 22px;
+        align-items: center;
+        padding: 19px 0;
         border-bottom: 1px solid var(--line);
       }
-      .phase .when {
+      .maprow .pid {
         font-family: var(--num);
-        font-size: 22px;
-        letter-spacing: 0.08em;
+        font-size: 19px;
+        letter-spacing: 0.12em;
+        color: var(--clay);
+      }
+      .maprow .pain-t {
+        font-size: 26px;
         color: var(--muted);
-        padding-top: 6px;
       }
-      .phase h3 {
-        font-size: 34px;
-        font-weight: 800;
-      }
-      .phase p {
-        margin-top: 8px;
+      .maprow .arrow {
+        font-family: var(--num);
         font-size: 24px;
-        line-height: 1.55;
+        color: var(--lime-deep);
+        text-align: center;
+      }
+      .maprow .fix {
+        font-size: 26px;
+        font-weight: 700;
+        line-height: 1.4;
+      }
+
+      /* === CHAT MOCK === */
+      .mock {
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        gap: 18px;
+      }
+      .msgcard {
+        border: 1px solid var(--line);
+        background: rgba(255, 255, 255, 0.72);
+        border-radius: 22px;
+        padding: 24px 26px;
+        box-shadow: 0 20px 44px rgba(30, 34, 35, 0.09);
+      }
+      .msgcard .who {
+        font-family: var(--num);
+        font-size: 18px;
+        letter-spacing: 0.14em;
+        color: var(--muted);
+        display: flex;
+        justify-content: space-between;
+      }
+      .msgcard .who em {
+        font-style: normal;
+        color: var(--lime-deep);
+        font-weight: 700;
+        letter-spacing: 0.08em;
+      }
+      .msgcard p {
+        margin-top: 12px;
+        font-size: 25px;
+        line-height: 1.62;
+      }
+      .chips {
+        display: flex;
+        gap: 10px;
+        margin-top: 16px;
+      }
+      .chip {
+        border: 1px solid var(--line);
+        border-radius: 999px;
+        padding: 6px 14px;
+        font-size: 18px;
+        color: var(--muted);
+      }
+      .chip.on {
+        background: var(--lime);
+        border-color: var(--lime-deep);
+        color: var(--ink);
+        font-weight: 700;
+      }
+
+      /* === STACK (框架图) === */
+      .stack {
+        margin-top: 26px;
+        border-top: 1px solid var(--ink);
+      }
+      .band {
+        display: grid;
+        grid-template-columns: 132px 1fr;
+        gap: 26px;
+        align-items: center;
+        padding: 22px 0;
+        border-bottom: 1px solid var(--line);
+      }
+      .band .lbl {
+        font-family: var(--num);
+        font-size: 19px;
+        letter-spacing: 0.16em;
+        color: var(--muted);
+        text-transform: uppercase;
+        writing-mode: vertical-rl;
+        justify-self: start;
+        height: 100%;
+        display: flex;
+        align-items: center;
+      }
+      .band .boxes {
+        display: flex;
+        align-items: stretch;
+        gap: 12px;
+        flex-wrap: wrap;
+      }
+      .box {
+        border: 1px solid var(--ink);
+        border-radius: 10px;
+        padding: 11px 16px;
+        font-size: 22px;
+        font-weight: 700;
+        background: rgba(255, 255, 255, 0.55);
+      }
+      .box small {
+        display: block;
+        margin-top: 3px;
+        font-family: var(--num);
+        font-size: 15px;
+        letter-spacing: 0.05em;
+        font-weight: 400;
+        color: var(--muted);
+      }
+      .box.soft {
+        border-color: var(--line);
+        font-weight: 500;
+        color: var(--ink-2);
+        background: transparent;
+      }
+      .box.lime {
+        background: var(--lime);
+        border-color: var(--lime-deep);
+      }
+      .box.dark {
+        background: var(--deep);
+        border-color: var(--deep);
+        color: var(--white);
+      }
+      .box.dark small {
+        color: rgba(247, 244, 234, 0.6);
+      }
+      .chain {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        flex-wrap: wrap;
+      }
+      .chain .node {
+        border: 1px solid var(--line);
+        border-radius: 999px;
+        padding: 8px 16px;
+        font-size: 20px;
+        background: rgba(255, 255, 255, 0.5);
+      }
+      .chain .gap {
+        color: var(--lime-deep);
+        font-family: var(--num);
+        font-size: 19px;
+      }
+
+      /* === COMPARE === */
+      .cmp {
+        display: grid;
+        grid-template-columns: 176px 1fr 1fr 1fr 1.22fr;
+        margin-top: 26px;
+        border-top: 1px solid var(--ink);
+      }
+      .cmp > div {
+        padding: 16px 18px;
+        border-bottom: 1px solid var(--line);
+        font-size: 22px;
+        line-height: 1.45;
         color: var(--ink-2);
       }
-      .phase .ok {
-        margin-top: 10px;
+      .cmp .hcell {
+        font-family: var(--num);
+        font-size: 17px;
+        letter-spacing: 0.1em;
+        text-transform: uppercase;
+        color: var(--muted);
+        padding-bottom: 12px;
+      }
+      .cmp .rowlbl {
+        font-size: 25px;
+        font-weight: 800;
+        color: var(--ink);
+      }
+      .cmp .us {
+        background: var(--deep);
+        color: var(--white);
+        font-weight: 700;
+        font-size: 23px;
+        border-bottom-color: rgba(247, 244, 234, 0.14);
+        border-left: 3px solid var(--lime);
+      }
+      .cmp .us.head {
+        border-radius: 14px 14px 0 0;
+        font-family: var(--num);
+        letter-spacing: 0.12em;
+        font-size: 18px;
+        color: var(--lime);
+      }
+      .cmp .us.tail {
+        border-radius: 0 0 14px 14px;
+      }
+      .cmp .dim {
+        color: var(--muted);
+      }
+
+      /* === TIMELINE (horizontal) === */
+      .tlh {
+        display: grid;
+        grid-template-columns: repeat(4, 1fr);
+        gap: 30px;
+        margin-top: 30px;
+        border-top: 1px solid var(--ink);
+        padding-top: 24px;
+      }
+      .tlh .when {
+        font-family: var(--num);
         font-size: 20px;
+        letter-spacing: 0.1em;
+        color: var(--clay);
+      }
+      .tlh h3 {
+        margin-top: 10px;
+        font-size: 30px;
+        font-weight: 800;
+      }
+      .tlh p {
+        margin-top: 8px;
+        font-size: 21px;
+        line-height: 1.55;
+        color: var(--muted);
+      }
+      .lessons {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 30px;
+        margin-top: 34px;
+        border-top: 1px solid var(--line);
+        padding-top: 24px;
+      }
+      .lesson .n {
+        font-family: var(--num);
+        font-size: 22px;
+        letter-spacing: 0.12em;
+        color: var(--lime-deep);
+      }
+      .lesson h3 {
+        margin-top: 8px;
+        font-size: 26px;
+        font-weight: 800;
+      }
+      .lesson p {
+        margin-top: 6px;
+        font-size: 21px;
+        line-height: 1.55;
         color: var(--muted);
       }
 
@@ -496,8 +753,8 @@
         background:
           linear-gradient(
             90deg,
-            rgba(20, 24, 20, 0.9) 0%,
-            rgba(20, 24, 20, 0.62) 46%,
+            rgba(20, 24, 20, 0.92) 0%,
+            rgba(20, 24, 20, 0.66) 46%,
             rgba(20, 24, 20, 0.15) 100%
           ),
           linear-gradient(0deg, rgba(20, 24, 20, 0.55), transparent 45%);
@@ -530,7 +787,7 @@
         font-weight: 400;
         font-size: 78px;
         line-height: 1.3;
-        margin-top: 100px;
+        margin-top: 84px;
         max-width: 920px;
         letter-spacing: 0.01em;
       }
@@ -539,8 +796,34 @@
         max-width: 820px;
         color: rgba(247, 244, 234, 0.78);
       }
+      .try {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 34px;
+        margin-top: 40px;
+        max-width: 1080px;
+        border-top: 1px solid rgba(247, 244, 234, 0.18);
+        padding-top: 22px;
+      }
+      .trystep .n {
+        font-family: var(--num);
+        font-size: 30px;
+        color: var(--lime);
+        letter-spacing: 0.06em;
+      }
+      .trystep p {
+        margin-top: 8px;
+        font-size: 23px;
+        line-height: 1.5;
+        color: rgba(247, 244, 234, 0.82);
+      }
+      .trystep code {
+        font-family: var(--num);
+        font-size: 23px;
+        color: var(--white);
+      }
       .closing .cta-row {
-        margin-top: 42px;
+        margin-top: 34px;
         display: flex;
         gap: 16px;
       }
@@ -562,7 +845,7 @@
         font-weight: 500;
       }
       .closing .team {
-        margin-top: 40px;
+        margin-top: 30px;
         font-family: var(--num);
         font-size: 20px;
         letter-spacing: 0.05em;
@@ -611,6 +894,470 @@
         z-index: 10;
         transition: width 0.3s ease;
       }
+          /* ===== v13: 新增版式 ===== */
+
+      /* --- 02 问题：三条 --- */
+      .prob {
+        display: grid;
+        grid-template-columns: 1.38fr 0.62fr;
+        flex: 1;
+        min-height: 0;
+      }
+      .prob .copy {
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        padding-right: 64px;
+      }
+      .prob .shot {
+        position: relative;
+        margin: 0 -120px 0 0;
+        overflow: hidden;
+      }
+      .prob .shot img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        object-position: 50% 68%;
+      }
+      .prob .shot figcaption {
+        position: absolute;
+        left: 24px;
+        bottom: 22px;
+        right: 24px;
+        font-size: 20px;
+        line-height: 1.4;
+        color: rgba(255, 255, 255, 0.85);
+        text-shadow: 0 1px 8px rgba(0, 0, 0, 0.45);
+      }
+      .pain-list {
+        margin-top: 32px;
+        border-top: 1px solid var(--ink);
+      }
+      .pain-row {
+        display: grid;
+        grid-template-columns: 66px 1fr;
+        gap: 18px;
+        padding: 24px 0;
+        border-bottom: 1px solid var(--line);
+      }
+      .pain-row .pid {
+        font-family: var(--num);
+        font-size: 18px;
+        letter-spacing: 0.14em;
+        color: var(--clay);
+        padding-top: 9px;
+      }
+      .pain-row h3 {
+        font-size: 34px;
+        font-weight: 800;
+        letter-spacing: -0.01em;
+      }
+      .pain-row p {
+        margin-top: 8px;
+        font-size: 22px;
+        line-height: 1.5;
+        color: var(--muted);
+      }
+
+      /* --- 03 流水线 --- */
+      .pipe {
+        margin-top: 8px;
+      }
+      .pipe img {
+        display: block;
+        width: 100%;
+      }
+      .journey {
+        margin-top: 10px;
+        display: grid;
+        grid-template-columns: repeat(5, 1fr);
+        gap: 22px;
+        border-top: 1px solid var(--ink);
+        padding-top: 14px;
+      }
+      .journey .k {
+        font-family: var(--num);
+        font-size: 15px;
+        letter-spacing: 0.16em;
+        color: var(--muted);
+        text-transform: uppercase;
+      }
+      .journey .v {
+        margin-top: 7px;
+        font-size: 18px;
+        line-height: 1.5;
+        color: var(--ink-2);
+      }
+      .journey code {
+        font-family: var(--num);
+        font-size: 16px;
+        border: 1px solid var(--line);
+        background: rgba(255, 255, 255, 0.55);
+        border-radius: 5px;
+        padding: 0 5px;
+      }
+
+      /* --- 05 记忆 --- */
+      .mem {
+        display: grid;
+        grid-template-columns: 0.92fr 1.08fr;
+        gap: 54px;
+        margin-top: 20px;
+        align-items: center;
+      }
+      .steps5 {
+        border-top: 1px solid var(--ink);
+      }
+      .step5 {
+        display: grid;
+        grid-template-columns: 52px 1fr;
+        gap: 14px;
+        padding: 15px 0;
+        border-bottom: 1px solid var(--line);
+      }
+      .step5 .n {
+        font-family: var(--num);
+        font-size: 26px;
+        color: var(--lime-deep);
+        line-height: 1.1;
+      }
+      .step5 h3 {
+        font-size: 24px;
+        font-weight: 800;
+      }
+      .step5 p {
+        margin-top: 4px;
+        font-size: 20px;
+        line-height: 1.45;
+        color: var(--muted);
+      }
+      .memcard {
+        border: 1px solid var(--ink);
+        border-radius: 14px;
+        background: rgba(255, 255, 255, 0.74);
+        padding: 20px 24px;
+        box-shadow: 0 18px 40px rgba(30, 34, 35, 0.08);
+      }
+      .memcard .row {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+      }
+      .memcard .tag {
+        display: inline-flex;
+        align-items: center;
+        padding: 3px 10px;
+        border-radius: 999px;
+        background: var(--lime);
+        border: 1px solid var(--lime-deep);
+        font-size: 15px;
+        font-weight: 700;
+        letter-spacing: 0.06em;
+      }
+      .memcard .status {
+        display: inline-flex;
+        align-items: center;
+        padding: 3px 10px;
+        border-radius: 999px;
+        border: 1px solid var(--clay);
+        color: var(--clay);
+        font-size: 15px;
+        letter-spacing: 0.06em;
+      }
+      .memcard .txt {
+        margin-top: 12px;
+        font-size: 24px;
+        font-weight: 700;
+        line-height: 1.4;
+      }
+      .memcard .fakebtn {
+        display: inline-flex;
+        padding: 7px 16px;
+        border-radius: 8px;
+        background: var(--deep);
+        color: var(--white);
+        font-size: 17px;
+        font-weight: 700;
+      }
+      .memcard .hint {
+        font-size: 16px;
+        color: var(--muted);
+      }
+      .promptbox {
+        margin-top: 16px;
+        background: var(--deep);
+        color: var(--white);
+        border-radius: 14px;
+        padding: 16px 22px;
+        font-family: var(--num);
+        font-size: 18px;
+        line-height: 1.55;
+      }
+      .promptbox .lbl {
+        color: var(--lime);
+        font-size: 14px;
+        letter-spacing: 0.14em;
+      }
+      .replycard {
+        margin-top: 16px;
+        border-left: 3px solid var(--lime-deep);
+        padding: 2px 0 2px 16px;
+        font-size: 20px;
+        line-height: 1.55;
+      }
+      .replycard em {
+        font-style: normal;
+        font-size: 14px;
+        color: var(--muted);
+        letter-spacing: 0.08em;
+      }
+
+      /* --- 06 交互 --- */
+      .modes {
+        display: grid;
+        grid-template-columns: 1.1fr 0.9fr;
+        gap: 56px;
+        margin-top: 16px;
+        align-items: center;
+      }
+      .mode {
+        display: grid;
+        grid-template-columns: 54px 1fr;
+        gap: 18px;
+        padding: 20px 0;
+        border-bottom: 1px solid var(--line);
+      }
+      .mode .ic {
+        font-size: 30px;
+        line-height: 1.2;
+      }
+      .mode h3 {
+        font-size: 27px;
+        font-weight: 800;
+      }
+      .mode p {
+        margin-top: 5px;
+        font-size: 20px;
+        line-height: 1.5;
+        color: var(--muted);
+      }
+      .shotframe {
+        position: relative;
+        width: 440px;
+        margin-left: auto;
+        border-radius: 18px;
+        overflow: hidden;
+        background: #0d1210;
+        border: 1px solid rgba(30, 34, 35, 0.25);
+        box-shadow: 0 24px 50px rgba(30, 34, 35, 0.16);
+      }
+      .shotframe img {
+        display: block;
+        width: 100%;
+      }
+      .shotframe figcaption {
+        position: absolute;
+        left: 18px;
+        bottom: 14px;
+        color: rgba(255, 255, 255, 0.85);
+        font-size: 16px;
+        text-shadow: 0 1px 6px rgba(0, 0, 0, 0.5);
+      }
+
+      /* --- 08 四道闸 --- */
+      .gates {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 28px 44px;
+        margin-top: 26px;
+      }
+      .gate {
+        border-top: 2px solid var(--ink);
+        padding-top: 16px;
+      }
+      .gate .n {
+        font-family: var(--num);
+        font-size: 17px;
+        letter-spacing: 0.14em;
+        color: var(--clay);
+      }
+      .gate h3 {
+        margin-top: 6px;
+        font-size: 30px;
+        font-weight: 800;
+      }
+      .gate p {
+        margin-top: 8px;
+        font-size: 20px;
+        line-height: 1.5;
+        color: var(--muted);
+      }
+      .gate .fail {
+        margin-top: 12px;
+        font-family: var(--num);
+        font-size: 16px;
+        color: var(--clay);
+      }
+
+      /* --- 09 架构 --- */
+      .arch {
+        margin-top: 14px;
+      }
+      .arch img {
+        display: block;
+        width: 1570px;
+        margin: 0 auto;
+      }
+      .arch-note {
+        margin-top: 4px;
+        font-size: 18px;
+        color: var(--muted);
+        text-align: center;
+      }
+
+      /* --- 10 亮点 × 痛点 --- */
+      .why {
+        display: grid;
+        grid-template-columns: 1.06fr 0.94fr;
+        gap: 40px;
+        margin-top: 18px;
+        align-items: center;
+      }
+      .hls {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 24px 26px;
+      }
+      .hl {
+        border-top: 1px solid var(--ink);
+        padding-top: 14px;
+      }
+      .hl .pain {
+        font-family: var(--num);
+        font-size: 15px;
+        letter-spacing: 0.1em;
+        color: var(--clay);
+      }
+      .hl h3 {
+        margin-top: 6px;
+        font-size: 25px;
+        font-weight: 800;
+      }
+      .hl p {
+        margin-top: 5px;
+        font-size: 18px;
+        line-height: 1.5;
+        color: var(--muted);
+      }
+      .radar {
+        text-align: right;
+      }
+      .radar img {
+        display: block;
+        width: 600px;
+        margin-left: auto;
+      }
+      .radar .note {
+        margin-top: 0;
+        font-size: 15px;
+        line-height: 1.5;
+        color: var(--muted);
+        text-align: left;
+      }
+      .leftcol {
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+      }
+      .takeaway {
+        margin-top: 26px;
+        border-top: 1px solid var(--ink);
+        padding-top: 16px;
+        font-size: 23px;
+        line-height: 1.5;
+        letter-spacing: 0.01em;
+      }
+      .takeaway b {
+        color: var(--lime-deep);
+      }
+
+      /* --- 11 时间线 5 列 --- */
+      .tlh.five {
+        grid-template-columns: repeat(5, 1fr);
+        gap: 24px;
+      }
+
+      /* --- 12 经验与反思 --- */
+      .review-label {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        font-family: var(--num);
+        font-size: 19px;
+        letter-spacing: 0.16em;
+        color: var(--lime-deep);
+      }
+      .review-label::before {
+        content: "";
+        width: 32px;
+        height: 1px;
+        background: currentColor;
+      }
+      .review-label.reflect {
+        color: var(--clay);
+      }
+      .point.risk .n {
+        color: var(--clay);
+      }
+      .review-slide .split {
+        align-items: start;
+      }
+      .review-slide .split .text {
+        justify-content: flex-start;
+        padding-top: 58px;
+      }
+      .review-slide .point p {
+        font-size: 24px;
+      }
+
+      /* --- 13 组员分工 --- */
+      .team-grid {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 60px 48px;
+        margin-top: 46px;
+      }
+      .member {
+        border-top: 1px solid var(--ink);
+        padding-top: 18px;
+      }
+      .member .m-top {
+        display: flex;
+        align-items: baseline;
+        justify-content: flex-start;
+        gap: 16px;
+      }
+      .member .mno {
+        font-family: var(--num);
+        font-size: 20px;
+        letter-spacing: 0.14em;
+        color: var(--clay);
+      }
+      .member .role {
+        font-size: 38px;
+        font-weight: 800;
+        letter-spacing: -0.01em;
+        color: var(--ink);
+      }
+      .member h3 {
+        margin-top: 8px;
+        font-size: 30px;
+        font-weight: 500;
+        letter-spacing: 0.02em;
+        color: var(--muted);
+      }
+
     </style>
   </head>
   <body>
@@ -624,319 +1371,650 @@
         <div class="photo-caption">一杯咖啡，一笔账</div>
         <div class="copy">
           <div class="top">
-            <span><b>E-DIOT</b> · 智账</span>
-            <span>2026.11</span>
+            <span><b>J-BUDDY</b> · 记伴</span>
+            <span>2026.12</span>
           </div>
           <div class="body">
-            <h1 class="anim">记一笔账，<br /><span class="lime">一句话</span>就够了。</h1>
+            <h1 class="anim">记伴，<br /><span class="lime">让你更想去记</span>。</h1>
             <p class="lead anim">
-              说「午饭 38，打车 26」，两笔账一起记好。月底它会告诉你，钱花在哪。
+              一句话记好账，月底看清钱花在哪。
             </p>
-            <p class="meta anim">现场体验 <b>127.0.0.1:8000</b>　·　6 个页面　·　218 个测试</p>
+            <p class="meta anim">
+              现场体验 <b>127.0.0.1:8000</b>
+            </p>
           </div>
           <div class="foot">
-            <span>E-DIOT 智账</span>
-            <span class="pageno">01 / 08</span>
+            <span>J-BUDDY · 记伴 · 一句话记账的 AI 生活伙伴</span>
+            <span class="pageno">01 / 14</span>
           </div>
         </div>
       </section>
 
-      <!-- 02 问题 -->
+      <!-- 02 问题：重点在「坚持不下去」 -->
       <section class="slide">
         <div class="top">
-          <span><b>01</b> · 问题</span>
-          <span>为什么记不下去</span>
+          <span><b>02</b> · 问题</span>
+          <span>用户为什么不用记账 App</span>
         </div>
-        <div class="split">
-          <div class="text">
-            <h2 class="anim">记账这件事，<br />难在坚持。</h2>
-            <div class="scenes">
-              <div class="scene anim">
-                <span class="time">22:41</span>
-                <p>想记一笔，要选分类、填金额、挑日期。<b>到家就忘了。</b></p>
+        <div class="prob">
+          <div class="copy">
+            <h2 class="anim">这些东西，<br />其实本就不太想记。</h2>
+            <div class="pain-list">
+              <div class="pain-row anim">
+                <div class="pid">P1</div>
+                <div>
+                  <h3>记一笔太麻烦</h3>
+                  <p>选分类、填金额、挑日期，六七步走完，兴致也没了。</p>
+                </div>
               </div>
-              <div class="scene anim">
-                <span class="time">月底</span>
-                <p>记了一个月，只记得一个总数，<b>说不出钱花在哪。</b></p>
+              <div class="pain-row anim">
+                <div class="pid">P2</div>
+                <div>
+                  <h3>记完没有用</h3>
+                  <p>月底只看到总数，不知道哪一类在涨、预算还剩多少。</p>
+                </div>
               </div>
-              <div class="scene anim">
-                <span class="time">账单日</span>
-                <p>是月底的账单和心痛。</p>
+              <div class="pain-row anim">
+                <div class="pid">P3</div>
+                <div>
+                  <h3>根本坚持不下来</h3>
+                  <p>下载当天记三笔，第三天就再没打开过——不是懒，是这件事没有回报。</p>
+                </div>
               </div>
             </div>
+            <p class="groupnote anim">
+              前两个决定「记不记得住」，<b>第三个决定「用不用得下去」</b>——所以我们不打算把表单做短，而是把「记账」这个动作从你身上拿走。
+            </p>
           </div>
-          <figure class="media">
-            <img class="crop-pay" src="/showcase/p-5239870.jpg" alt="收银台前递出的小票" />
+          <figure class="shot">
+            <img src="/showcase/p-5239870.jpg" alt="收银台前递出的小票" />
             <figcaption>每一笔都付过，但很少被记下来。</figcaption>
           </figure>
         </div>
         <div class="foot">
-          <span>E-DIOT 智账</span>
-          <span class="pageno">02 / 08</span>
+          <span>J-BUDDY · 记伴</span>
+          <span class="pageno">02 / 14</span>
         </div>
       </section>
 
-      <!-- 03 怎么做 -->
+      <!-- 03 为什么用记伴 -->
       <section class="slide">
         <div class="top">
-          <span><b>02</b> · 怎么做</span>
-          <span>一条账的旅程</span>
+          <span><b>03</b> · 为什么用记伴</span>
+          <span>核心竞争力</span>
+        </div>
+        <div class="split" style="grid-template-columns: 1.18fr 0.82fr">
+          <div class="text" style="padding-right: 54px">
+            <h2 class="anim">记伴让你<br />更想去记。</h2>
+            <div class="points" style="margin-top: 16px">
+              <div class="point anim" style="padding: 22px 0">
+                <div class="n">01</div>
+                <div>
+                  <h3>把动作拿掉</h3>
+                  <p>不填表、不选分类：一句话就是一笔账。入口也不止一个，对话、数字人、主动消息都能收。</p>
+                </div>
+              </div>
+              <div class="point anim" style="padding: 22px 0">
+                <div class="n">02</div>
+                <div>
+                  <h3>让记录有回报</h3>
+                  <p>每记一笔，立刻变成「预算还剩多少、这周比上周多花多少」。记得越多，它越有用。</p>
+                </div>
+              </div>
+              <div class="point anim" style="padding: 22px 0">
+                <div class="n">03</div>
+                <div>
+                  <h3>让习惯自己长出来</h3>
+                  <p>超支、三天没记，它先来找你。记账从「我要记得记」变成「它问我一句」。</p>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="mock">
+            <div class="msgcard anim">
+              <div class="who">
+                <span>记伴 · 主动</span>
+                <em>示意</em>
+              </div>
+              <p>「你已经 3 天没记账了。要我把这三天补上吗？说一句话就行。」</p>
+              <div class="chips">
+                <span class="chip on">补上</span>
+                <span class="chip">算了</span>
+                <span class="chip">以后别提醒</span>
+              </div>
+            </div>
+            <p class="note anim">
+              竞品把「记账」做得更好用；记伴把「记账」从用户身上移走——这是两个不同的产品。
+            </p>
+          </div>
+        </div>
+        <div class="foot">
+          <span>J-BUDDY · 记伴</span>
+          <span class="pageno">03 / 14</span>
+        </div>
+      </section>
+
+      <!-- 04 怎么解决：一句话到一笔账 -->
+      <section class="slide">
+        <div class="top">
+          <span><b>04</b> · 怎么解决</span>
+          <span>一句话到一笔账</span>
         </div>
         <div class="body">
-          <h2 class="anim">你说一遍，<br />它帮你记清楚。</h2>
-          <div class="flow">
-            <div class="step anim">
+          <h2 class="anim" style="font-size: 60px">说一句话，后面的记伴替你完成。</h2>
+          <p class="lead anim" style="margin-top: 20px">
+            不用打开表单，也不用记得「该记账了」——你只要说一句话。
+          </p>
+          <div class="flow anim" style="grid-template-columns: repeat(5, 1fr); margin-top: 30px">
+            <div class="step">
               <div class="n">01</div>
-              <h3>听懂</h3>
-              <p>一句话里的三笔，拆成两类。</p>
+              <h3>你说</h3>
+              <p>「今天食堂午饭 38」，不用选分类。</p>
             </div>
-            <div class="step anim">
+            <div class="step">
               <div class="n">02</div>
-              <h3>拆账</h3>
-              <p>说不清的地方，会再问一句。</p>
+              <h3>它听懂</h3>
+              <p>餐饮 · 38 元 · 今天；日期可手动改。</p>
             </div>
-            <div class="step anim">
+            <div class="step">
               <div class="n">03</div>
-              <h3>对预算</h3>
-              <p>这个月还剩多少，记完就知道。</p>
+              <h3>记下来</h3>
+              <p>原话一起存，事后能对上。</p>
             </div>
-            <div class="step anim">
+            <div class="step">
               <div class="n">04</div>
-              <h3>给结论</h3>
-              <p>三条结论，每条都能点回账单。</p>
+              <h3>当场算</h3>
+              <p>餐饮 82%，还剩 90 元。</p>
+            </div>
+            <div class="step">
+              <div class="n">05</div>
+              <h3>回你</h3>
+              <p>「记好了，餐饮到 82% 了。」</p>
             </div>
           </div>
-          <div class="example anim">
-            <div>
-              <div class="label">你说</div>
-              <p>
-                今天中午在学校食堂吃午饭花了 38 元，下午打车去市区办事花了 26
-                元，晚上又买了一杯咖啡花了 19 元。
-              </p>
+          <p class="takeaway anim">听不懂就直说，不猜金额、不乱记账。</p>
+        </div>
+        <div class="foot">
+          <span>J-BUDDY · 记伴</span>
+          <span class="pageno">04 / 14</span>
+        </div>
+      </section>
+
+      <!-- 05 记完之后：让用户收到正向反馈 -->
+      <section class="slide">
+        <div class="top">
+          <span><b>05</b> · 记完之后</span>
+          <span>确认 · 鼓励 · 提醒</span>
+        </div>
+        <div class="split" style="grid-template-columns: 1.12fr 0.88fr">
+          <div class="text" style="padding-right: 56px">
+            <h2 class="anim">记下的每一笔，<br />都会有回应。</h2>
+            <div class="points" style="margin-top: 22px">
+              <div class="point anim" style="padding: 20px 0">
+                <div class="n">01</div>
+                <div>
+                  <h3>记好了，会告诉你</h3>
+                  <p>「收到啦，已经帮你记好了！」金额、分类都给你确认清楚，不用担心到底有没有记上。</p>
+                </div>
+              </div>
+              <div class="point anim" style="padding: 20px 0">
+                <div class="n">02</div>
+                <div>
+                  <h3>记得不错，也会夸夸你</h3>
+                  <p>预算还够用，就告诉你不用调整，继续保持。这个月记了多少天、最近 7 天花了多少，也能随时看到。</p>
+                </div>
+              </div>
+              <div class="point anim" style="padding: 20px 0">
+                <div class="n">03</div>
+                <div>
+                  <h3>该提醒时提醒，不想听也可以</h3>
+                  <p>快要超预算了，才提醒你注意一下，顺便算好每天还可以花多少。不想收到提醒？说一句「先别提醒」，就安静一会儿。</p>
+                </div>
+              </div>
             </div>
-            <div>
-              <div class="label">系统记</div>
-              <p>餐饮 57 · 交通 26，三笔一次记好</p>
+          </div>
+          <div class="mock">
+            <div class="msgcard anim">
+              <div class="who">
+                <span>记伴 · 回你</span>
+                <em>示意</em>
+              </div>
+              <p>「收到啦，已经帮你记好了！午饭 38 记在餐饮。这个月已记 8 天，餐饮还剩 90 元，日均可用 9 元。稳稳的，继续保持！」</p>
+              <div class="chips">
+                <span class="chip on">记好了</span>
+                <span class="chip">还剩 90 元</span>
+                <span class="chip">已记 8 天</span>
+              </div>
+            </div>
+            <p class="note anim">
+              记完这一笔，知道自己做得不错，也知道接下来还能怎么花。
+            </p>
+          </div>
+        </div>
+        <div class="foot">
+          <span>J-BUDDY · 记伴</span>
+          <span class="pageno">05 / 14</span>
+        </div>
+      </section>
+
+      <!-- 06 记忆：从能力延伸到产品体验 -->
+      <section class="slide">
+        <div class="top">
+          <span><b>06</b> · 记忆</span>
+          <span>被记得，也被尊重</span>
+        </div>
+        <div class="split" style="grid-template-columns: 1.06fr 0.94fr">
+          <div class="text" style="padding-right: 48px">
+            <h2 class="anim">越用越熟悉你，<br />但一切由你决定。</h2>
+            <div class="points" style="margin-top: 18px">
+              <div class="point anim" style="padding: 20px 0">
+                <div class="n">01</div>
+                <div>
+                  <h3>不用每次都重新说</h3>
+                  <p>你的口味、习惯和目标，说过一次就能记住。下次再用，不用反复交代，也不用从头解释。</p>
+                </div>
+              </div>
+              <div class="point anim" style="padding: 20px 0">
+                <div class="n">02</div>
+                <div>
+                  <h3>记住什么，由你说了算</h3>
+                  <p>想记的才记，不确定的会先问你。发现记错了可以修改，不想保留了也能随时删除。</p>
+                </div>
+              </div>
+              <div class="point anim" style="padding: 20px 0">
+                <div class="n">03</div>
+                <div>
+                  <h3>你的每一点改变，它都记得</h3>
+                  <p>「今天也选了少糖，继续保持！」它不只帮你记账，也会留意你生活中的小改变，给你一点鼓励。</p>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="mock anim">
+            <div class="memcard">
+              <div class="row">
+                <span class="tag">它记得</span>
+                <span class="hint">不用重复说</span>
+              </div>
+              <div class="txt">早上一般喝美式，少糖</div>
+            </div>
+            <div class="replycard">
+              「记好了，早餐 18。今天也选了少糖，继续保持！」<br />
+              <em>示意：被记住的偏好，变成一句刚好的回应</em>
             </div>
           </div>
         </div>
         <div class="foot">
-          <span>E-DIOT 智账</span>
-          <span class="pageno">03 / 08</span>
+          <span>J-BUDDY · 记伴</span>
+          <span class="pageno">06 / 14</span>
         </div>
       </section>
 
-      <!-- 04 现场演示 -->
+      <!-- 07 功能展示 01：对话记账（旧截图占位，等新版截图后替换） -->
       <section class="slide">
         <div class="top">
-          <span><b>03</b> · 现在能用</span>
-          <span>截图来自当前版本</span>
+          <span><b>07</b> · 功能展示</span>
+          <span>对话记账</span>
         </div>
-        <div class="body">
-          <h2 class="anim">不是设计稿，<br />是今天打开的版本。</h2>
-          <div class="phones">
-            <figure class="anim">
-              <img src="/showcase/m-chat.png" alt="对话记账" />
-              <figcaption>说一句，两笔一起记好</figcaption>
-            </figure>
-            <figure class="anim">
-              <img src="/showcase/m-dashboard.png" alt="本月总览" />
-              <figcaption>这个月花了多少，还剩多少</figcaption>
-            </figure>
-            <figure class="anim">
-              <img src="/showcase/m-bills.png" alt="账单流水" />
-              <figcaption>每一笔都能查、能改</figcaption>
-            </figure>
+        <div class="split" style="grid-template-columns: 1.06fr 0.94fr; gap: 44px">
+          <div class="text" style="padding-right: 16px">
+            <h2 class="anim" style="font-size: 58px">说一句话，记账的事交给它。</h2>
+            <p class="lead anim" style="margin-top: 14px; font-size: 28px">
+              不用选分类，也不用填表。它会替你整理好。
+            </p>
+            <div class="points" style="margin-top: 20px">
+              <div class="point anim" style="padding: 16px 0">
+                <div class="n">01</div>
+                <div>
+                  <h3>一次说几笔，也能记清楚</h3>
+                  <p>「午饭38、打车26」，不用分开记，它会自动拆成两笔。</p>
+                </div>
+              </div>
+              <div class="point anim" style="padding: 16px 0">
+                <div class="n">02</div>
+                <div>
+                  <h3>你怎么说，它就怎么记</h3>
+                  <p>始终保存记录，随时都能核对。</p>
+                </div>
+              </div>
+              <div class="point anim" style="padding: 16px 0">
+                <div class="n">03</div>
+                <div>
+                  <h3>记完就知道还剩多少预算</h3>
+                  <p>每次记完都能知道还剩下多少。</p>
+                </div>
+              </div>
+            </div>
+            <div class="takeaway anim">
+              <b style="display: block; font-size: 25px">三个入口，想怎么用都行。</b>
+              <span>打字告诉它、听它语音播报，或者让它主动提醒你。</span>
+            </div>
           </div>
+          <figure class="anim" style="margin: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 14px">
+            <img src="/showcase/m-chat.png" alt="对话记账" style="display: block; width: 350px; height: auto; border: 1px solid rgba(30, 34, 35, 0.14); border-radius: 22px; background: #fff; filter: drop-shadow(0 28px 40px rgba(30, 34, 35, 0.18));" />
+            <figcaption style="width: 350px; border-top: 1px solid var(--line); padding-top: 10px; font-size: 19px; line-height: 1.45; color: var(--muted); text-align: left">
+              说一句，分类和金额它替你填
+            </figcaption>
+          </figure>
         </div>
         <div class="foot">
-          <span>E-DIOT 智账</span>
-          <span class="pageno">04 / 08</span>
+          <span>J-BUDDY · 记伴</span>
+          <span class="pageno">07 / 14</span>
         </div>
       </section>
 
-      <!-- 05 对比 -->
+      <!-- 08 功能展示 02：本月总览（旧截图占位，等新版截图后替换） -->
       <section class="slide">
         <div class="top">
-          <span><b>04</b> · 和谁比</span>
-          <span>记完之后</span>
+          <span><b>08</b> · 功能展示</span>
+          <span>本月总览</span>
         </div>
-        <div class="body">
-          <h2 class="anim">都是记账，<br />差别在记完之后。</h2>
-          <table class="anim">
-            <thead>
-              <tr>
-                <th></th>
-                <th>传统记账 App</th>
-                <th>通用 AI 助手</th>
-                <th>银行账单</th>
-                <th>E-diot</th>
-              </tr>
-            </thead>
-            <tbody>
-              <tr>
-                <td>记一笔</td>
-                <td>8 步表单</td>
-                <td>要自己整理</td>
-                <td>自动，但只有银行卡</td>
-                <td class="us">一句话，多笔一起记</td>
-              </tr>
-              <tr>
-                <td>预算</td>
-                <td>通常只管总数</td>
-                <td>没有</td>
-                <td>没有</td>
-                <td class="us">分类预算，超了才提醒</td>
-              </tr>
-              <tr>
-                <td>改错账</td>
-                <td>能</td>
-                <td>在聊天记录里翻</td>
-                <td>不能</td>
-                <td class="us">每笔都能改、能删</td>
-              </tr>
-              <tr>
-                <td>数据在哪</td>
-                <td>各家 App 里</td>
-                <td>对话里</td>
-                <td>银行</td>
-                <td class="us">自己的库，能导出</td>
-              </tr>
-              <tr>
-                <td>换工具</td>
-                <td>迁移麻烦</td>
-                <td>没有账本</td>
-                <td>绑卡</td>
-                <td class="us">开放接口</td>
-              </tr>
-              <tr>
-                <td>回答有出处吗</td>
-                <td>没有</td>
-                <td>经常没有</td>
-                <td>没有</td>
-                <td class="us">有，能点开是哪条知识</td>
-              </tr>
-            </tbody>
-          </table>
-          <p class="note anim" style="margin-top: 28px">别人记完就结束了；E-diot 记完才开始算。</p>
+        <div class="split" style="grid-template-columns: 1.06fr 0.94fr; gap: 44px">
+          <div class="text" style="padding-right: 16px">
+            <h2 class="anim" style="font-size: 58px">花了多少，一打开就知道。</h2>
+            <p class="lead anim" style="margin-top: 14px; font-size: 28px">
+              打开总览，这个月的收支情况一目了然。
+            </p>
+            <div class="points" style="margin-top: 20px">
+              <div class="point anim" style="padding: 16px 0">
+                <div class="n">01</div>
+                <div>
+                  <h3>这个月还剩多少钱</h3>
+                  <p>一个页面看清花了多少，帮助你规划这个月剩下的每一天。</p>
+                </div>
+              </div>
+              <div class="point anim" style="padding: 16px 0">
+                <div class="n">02</div>
+                <div>
+                  <h3>钱都花在哪里了</h3>
+                  <p>各类开销分别占了多少预算，哪些快要超支了。</p>
+                </div>
+              </div>
+              <div class="point anim" style="padding: 16px 0">
+                <div class="n">03</div>
+                <div>
+                  <h3>看看最近的记账情况</h3>
+                  <p>记了几天，花在哪里，记账情况一目了然。</p>
+                </div>
+              </div>
+            </div>
+            <p class="takeaway anim">每记一笔，总览和预算都会马上更新。不用等到月底，花钱情况随时掌握。</p>
+          </div>
+          <figure class="anim" style="margin: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 14px">
+            <img src="/showcase/m-dashboard.png" alt="本月总览" style="display: block; width: 350px; height: auto; border: 1px solid rgba(30, 34, 35, 0.14); border-radius: 22px; background: #fff; filter: drop-shadow(0 28px 40px rgba(30, 34, 35, 0.18));" />
+            <figcaption style="width: 350px; border-top: 1px solid var(--line); padding-top: 10px; font-size: 19px; line-height: 1.45; color: var(--muted); text-align: left">
+              这个月花了多少，还剩多少
+            </figcaption>
+          </figure>
         </div>
         <div class="foot">
-          <span>E-DIOT 智账</span>
-          <span class="pageno">05 / 08</span>
+          <span>J-BUDDY · 记伴</span>
+          <span class="pageno">08 / 14</span>
         </div>
       </section>
 
-      <!-- 06 信任 -->
+      <!-- 09 功能展示 03：账单流水（旧截图占位，等新版截图后替换） -->
       <section class="slide">
         <div class="top">
-          <span><b>05</b> · 怎么保证不乱记</span>
-          <span>信任</span>
+          <span><b>09</b> · 功能展示</span>
+          <span>账单流水</span>
+        </div>
+        <div class="split" style="grid-template-columns: 1.06fr 0.94fr; gap: 44px">
+          <div class="text" style="padding-right: 16px">
+            <h2 class="anim" style="font-size: 58px">每一笔，<br />都查得到。</h2>
+            <p class="lead anim" style="margin-top: 14px; font-size: 28px">
+              收入支出、分类、日期、金额都能筛；错账能改能删。
+            </p>
+            <div class="points" style="margin-top: 20px">
+              <div class="point anim" style="padding: 16px 0">
+                <div class="n">01</div>
+                <div>
+                  <h3>全部流水</h3>
+                  <p>按天分组，收入支出分开累计。</p>
+                </div>
+              </div>
+              <div class="point anim" style="padding: 16px 0">
+                <div class="n">02</div>
+                <div>
+                  <h3>多条件筛选</h3>
+                  <p>关键词、日期、金额、分类；结果实时统计。</p>
+                </div>
+              </div>
+              <div class="point anim" style="padding: 16px 0">
+                <div class="n">03</div>
+                <div>
+                  <h3>改错账</h3>
+                  <p>任何一笔都能回到原始备注，改完全局跟着变。</p>
+                </div>
+              </div>
+            </div>
+            <p class="takeaway anim">记账不是终点，能查、能改、能对上才是。</p>
+          </div>
+          <figure class="anim" style="margin: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 14px">
+            <img src="/showcase/m-bills.png" alt="账单流水" style="display: block; width: 350px; height: auto; border: 1px solid rgba(30, 34, 35, 0.14); border-radius: 22px; background: #fff; filter: drop-shadow(0 28px 40px rgba(30, 34, 35, 0.18));" />
+            <figcaption style="width: 350px; border-top: 1px solid var(--line); padding-top: 10px; font-size: 19px; line-height: 1.45; color: var(--muted); text-align: left">
+              每一笔都能查、能改、能删
+            </figcaption>
+          </figure>
+        </div>
+        <div class="foot">
+          <span>J-BUDDY · 记伴</span>
+          <span class="pageno">09 / 14</span>
+        </div>
+      </section>
+
+      <!-- 10 Agent：一句话怎么变成一笔账 -->
+      <section class="slide">
+        <div class="top">
+          <span><b>10</b> · 它凭什么靠谱</span>
+          <span>一句话怎么变成一笔账</span>
         </div>
         <div class="body">
-          <h2 class="anim">让 AI 记账，<br />最怕它记错。</h2>
-          <div class="points">
-            <div class="point anim">
+          <h2 class="anim" style="font-size: 60px">记伴为什么能替你记？</h2>
+          <div class="gates" style="grid-template-columns: repeat(3, 1fr); gap: 30px 52px; margin-top: 34px">
+            <div class="gate anim">
               <div class="n">01</div>
-              <div>
-                <h3>金额和分类有规则校验</h3>
-                <p>听不懂会直接问，不会猜一个数记进去。</p>
-              </div>
+              <h3>听得懂你在说什么</h3>
+              <p>
+                一句「今天食堂午饭38元」也会被自动整理和记忆。
+              </p>
+              <div class="fail">一句话 → 自动整理和记忆</div>
             </div>
-            <div class="point anim">
+            <div class="gate anim">
               <div class="n">02</div>
-              <div>
-                <h3>每一笔都能改、能删</h3>
-                <p>改完统计跟着变，不用找客服。</p>
-              </div>
+              <h3>不确定的事，不会乱记</h3>
+              <p>
+                没明白的内容不会随便猜，而是问清楚。
+              </p>
+              <div class="fail">没明白 → 先问清楚</div>
             </div>
-            <div class="point anim">
+            <div class="gate anim">
               <div class="n">03</div>
-              <div>
-                <h3>记住的偏好能查、能删</h3>
-                <p>每条都标了依据，删了就不再提。</p>
-              </div>
+              <h3>记得住，也不会什么都记</h3>
+              <p>
+                它会记住你的习惯，你也可以修改它的记忆。
+              </p>
+              <div class="fail">你的习惯 → 你说了算</div>
             </div>
           </div>
-          <p class="note anim" style="margin-top: 24px">
-            技术上是 TypeScript + PostgreSQL + 向量检索，模型可以换。这三件事不跟着模型变。
+        </div>
+        <div class="foot">
+          <span>J-BUDDY · 记伴</span>
+          <span class="pageno">10 / 14</span>
+        </div>
+      </section>
+
+      <!-- 11 技术架构 -->
+      <section class="slide">
+        <div class="top">
+          <span><b>11</b> · 架构</span>
+          <span>一条主链路，四层各管一段</span>
+        </div>
+        <div class="body">
+          <h2 class="anim" style="font-size: 56px">一条主链路，四层各管一段。</h2>
+          <div class="arch anim">
+            <img src="/showcase/arch.svg" alt="记伴技术架构：端、接入、编排、能力与数据" />
+          </div>
+          <p class="arch-note anim">
+            语音：MeloTTS 女声 / Kokoro 男声（本机开源）；任何一层挂了都能降级，记账主路不跟着挂。
           </p>
         </div>
         <div class="foot">
-          <span>E-DIOT 智账</span>
-          <span class="pageno">06 / 08</span>
+          <span>J-BUDDY · 记伴</span>
+          <span class="pageno">11 / 14</span>
         </div>
       </section>
 
-      <!-- 07 计划 -->
-      <section class="slide">
+      <!-- 12 经验与反思 -->
+      <section class="slide review-slide">
         <div class="top">
-          <span><b>06</b> · 接下来</span>
-          <span>90 天</span>
+          <span><b>12</b> · 经验与反思</span>
+          <span>做到了什么，下一步还能做什么</span>
         </div>
-        <div class="split reverse">
-          <figure class="media">
-            <img src="/showcase/p-28353121.jpg" alt="摊开的日程本" />
-            <figcaption>90 天，按周推进。</figcaption>
-          </figure>
-          <div class="text plan">
-            <h2 class="anim">知识库已上线，<br />接下来两件事。</h2>
-            <div class="phase anim">
-              <div class="when">已完成</div>
-              <div>
-                <h3>怎么省</h3>
-                <p>问「怎么省」时给出处，回答里能点开是哪条知识。</p>
-                <div class="ok">已接入 MCP 与 Agent，回答带引用</div>
+        <h2 class="anim" style="font-size: 58px; margin-top: 26px">经验与反思</h2>
+        <div class="split" style="grid-template-columns: 1fr 1fr; gap: 40px; margin-top: 10px">
+          <div class="text" style="padding-right: 0">
+            <div class="review-label anim">经验｜已经成功的</div>
+            <div class="points" style="margin-top: 10px">
+              <div class="point anim" style="padding: 16px 0">
+                <div class="n">01</div>
+                <div>
+                  <h3>先分工，再开发</h3>
+                  <p>前端、Agent、数字人和文档四个部分，提前确定好接口和数据结构。遇到跨模块问题时，就能减少沟通成本，避免反复对接。</p>
+                </div>
+              </div>
+              <div class="point anim" style="padding: 16px 0">
+                <div class="n">02</div>
+                <div>
+                  <h3>先定规则，预留退路</h3>
+                  <p>金额统一用整数「分」处理，预算读写放在同一事务中。各个功能都有备用方案，出问题时保证核心功能不受影响。</p>
+                </div>
+              </div>
+              <div class="point anim" style="padding: 16px 0">
+                <div class="n">03</div>
+                <div>
+                  <h3>用测试证明跑通</h3>
+                  <p>从接口到账本，再到页面，逐层检查数据是否一致。自动化测试、离线汇报和旧版本数据库兼容，都可以重复验证。</p>
+                </div>
               </div>
             </div>
-            <div class="phase anim">
-              <div class="when">接下来</div>
-              <div>
-                <h3>钱花哪了</h3>
-                <p>月底给三条结论：哪类在涨、哪笔不正常、下个月能省多少。</p>
-                <div class="ok">完成标准：每条都能点回原账单</div>
+          </div>
+          <div class="text" style="padding-right: 0">
+            <div class="review-label reflect anim">下一步｜还能做什么</div>
+            <div class="points" style="margin-top: 10px">
+              <div class="point risk anim" style="padding: 16px 0">
+                <div class="n">01</div>
+                <div>
+                  <h3>让展示的功能真正落地</h3>
+                  <p>有些功能还处在展示阶段，后续会逐步全都做出来。</p>
+                </div>
               </div>
-            </div>
-            <div class="phase anim">
-              <div class="when">第 7–12 周</div>
-              <div>
-                <h3>真实用户</h3>
-                <p>找 10 个同学用一个月，看还记不记。</p>
-                <div class="ok">完成标准：第二周还在记的人有多少</div>
+              <div class="point risk anim" style="padding: 16px 0">
+                <div class="n">02</div>
+                <div>
+                  <h3>补齐还没完成的功能和测试</h3>
+                  <p>继续推进记忆 V2、pgvector 迁移和语音输入；扩大知识库评测范围，完善引用功能，让它不只在实时对话中可用。</p>
+                </div>
+              </div>
+              <div class="point risk anim" style="padding: 16px 0">
+                <div class="n">03</div>
+                <div>
+                  <h3>让真实用户参与测试</h3>
+                  <p>邀请大家实际使用记伴，收集使用过程中的问题，再根据真实反馈调整功能和优化顺序。</p>
+                </div>
               </div>
             </div>
           </div>
         </div>
         <div class="foot">
-          <span>E-DIOT 智账</span>
-          <span class="pageno">07 / 08</span>
+          <span>J-BUDDY · 记伴</span>
+          <span class="pageno">12 / 14</span>
         </div>
       </section>
 
-      <!-- 08 结尾 -->
+      <!-- 13 组员分工 -->
+      <section class="slide">
+        <div class="top">
+          <span><b>13</b> · 组员分工</span>
+          <span>第一组 · 6 人</span>
+        </div>
+        <div class="body">
+          <h2 class="anim" style="font-size: 58px">一条主路，六个人各守一段。</h2>
+          <div class="team-grid">
+            <div class="member anim">
+              <div class="m-top"><span class="mno">01</span><span class="role">组长 · 工程与 Agent</span></div>
+              <h3>张晋豪</h3>
+            </div>
+            <div class="member anim">
+              <div class="m-top"><span class="mno">02</span><span class="role">前端与交互</span></div>
+              <h3>王恒</h3>
+            </div>
+            <div class="member anim">
+              <div class="m-top"><span class="mno">03</span><span class="role">知识库</span></div>
+              <h3>欧震宇</h3>
+            </div>
+            <div class="member anim">
+              <div class="m-top"><span class="mno">04</span><span class="role">数字人与汇报页</span></div>
+              <h3>林瀚羽</h3>
+            </div>
+            <div class="member anim">
+              <div class="m-top"><span class="mno">05</span><span class="role">账本与预算 · 验收</span></div>
+              <h3>曾泓霖</h3>
+            </div>
+            <div class="member anim">
+              <div class="m-top"><span class="mno">06</span><span class="role">产品设计与迭代规划</span></div>
+              <h3>汪子淏</h3>
+            </div>
+          </div>
+          <p class="takeaway anim">分工按四条线并行，<b>接口、代码和验收最后一起收口</b>。</p>
+        </div>
+        <div class="foot">
+          <span>J-BUDDY · 记伴</span>
+          <span class="pageno">13 / 14</span>
+        </div>
+      </section>
+
+      <!-- 14 结尾 -->
       <section class="slide closing">
         <img class="bg" src="/showcase/p-29446768.jpg" alt="夜晚的咖啡馆" />
         <div class="shade"></div>
         <div class="copy">
           <div class="top">
-            <span><b>07</b> · 结尾</span>
-            <span>E-DIOT 智账</span>
+            <span><b>14</b> · 结尾</span>
+            <span>J-BUDDY · 记伴</span>
           </div>
           <div class="body">
-            <h2 class="anim">记账，<br />可以不用学。</h2>
-            <p class="lead anim">说一句话，账记好了；月底，它告诉你怎么花的。</p>
+            <h2 class="anim">现在，<br />试一句话。</h2>
+            <p class="lead anim" style="max-width: 980px">
+              打开记伴，登录演示账号，说一句「今天午饭 38」。
+            </p>
+            <div class="try anim">
+              <div class="trystep">
+                <div class="n">01</div>
+                <p>打开记伴，用演示账号登录</p>
+              </div>
+              <div class="trystep">
+                <div class="n">02</div>
+                <p>在「AI 助手」说：<code>今天午饭 38</code></p>
+              </div>
+              <div class="trystep">
+                <div class="n">03</div>
+                <p>去「总览」看分类和预算，去「账单」改一笔</p>
+              </div>
+            </div>
             <div class="cta-row anim">
-              <a class="cta" href="http://127.0.0.1:8000/m">现场体验</a>
+              <a class="cta" href="http://127.0.0.1:8000">现场体验</a>
               <a class="cta ghost" href="https://github.com/Aki0330/e-diot">代码仓库</a>
             </div>
-            <p class="team anim"><!-- 团队信息待补充 --></p>
+            <p class="team anim">J-BUDDY · 记伴 · 让你更想去记 · 2026.12</p>
           </div>
           <div class="foot">
-            <span>E-DIOT 智账</span>
-            <span class="pageno">08 / 08</span>
+            <span>J-BUDDY · 记伴</span>
+            <span class="pageno">14 / 14</span>
           </div>
         </div>
       </section>
-    </template>
+      </template>
 
     <script>
       // === FIXED STAGE ===
