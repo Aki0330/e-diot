@@ -175,9 +175,9 @@ export function DashboardPage({
         </section>
       )}
 
-      <section className="hero-card">
+      <section className="hero-card glass">
         <div className="hero-main">
-          <div className="hero-label">本月已支出 / SPENT</div>
+          <div className="hero-label">本月已支出</div>
           <div className="hero-amount num">
             <span>¥</span>
             {fmt(data.total_spent)}

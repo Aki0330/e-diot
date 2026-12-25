@@ -2,7 +2,7 @@ import { useCallback, useEffect, useMemo, useState } from "react";
 
 import { api } from "../api/client.js";
 import type { TransactionDto as Transaction } from "../api/types.js";
-import { HexChart } from "../components/HexChart.js";
+import { DonutChart } from "../components/DonutChart.js";
 import { Modal } from "../components/Modal.js";
 import { useToast } from "../components/Toast.js";
 import { catEmoji, fmt } from "../utils/format.js";
@@ -207,7 +207,7 @@ export function DayDetail({ dayKey, onBack }: DayDetailProps) {
           {byCategory.length > 0 && (
             <>
               <div className="dd-section-title">分类分布</div>
-              <HexChart data={byCategory} />
+              <DonutChart data={byCategory} />
             </>
           )}
 

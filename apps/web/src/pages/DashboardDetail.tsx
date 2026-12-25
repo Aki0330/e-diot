@@ -36,6 +36,14 @@ function categoryColor(category: string): string {
   return CATEGORY_COLORS[category] ?? CATEGORY_COLORS.其他 ?? "#9ca3af";
 }
 
+/** 洞察结构化卡片：每类洞察的图标和短标签 */
+const INSIGHT_META: Record<string, { icon: string; tag: string }> = {
+  trend: { icon: "📈", tag: "走势变化" },
+  category: { icon: "🍰", tag: "花销去向" },
+  timing: { icon: "🕒", tag: "消费时段" },
+  frequency: { icon: "🗓️", tag: "记账节奏" },
+};
+
 export type DashboardDetailKind = "trend" | "category" | "insights" | "weekly";
 
 export interface DashboardDetailProps {
@@ -373,13 +381,20 @@ function InsightsDetail({ transactions }: { transactions: readonly Transaction[]
         <div className="insight-list">
           {visible.map((insight) => {
             const rating = feedback[insight.kind];
+            const meta = INSIGHT_META[insight.kind] ?? { icon: "💡", tag: "洞察" };
             return (
               <div
                 className={`insight-item${rating === "helpful" ? " rated" : ""}`}
                 key={insight.kind}
               >
                 <div className="insight-head">
-                  <b className="insight-title">{insight.title}</b>
+                  <span className="insight-ico" aria-hidden="true">
+                    {meta.icon}
+                  </span>
+                  <div className="insight-head-main">
+                    <span className="insight-tag">{meta.tag}</span>
+                    <b className="insight-title">{insight.title}</b>
+                  </div>
                   {rating === "helpful" && <span className="badge lime tiny">有帮助</span>}
                 </div>
                 <p className="insight-detail">{insight.detail}</p>

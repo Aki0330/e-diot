@@ -145,7 +145,7 @@ export function TxCalendar({ month, transactions, onMonthChange, onOpenDay }: Tx
   const nextMonth = new Date(year, monthIndex + 1, 1);
 
   return (
-    <section className="txcal">
+    <section className="txcal glass">
       <div className="txcal-top">
         <span className="txcal-month">{MONTH_NAMES[monthIndex] ?? ""}月</span>
         <span className="txcal-side">

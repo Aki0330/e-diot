@@ -621,6 +621,7 @@ a {
   color: var(--text-secondary);
 }
 
+/* Stage B · hero 卡对标 Finmori BalanceCard：浅色卡面 + 大数字 + 进度 + 三格小指标 */
 .hero-card {
   position: relative;
   overflow: hidden;
@@ -630,10 +631,17 @@ a {
   padding: 24px;
   margin-bottom: 16px;
   border-radius: var(--radius-lg);
-  border: 1px solid rgba(200, 241, 105, 0.16);
-  background: linear-gradient(135deg, #131d31 0%, #0b1220 68%);
+  border: 1px solid var(--line);
+  background: var(--card);
   box-shadow: var(--card-shadow);
-  color: #fff;
+  color: var(--ink);
+}
+
+/* 主卡薄玻璃（Stage C）：轻量点位；全量替换仍由 tokens.css 的 [data-glass="full"] 通道控制 */
+.hero-card.glass {
+  background: var(--glass-bg);
+  -webkit-backdrop-filter: blur(var(--glass-blur)) saturate(var(--glass-saturate));
+  backdrop-filter: blur(var(--glass-blur)) saturate(var(--glass-saturate));
 }
 
 .hero-main,
@@ -643,10 +651,8 @@ a {
 }
 
 .hero-label {
-  font-family: var(--mono);
-  font-size: 9.5px;
-  letter-spacing: 0.16em;
-  color: rgba(255, 255, 255, 0.5);
+  font-size: 12px;
+  color: var(--text-muted);
 }
 
 .hero-amount {
@@ -658,32 +664,32 @@ a {
   font-weight: 800;
   letter-spacing: -0.03em;
   line-height: 1;
-  color: var(--primary);
+  color: var(--ink);
 }
 
 .hero-amount span {
   font-size: 20px;
   font-weight: 700;
-  opacity: 0.85;
+  color: var(--text-muted);
 }
 
 .hero-outcome {
   max-width: 34ch;
   margin-top: 10px;
-  font-size: 12.5px;
+  font-size: 13px;
   line-height: 1.65;
-  color: rgba(255, 255, 255, 0.7);
+  color: var(--text-secondary);
 }
 
 .hero-outcome.warn {
-  color: #fecaca;
+  color: var(--danger);
 }
 
 .hero-bar {
   height: 8px;
   margin-top: 18px;
   border-radius: 999px;
-  background: rgba(255, 255, 255, 0.12);
+  background: var(--line);
   overflow: hidden;
 }
 
@@ -691,7 +697,7 @@ a {
   display: block;
   height: 100%;
   border-radius: 999px;
-  background: var(--primary-gradient);
+  background: var(--primary);
   transition: width 0.6s var(--ease);
 }
 
@@ -700,9 +706,8 @@ a {
   justify-content: space-between;
   gap: 10px;
   margin-top: 8px;
-  font-family: var(--mono);
-  font-size: 9.5px;
-  color: rgba(255, 255, 255, 0.55);
+  font-size: 11px;
+  color: var(--text-muted);
 }
 
 .hero-side {
@@ -719,19 +724,20 @@ a {
   gap: 8px;
   flex-wrap: wrap;
   padding: 10px 12px;
-  border-radius: var(--radius-lg);
-  background: rgba(255, 255, 255, 0.06);
-  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: var(--radius);
+  background: var(--bg);
+  border: 1px solid var(--line-soft);
 }
 
 .ht-k {
   font-size: 11px;
-  color: rgba(255, 255, 255, 0.55);
+  color: var(--text-muted);
 }
 
 .ht-v {
   font-size: 17px;
   font-weight: 800;
+  color: var(--ink);
 }
 
 .ht-v.lime {
@@ -741,7 +747,7 @@ a {
 .ht-s {
   flex-basis: 100%;
   font-size: 10px;
-  color: rgba(255, 255, 255, 0.36);
+  color: var(--text-muted);
 }
 
 .ov-grid {
@@ -1431,6 +1437,12 @@ a {
   border-radius: var(--radius-lg);
   background: var(--card);
   box-shadow: var(--card-shadow);
+}
+
+.txcal.glass {
+  background: var(--glass-bg);
+  -webkit-backdrop-filter: blur(var(--glass-blur)) saturate(var(--glass-saturate));
+  backdrop-filter: blur(var(--glass-blur)) saturate(var(--glass-saturate));
 }
 
 /* 账单页头部：标题占左列，两个圆钮固定在右上角（不随换行掉到下面） */
@@ -2388,31 +2400,62 @@ a {
 }
 
 .insight-item {
-  padding: 12px 14px;
-  border: 1px solid var(--line-soft);
+  padding: 14px;
+  border: 1px solid var(--line);
   border-radius: var(--radius-lg);
-  background: #fafbfd;
+  background: var(--card);
+  box-shadow: var(--shadow-sm);
 }
 
 .insight-item.rated {
-  border-color: rgba(159, 221, 74, 0.5);
+  border-color: var(--primary);
 }
 
 .insight-head {
   display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 8px;
+  align-items: flex-start;
+  gap: 10px;
+}
+
+.insight-ico {
+  width: 34px;
+  height: 34px;
+  flex: none;
+  display: grid;
+  place-items: center;
+  border-radius: var(--radius-sm);
+  background: var(--brand-50);
+  font-size: 16px;
+  line-height: 1;
+}
+
+.insight-head-main {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.insight-tag {
+  font-size: 11px;
+  color: var(--text-muted);
 }
 
 .insight-title {
   font-size: 13px;
+  font-weight: 700;
+  line-height: 1.45;
   color: var(--ink);
 }
 
+.insight-head .badge {
+  flex: none;
+}
+
 .insight-detail {
-  margin: 6px 0 0;
-  font-size: 12.5px;
+  margin: 8px 0 0;
+  font-size: 13px;
   line-height: 1.6;
   color: var(--text-secondary);
 }
@@ -2421,13 +2464,13 @@ a {
   display: flex;
   flex-wrap: wrap;
   gap: 6px;
-  margin-top: 8px;
+  margin-top: 10px;
 }
 
 .ib-chip {
   padding: 3px 8px;
   border-radius: var(--radius-sm);
-  background: #eef1f6;
+  background: var(--bg);
   font-size: 11px;
   color: var(--text-secondary);
 }
@@ -2435,7 +2478,9 @@ a {
 .insight-actions {
   display: flex;
   gap: 8px;
-  margin-top: 10px;
+  margin-top: 12px;
+  padding-top: 10px;
+  border-top: 1px solid var(--line-soft);
 }
 
 .ia-btn {
