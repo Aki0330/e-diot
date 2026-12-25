@@ -9,13 +9,27 @@
 
 :root {
   /* ── 品牌 / 强调色（浅底域）──────────────────────────────
-     #047857 实测：浅底文字 5.16:1，白色文字填充 5.48:1，两用均达 WCAG AA。
-     旧值 #c8f169 作文字仅 1.29:1，已降级为 --signature，只许在深底域使用。 */
-  --primary: #047857;
-  --primary-light: #059669;
-  --primary-soft: rgba(4, 120, 87, 0.12);
-  --accent: #047857;
-  --accent-deep: #065f46;
+     Phase 2（UI v2）：向 Finmori 蓝绿专业色收敛。
+     翡翠绿 #047857 偏暖偏黄，Finmori 用的是更冷、更「专业金融」的
+     蓝绿系。下面新增 --brand-* primitive 色阶（单一来源），语义变量
+     指向它，未来换整套品牌色只需改这里。
+     主色 #0f766e（teal-700）实测：白字填充对比度约 4.5:1+，达 WCAG AA。 */
+  --brand-50: #f0fdfa;
+  --brand-100: #ccfbf1;
+  --brand-200: #99f6e4;
+  --brand-300: #5eead4;
+  --brand-400: #2dd4bf;
+  --brand-500: #14b8a6;
+  --brand-600: #0d9488;
+  --brand-700: #0f766e;
+  --brand-800: #115e59;
+  --brand-900: #134e4a;
+
+  --primary: #0f766e;
+  --primary-light: #0d9488;
+  --primary-soft: rgba(15, 118, 110, 0.12);
+  --accent: #0f766e;
+  --accent-deep: #115e59;
 
   /* 签名色（沉浸域专用）：深底上 14.63:1。只做填充/描边/图标，不配白字。 */
   --signature: #c8f169;
@@ -33,6 +47,12 @@
   --warning-soft: #fef4e2;
   --danger: #ef4444;
   --danger-soft: #fef2f2;
+
+  /* ── 账单日历热力色（支出红 / 收入绿）──────────────────────
+     支出红用透明度分级表示当天花销热度；收入绿固定一档，
+     不做深浅分级（收入金额跨度大，深浅会失真）。 */
+  --cal-exp: #ef4444;
+  --cal-inc: #16a34a;
 
   /* ── 中性色（账本域，浅底）──────────────────────────────
      --text-muted 原为 #9aa3b2（约 2.4:1，不可读），改为 #6b7280（4.55:1）。 */
@@ -106,4 +126,53 @@
   --primary: #c8f169;
   --primary-light: #ddf9a6;
   --primary-soft: rgba(200, 241, 105, 0.14);
+}
+
+/* ═══════════════════════════════════════════════════════════
+   玻璃质感（Glisse 风格的轻量版）
+   Phase 2（UI v2）阶段 C：先用 token 定义，「轻量点位」套用，
+   同时预留「全量替换通道」——只需在根容器加 data-glass="full"，
+   即可把所有 .card / .surface 类表面统一切换为玻璃材质。
+   ═══════════════════════════════════════════════════════════ */
+:root {
+  /* 玻璃基础参数（单一来源，后续调深度/起雾只改这里） */
+  --glass-blur: 14px;
+  --glass-saturate: 1.4;
+  --glass-bg: rgba(255, 255, 255, 0.62);
+  --glass-border: rgba(255, 255, 255, 0.55);
+  --glass-highlight: rgba(255, 255, 255, 0.7);
+  --glass-shadow: 0 8px 24px -12px rgba(15, 23, 42, 0.18);
+
+  /* 深底域玻璃 */
+  --glass-bg-deep: rgba(23, 29, 38, 0.55);
+  --glass-border-deep: rgba(255, 255, 255, 0.08);
+}
+
+/* 轻量点位：只给主卡与弹层（显式带 .glass 的节点才生效） */
+.glass {
+  background: var(--glass-bg);
+  -webkit-backdrop-filter: blur(var(--glass-blur)) saturate(var(--glass-saturate));
+  backdrop-filter: blur(var(--glass-blur)) saturate(var(--glass-saturate));
+  border: 1px solid var(--glass-border);
+  box-shadow: var(--glass-shadow);
+}
+
+/* 全量替换通道：在根容器加 data-glass="full" 即整体切换。
+   仅作为预留，默认不启用（避免全站玻璃带来的性能/可读性风险）。 */
+[data-glass="full"] .card,
+[data-glass="full"] .surface,
+[data-glass="full"] .summary-card,
+[data-glass="full"] .modal-sheet {
+  background: var(--glass-bg);
+  -webkit-backdrop-filter: blur(var(--glass-blur)) saturate(var(--glass-saturate));
+  backdrop-filter: blur(var(--glass-blur)) saturate(var(--glass-saturate));
+  border: 1px solid var(--glass-border);
+}
+
+/* 深底域下玻璃自动切深色玻璃 */
+[data-surface="deep"] .glass,
+.deep-surface .glass {
+  background: var(--glass-bg-deep);
+  border-color: var(--glass-border-deep);
+  box-shadow: 0 8px 24px -12px rgba(0, 0, 0, 0.5);
 }

@@ -6,6 +6,7 @@ import type {
   DashboardData,
   TransactionDto as Transaction,
 } from "../api/types.js";
+import { DonutChart } from "../components/DonutChart.js";
 import { HexChart } from "../components/HexChart.js";
 import { catEmoji, fmt } from "../utils/format.js";
 import {
@@ -269,7 +270,7 @@ function CategoryDetail({
 }) {
   const rows = [...categories].sort((a, b) => b.percentage - a.percentage);
   const totalSpent = rows.reduce((sum0, row) => sum0 + row.spent, 0);
-  const [view, setView] = useState<"hex" | "list">("hex");
+  const [view, setView] = useState<"donut" | "hex" | "list">("donut");
 
   const hexData = rows.map((row) => ({
     label: row.category,
@@ -294,6 +295,13 @@ function CategoryDetail({
         <div className="dd-seg">
           <button
             type="button"
+            className={`dd-seg-btn${view === "donut" ? " on" : ""}`}
+            onClick={() => setView("donut")}
+          >
+            环形
+          </button>
+          <button
+            type="button"
             className={`dd-seg-btn${view === "hex" ? " on" : ""}`}
             onClick={() => setView("hex")}
           >
@@ -314,6 +322,8 @@ function CategoryDetail({
           <span>🍃</span>
           <p>这个月还没有分类支出，记两笔就能看到分布。</p>
         </div>
+      ) : view === "donut" ? (
+        <DonutChart data={hexData} />
       ) : view === "hex" ? (
         <HexChart data={hexData} />
       ) : (

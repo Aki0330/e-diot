@@ -4,7 +4,7 @@ import { api } from "../api/client.js";
 import type { TransactionDto } from "../api/types.js";
 import { Modal } from "../components/Modal.js";
 import { useToast } from "../components/Toast.js";
-import { catEmoji, fmt } from "../utils/format.js";
+import { TxCalendar } from "../components/TxCalendar.js";
 
 export interface TransactionsPageProps {
   readonly active: boolean;
@@ -12,23 +12,12 @@ export interface TransactionsPageProps {
   readonly onOpenDay?: (dayKey: string) => void;
 }
 
-interface RangeFilter {
-  readonly from: string;
-  readonly to: string;
+interface AmountFilter {
   readonly min: string;
   readonly max: string;
 }
 
-const EMPTY_FILTER: RangeFilter = { from: "", to: "", min: "", max: "" };
-
-type Preset = "all" | "7d" | "month" | "lastMonth" | "custom";
-
-const PRESETS: readonly { id: Preset; label: string }[] = [
-  { id: "7d", label: "近 7 天" },
-  { id: "month", label: "本月" },
-  { id: "lastMonth", label: "上月" },
-  { id: "all", label: "全部" },
-];
+const EMPTY_AMOUNT: AmountFilter = { min: "", max: "" };
 
 interface TxForm {
   readonly type: "EXPENSE" | "INCOME";
@@ -46,57 +35,14 @@ function isoDate(date: Date): string {
   return `${date.getFullYear()}-${pad(date.getMonth() + 1)}-${pad(date.getDate())}`;
 }
 
-/** 快捷时间段：只算前端日期，接口参数保持不变 */
-function presetRange(kind: "7d" | "month" | "lastMonth"): RangeFilter {
-  const now = new Date();
-  if (kind === "7d") {
-    const from = new Date(now);
-    from.setDate(now.getDate() - 6);
-    return { from: isoDate(from), to: isoDate(now), min: "", max: "" };
-  }
-  if (kind === "month") {
-    return {
-      from: isoDate(new Date(now.getFullYear(), now.getMonth(), 1)),
-      to: isoDate(new Date(now.getFullYear(), now.getMonth() + 1, 0)),
-      min: "",
-      max: "",
-    };
-  }
-  return {
-    from: isoDate(new Date(now.getFullYear(), now.getMonth() - 1, 1)),
-    to: isoDate(new Date(now.getFullYear(), now.getMonth(), 0)),
-    min: "",
-    max: "",
-  };
+function startOfMonth(date: Date): Date {
+  return new Date(date.getFullYear(), date.getMonth(), 1);
 }
 
-function keyOf(iso: string | null): string {
-  if (iso === null) return "unknown";
+function dayKeyOf(iso: string | null): string {
+  if (iso === null) return "";
   const date = new Date(iso);
-  return Number.isNaN(date.getTime()) ? "unknown" : isoDate(date);
-}
-
-function labelOf(key: string): string {
-  if (key === "unknown") return "未知日期";
-  const [, month, day] = key.split("-");
-  return `${Number(month)}月${Number(day)}日`;
-}
-
-function weekdayOf(key: string): string {
-  if (key === "unknown") return "";
-  return (
-    ["周日", "周一", "周二", "周三", "周四", "周五", "周六"][
-      new Date(`${key}T00:00:00`).getDay()
-    ] ?? ""
-  );
-}
-
-function timeOf(iso: string | null): string {
-  if (iso === null) return "--:--";
-  const date = new Date(iso);
-  return Number.isNaN(date.getTime())
-    ? "--:--"
-    : `${pad(date.getHours())}:${pad(date.getMinutes())}`;
+  return Number.isNaN(date.getTime()) ? "" : isoDate(date);
 }
 
 function toLocalInput(iso: string | null): string {
@@ -104,21 +50,18 @@ function toLocalInput(iso: string | null): string {
   return `${date.getFullYear()}-${pad(date.getMonth() + 1)}-${pad(date.getDate())}T${pad(date.getHours())}:${pad(date.getMinutes())}`;
 }
 
-/** 账单页：搜索 + 快捷时间段 + 高级筛选 + 手动新增/编辑/删除 */
+/** 账单页：消费日月历（热力图）+ 搜索筛选 + 手动新增记账，逐笔明细在日二级页 */
 export function TransactionsPage({ active, refreshKey, onOpenDay }: TransactionsPageProps) {
   const toast = useToast();
   const [transactions, setTransactions] = useState<readonly TransactionDto[]>([]);
+  const [month, setMonth] = useState<Date>(() => startOfMonth(new Date()));
   const [category, setCategory] = useState("全部");
   const [keyword, setKeyword] = useState("");
-  const [draft, setDraft] = useState<RangeFilter>(EMPTY_FILTER);
-  const [applied, setApplied] = useState<RangeFilter>(EMPTY_FILTER);
-  const [preset, setPreset] = useState<Preset>("all");
-  const [panelOpen, setPanelOpen] = useState(false);
+  const [applied, setApplied] = useState<AmountFilter>(EMPTY_AMOUNT);
+  const [draftAmount, setDraftAmount] = useState<AmountFilter>(EMPTY_AMOUNT);
   const [filterOpen, setFilterOpen] = useState(false);
   const searchRef = useRef<HTMLTextAreaElement | null>(null);
-  const [expanded, setExpanded] = useState<number | null>(null);
   const [formOpen, setFormOpen] = useState(false);
-  const [editing, setEditing] = useState<TransactionDto | null>(null);
   const [form, setForm] = useState<TxForm>({
     type: "EXPENSE",
     amount: "",
@@ -129,20 +72,16 @@ export function TransactionsPage({ active, refreshKey, onOpenDay }: Transactions
   const [error, setError] = useState<string | null>(null);
 
   const load = useCallback(async (): Promise<void> => {
+    const from = isoDate(new Date(month.getFullYear(), month.getMonth(), 1));
+    const to = isoDate(new Date(month.getFullYear(), month.getMonth() + 1, 0));
     try {
-      const response = await api.transactions({
-        limit: 100,
-        ...(applied.from === "" ? {} : { from: applied.from }),
-        ...(applied.to === "" ? {} : { to: applied.to }),
-        ...(applied.min === "" ? {} : { minAmount: applied.min }),
-        ...(applied.max === "" ? {} : { maxAmount: applied.max }),
-      });
+      const response = await api.transactions({ limit: 100, from, to });
       setTransactions(response.transactions);
       setError(null);
     } catch (cause) {
       setError(cause instanceof Error ? cause.message : String(cause));
     }
-  }, [applied]);
+  }, [month]);
 
   useEffect(() => {
     if (active) void load();
@@ -153,103 +92,53 @@ export function TransactionsPage({ active, refreshKey, onOpenDay }: Transactions
     [transactions],
   );
 
-  const filtered = transactions.filter((txn) => {
+  // 切月后若当前选中的分类在新月份没有数据，自动回到「全部」
+  useEffect(() => {
+    if (category !== "全部" && !categories.includes(category)) setCategory("全部");
+  }, [categories, category]);
+
+  const filtered = useMemo(() => {
     const kw = keyword.trim();
-    return (
-      (category === "全部" || txn.category === category) &&
-      (kw === "" ||
-        txn.category.includes(kw) ||
-        (txn.note ?? "").includes(kw) ||
-        String(txn.amount).includes(kw))
-    );
-  });
-
-  const groups: { key: string; items: TransactionDto[] }[] = [];
-  filtered.forEach((txn) => {
-    const key = keyOf(txn.transaction_time);
-    const last = groups[groups.length - 1];
-    if (last !== undefined && last.key === key) last.items.push(txn);
-    else groups.push({ key, items: [txn] });
-  });
-
-  const totalExpense = filtered
-    .filter((txn) => txn.type === "EXPENSE")
-    .reduce((sum, txn) => sum + txn.amount, 0);
-  const totalIncome = filtered
-    .filter((txn) => txn.type === "INCOME")
-    .reduce((sum, txn) => sum + txn.amount, 0);
-  const expenseCount = filtered.filter((txn) => txn.type === "EXPENSE").length;
-  const incomeCount = filtered.filter((txn) => txn.type === "INCOME").length;
-
-  const activeFilters =
-    (applied.from !== "" || applied.to !== "" ? 1 : 0) +
-    (applied.min !== "" || applied.max !== "" ? 1 : 0);
-
-  const hasFilter =
-    keyword !== "" ||
-    category !== "全部" ||
-    preset !== "all" ||
-    applied.from !== "" ||
-    applied.to !== "" ||
-    applied.min !== "" ||
-    applied.max !== "";
+    const min = applied.min === "" ? null : Number(applied.min);
+    const max = applied.max === "" ? null : Number(applied.max);
+    return transactions.filter((txn) => {
+      if (category !== "全部" && txn.category !== category) return false;
+      if (
+        kw !== "" &&
+        !txn.category.includes(kw) &&
+        !(txn.note ?? "").includes(kw) &&
+        !String(txn.amount).includes(kw)
+      ) {
+        return false;
+      }
+      if (min !== null && Number.isFinite(min) && txn.amount < min) return false;
+      if (max !== null && Number.isFinite(max) && txn.amount > max) return false;
+      return true;
+    });
+  }, [transactions, category, keyword, applied]);
 
   const filterParts: string[] = [];
-  if (preset === "7d") filterParts.push("近 7 天");
-  else if (preset === "month") filterParts.push("本月");
-  else if (preset === "lastMonth") filterParts.push("上月");
-  else if (preset === "custom") filterParts.push("自定义");
   if (category !== "全部") filterParts.push(category);
   if (keyword.trim() !== "") filterParts.push(`“${keyword.trim()}”`);
-  if (preset === "custom" && (applied.min !== "" || applied.max !== "")) {
-    filterParts.push("金额区间");
-  }
+  if (applied.min !== "" || applied.max !== "") filterParts.push("金额区间");
   const filterSummary = filterParts.length > 0 ? filterParts.join(" · ") : "全部流水";
   const filterCount = filterParts.length;
-
-  const choosePreset = (next: Preset): void => {
-    setPreset(next);
-    if (next === "all") {
-      setDraft(EMPTY_FILTER);
-      setApplied(EMPTY_FILTER);
-      setFilterOpen(false);
-      return;
-    }
-    if (next === "custom") return;
-    const range = presetRange(next);
-    setDraft(range);
-    setApplied(range);
-    setFilterOpen(false);
-  };
+  const hasFilter = filterCount > 0;
 
   const resetAll = (): void => {
     setKeyword("");
     setCategory("全部");
-    setPreset("all");
-    setDraft(EMPTY_FILTER);
-    setApplied(EMPTY_FILTER);
+    setApplied(EMPTY_AMOUNT);
+    setDraftAmount(EMPTY_AMOUNT);
   };
 
   const openCreate = (): void => {
-    setEditing(null);
     setForm({
       type: "EXPENSE",
       amount: "",
       category: "",
       note: "",
       time: toLocalInput(null),
-    });
-    setFormOpen(true);
-  };
-
-  const openEdit = (txn: TransactionDto): void => {
-    setEditing(txn);
-    setForm({
-      type: txn.type === "INCOME" ? "INCOME" : "EXPENSE",
-      amount: String(txn.amount),
-      category: txn.category,
-      note: txn.note ?? "",
-      time: toLocalInput(txn.transaction_time),
     });
     setFormOpen(true);
   };
@@ -266,36 +155,23 @@ export function TransactionsPage({ active, refreshKey, onOpenDay }: Transactions
       note: form.note.trim() === "" ? null : form.note.trim(),
       transaction_time: new Date(form.time).toISOString(),
     };
-    if (editing === null) {
-      await api.createTransaction(payload);
-      // 正反馈：告诉用户「今天已经记了几笔」，而不是干巴巴一句成功
-      const todayKey = isoDate(new Date());
-      const todayCount =
-        transactions.filter((txn) => keyOf(txn.transaction_time) === todayKey).length + 1;
-      const feedback =
-        todayCount === 1
-          ? "记好了 ✅ 今天的第一笔，好开始"
-          : todayCount % 10 === 0
-            ? `记好了 ✅ 今天第 ${todayCount} 笔，真勤快`
-            : `记好了 ✅ 今天第 ${todayCount} 笔`;
-      toast(feedback, "success");
-    } else {
-      await api.updateTransaction(editing.transaction_id, payload);
-      toast("已经改好了", "success");
-    }
+    await api.createTransaction(payload);
+    // 正反馈：告诉用户「今天已经记了几笔」，而不是干巴巴一句成功
+    const todayKey = isoDate(new Date());
+    const todayCount =
+      transactions.filter((txn) => dayKeyOf(txn.transaction_time) === todayKey).length + 1;
+    const feedback =
+      todayCount === 1
+        ? "记好了 ✅ 今天的第一笔，好开始"
+        : todayCount % 10 === 0
+          ? `记好了 ✅ 今天第 ${todayCount} 笔，真勤快`
+          : `记好了 ✅ 今天第 ${todayCount} 笔`;
+    toast(feedback, "success");
     setFormOpen(false);
-    await load();
-  };
-
-  const remove = async (txn: TransactionDto): Promise<void> => {
-    if (!window.confirm(`删除这笔「${txn.note ?? txn.category}」？`)) return;
-    try {
-      await api.deleteTransaction(txn.transaction_id);
-      await load();
-      toast("这笔已删除", "success");
-    } catch (cause) {
-      toast(cause instanceof Error ? cause.message : String(cause), "error");
-    }
+    // 记的那笔如果落在别的月份，切到那个月；否则直接刷新当月
+    const createdMonth = startOfMonth(new Date(payload.transaction_time));
+    if (createdMonth.getTime() !== month.getTime()) setMonth(createdMonth);
+    else await load();
   };
 
   return (
@@ -304,7 +180,7 @@ export function TransactionsPage({ active, refreshKey, onOpenDay }: Transactions
         <div>
           <p className="eyebrow">TRANSACTIONS · 全部流水</p>
           <h2 className="page-title">账单</h2>
-          <p className="page-desc">每一笔都能翻到当时的原始备注，记错了也能随时改。</p>
+          <p className="page-desc">颜色越深，这天花/赚得越多；点一天看当天明细。</p>
         </div>
         <div className="head-side">
           <button
@@ -312,7 +188,10 @@ export function TransactionsPage({ active, refreshKey, onOpenDay }: Transactions
             className="head-icon-btn"
             aria-label="搜索筛选"
             aria-expanded={filterOpen}
-            onClick={() => setFilterOpen((open) => !open)}
+            onClick={() => {
+              if (!filterOpen) setDraftAmount(applied);
+              setFilterOpen(!filterOpen);
+            }}
           >
             <svg
               width="18"
@@ -346,24 +225,6 @@ export function TransactionsPage({ active, refreshKey, onOpenDay }: Transactions
               <path d="M12 5v14M5 12h14" />
             </svg>
           </button>
-        </div>
-      </div>
-
-      <div className="stat-strip">
-        <div className="stat-mini">
-          <span className="sm-k">支出</span>
-          <b className="sm-v num">¥{fmt(totalExpense)}</b>
-          <span className="sm-n">{expenseCount} 笔</span>
-        </div>
-        <div className="stat-mini income">
-          <span className="sm-k">收入</span>
-          <b className="sm-v num">+¥{fmt(totalIncome)}</b>
-          <span className="sm-n">{incomeCount} 笔</span>
-        </div>
-        <div className="stat-mini">
-          <span className="sm-k">结余</span>
-          <b className="sm-v num">¥{fmt(totalIncome - totalExpense)}</b>
-          <span className="sm-n">收 − 支</span>
         </div>
       </div>
 
@@ -406,91 +267,47 @@ export function TransactionsPage({ active, refreshKey, onOpenDay }: Transactions
               )}
             </label>
 
-            <div className="chip-row">
-              {PRESETS.map((item) => (
-                <button
-                  key={item.id}
-                  type="button"
-                  className={`chip${preset === item.id ? " on" : ""}`}
-                  onClick={() => choosePreset(item.id)}
-                >
-                  {item.label}
-                </button>
-              ))}
-              {preset === "custom" && <span className="chip on">自定义</span>}
-            </div>
-
-            <button
-              type="button"
-              className={`filter-toggle${panelOpen ? " on" : ""}`}
-              aria-expanded={panelOpen}
-              onClick={() => setPanelOpen((open) => !open)}
-            >
-              ⚙︎ 日期与金额
-              {activeFilters > 0 && <b className="ft-count">{activeFilters}</b>}
-            </button>
-
-            {panelOpen && (
-              <div className="filter-panel">
-                <div className="filter-grid">
-                  <label>
-                    开始日期
-                    <input
-                      type="date"
-                      value={draft.from}
-                      onChange={(event) => setDraft({ ...draft, from: event.target.value })}
-                    />
-                  </label>
-                  <label>
-                    结束日期
-                    <input
-                      type="date"
-                      value={draft.to}
-                      onChange={(event) => setDraft({ ...draft, to: event.target.value })}
-                    />
-                  </label>
-                  <label>
-                    最低金额
-                    <input
-                      type="number"
-                      min="0"
-                      step="0.01"
-                      placeholder="0"
-                      value={draft.min}
-                      onChange={(event) => setDraft({ ...draft, min: event.target.value })}
-                    />
-                  </label>
-                  <label>
-                    最高金额
-                    <input
-                      type="number"
-                      min="0"
-                      step="0.01"
-                      placeholder="不限"
-                      value={draft.max}
-                      onChange={(event) => setDraft({ ...draft, max: event.target.value })}
-                    />
-                  </label>
-                </div>
-                <div className="filter-actions">
-                  <button
-                    className="btn-primary btn-sm"
-                    type="button"
-                    onClick={() => {
-                      setApplied({ ...draft });
-                      setPreset("custom");
-                      setPanelOpen(false);
-                      setFilterOpen(false);
-                    }}
-                  >
-                    应用
-                  </button>
-                  <button className="btn-ghost btn-sm" type="button" onClick={resetAll}>
-                    重置
-                  </button>
-                </div>
+            <div className="filter-panel">
+              <div className="filter-grid">
+                <label>
+                  最低金额
+                  <input
+                    type="number"
+                    min="0"
+                    step="0.01"
+                    placeholder="0"
+                    value={draftAmount.min}
+                    onChange={(event) => setDraftAmount({ ...draftAmount, min: event.target.value })}
+                  />
+                </label>
+                <label>
+                  最高金额
+                  <input
+                    type="number"
+                    min="0"
+                    step="0.01"
+                    placeholder="不限"
+                    value={draftAmount.max}
+                    onChange={(event) => setDraftAmount({ ...draftAmount, max: event.target.value })}
+                  />
+                </label>
               </div>
-            )}
+              <div className="filter-actions">
+                <button
+                  className="btn-primary btn-sm"
+                  type="button"
+                  onClick={() => {
+                    setApplied({ ...draftAmount });
+                    setFilterOpen(false);
+                  }}
+                >
+                  应用
+                </button>
+                <button className="btn-ghost btn-sm" type="button" onClick={resetAll}>
+                  重置
+                </button>
+              </div>
+            </div>
 
             <div className="cat-filter">
               {categories.map((name) => (
@@ -528,123 +345,19 @@ export function TransactionsPage({ active, refreshKey, onOpenDay }: Transactions
 
       {error !== null && <p className="profile-hint error">{error}</p>}
 
-      {groups.length === 0 ? (
-        <div className="empty">
-          <div className="empty-icon">🔍</div>
-          <div className="empty-title">这里还没有符合条件的记录</div>
-          <p className="empty-desc">换个时间段看看，或者清掉筛选。</p>
-          <button className="btn-secondary" type="button" onClick={resetAll}>
-            清除筛选
-          </button>
-        </div>
-      ) : (
-        <div className="groups">
-          {groups.map((group) => {
-            const dayExpense = group.items
-              .filter((txn) => txn.type === "EXPENSE")
-              .reduce((sum, txn) => sum + txn.amount, 0);
-            const dayIncome = group.items
-              .filter((txn) => txn.type === "INCOME")
-              .reduce((sum, txn) => sum + txn.amount, 0);
-            return (
-              <section className="daygroup" key={group.key}>
-                <div
-                  className={`day-head${onOpenDay !== undefined ? " clickable" : ""}`}
-                  onClick={onOpenDay !== undefined ? () => onOpenDay(group.key) : undefined}
-                >
-                  <div className="day-date">
-                    {labelOf(group.key)}
-                    <span className="day-week">{weekdayOf(group.key)}</span>
-                    <span className="badge ink tiny">{group.items.length} 笔</span>
-                  </div>
-                  <span className="day-total">
-                    {dayIncome > 0 ? `收入 +¥${fmt(dayIncome)}` : `支出 ¥${fmt(dayExpense)}`}
-                    {onOpenDay !== undefined && <span className="day-open">›</span>}
-                  </span>
-                </div>
-
-                {group.items.map((txn) => {
-                  const isIncome = txn.type === "INCOME";
-                  const open = expanded === txn.transaction_id;
-                  return (
-                    <div className={`trow${open ? " open" : ""}`} key={txn.transaction_id}>
-                      <button
-                        className="trow-btn"
-                        type="button"
-                        aria-expanded={open}
-                        onClick={() => setExpanded(open ? null : txn.transaction_id)}
-                      >
-                        <div className="icon-tile">{catEmoji(txn.category)}</div>
-                        <div className="trow-main">
-                          <div className="trow-name">
-                            {txn.note ?? txn.category}
-                            <span className="badge ink tiny">{txn.category}</span>
-                          </div>
-                          <div className="trow-meta">
-                            {timeOf(txn.transaction_time)} · {isIncome ? "收入" : "支出"}
-                          </div>
-                        </div>
-                        <div className={`trow-amt${isIncome ? " income" : ""}`}>
-                          <span className="sign">{isIncome ? "+" : "-"}</span>¥{fmt(txn.amount)}
-                          <span className="trow-chev">{open ? "▴" : "▾"}</span>
-                        </div>
-                      </button>
-
-                      {open && (
-                        <div className="trow-detail">
-                          <div className="detail-quote">
-                            <span className="q-k">原始备注</span>“{txn.note ?? "（没有备注）"}”
-                          </div>
-                          <div className="detail-grid">
-                            <div className="detail-cell">
-                              <div className="k">分类</div>
-                              <div className="v">
-                                {catEmoji(txn.category)} {txn.category}
-                              </div>
-                            </div>
-                            <div className="detail-cell">
-                              <div className="k">金额</div>
-                              <div className="v">
-                                {isIncome ? "+" : "-"}¥{fmt(txn.amount)}
-                              </div>
-                            </div>
-                            <div className="detail-cell">
-                              <div className="k">时间</div>
-                              <div className="v">
-                                {labelOf(keyOf(txn.transaction_time))}{" "}
-                                {timeOf(txn.transaction_time)}
-                              </div>
-                            </div>
-                            <div className="detail-cell">
-                              <div className="k">录入方式</div>
-                              <div className="v">手动 / 对话</div>
-                            </div>
-                          </div>
-                          <div className="tx-actions">
-                            <button className="memory-btn" onClick={() => openEdit(txn)}>
-                              编辑
-                            </button>
-                            <button className="memory-btn danger" onClick={() => void remove(txn)}>
-                              删除
-                            </button>
-                          </div>
-                        </div>
-                      )}
-                    </div>
-                  );
-                })}
-              </section>
-            );
-          })}
-        </div>
-      )}
+      <TxCalendar
+        month={month}
+        transactions={filtered}
+        onMonthChange={setMonth}
+        onOpenDay={onOpenDay}
+      />
 
       {formOpen && (
         <Modal
-          title={editing === null ? "记一笔" : "改这一笔"}
+          title="记一笔"
           onClose={() => setFormOpen(false)}
           onConfirm={saveForm}
-          confirmLabel={editing === null ? "记好了" : "保存修改"}
+          confirmLabel="记好了"
         >
           <div className="form-group">
             <label>类型</label>

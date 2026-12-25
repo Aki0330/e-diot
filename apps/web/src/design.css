@@ -1422,6 +1422,227 @@ a {
   padding: 2px 0 14px 41px;
 }
 
+/* ---------- 账单页 · 消费热力日历 ---------- */
+.txcal {
+  width: min(100%, 540px);
+  margin: 0 auto;
+  padding: 18px 16px 16px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-lg);
+  background: var(--card);
+  box-shadow: var(--card-shadow);
+}
+
+/* 账单页头部：标题占左列，两个圆钮固定在右上角（不随换行掉到下面） */
+.tx-page .page-head {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: start;
+  gap: 12px;
+}
+
+.txcal-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.txcal-month {
+  font-size: 13px;
+  color: var(--text-muted);
+}
+
+.txcal-side {
+  font-size: 12px;
+  color: var(--text-muted);
+  white-space: nowrap;
+}
+
+.txcal-stats {
+  display: flex;
+  gap: 28px;
+  margin-top: 6px;
+}
+
+.txcal-stat-k {
+  display: block;
+  font-size: 12px;
+  color: var(--text-muted);
+}
+
+.txcal-stat-v {
+  display: block;
+  margin-top: 2px;
+  font-size: 24px;
+  font-weight: 800;
+  line-height: 1.2;
+  letter-spacing: -0.01em;
+  color: var(--ink);
+}
+
+.txcal-stat-v.income {
+  color: var(--success);
+}
+
+.txcal-nav {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 14px;
+  margin: 14px 0 10px;
+}
+
+.txcal-nav-btn {
+  width: 28px;
+  height: 28px;
+  display: grid;
+  place-items: center;
+  padding: 0;
+  border: 0;
+  border-radius: 8px;
+  background: var(--bg);
+  color: var(--text-secondary);
+  font-size: 16px;
+  line-height: 1;
+  cursor: pointer;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .txcal-nav-btn:hover {
+    background: var(--line-soft);
+    color: var(--ink);
+  }
+}
+
+.txcal-range {
+  font-size: 12.5px;
+  color: var(--text-muted);
+  font-variant-numeric: tabular-nums;
+}
+
+.txcal-grid {
+  display: grid;
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+  row-gap: 8px;
+  justify-items: center;
+}
+
+.txcal-blank {
+  width: 40px;
+  height: 40px;
+}
+
+.txcal-cell {
+  position: relative;
+  width: 40px;
+  height: 40px;
+  display: grid;
+  place-items: center;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: none;
+  font-family: inherit;
+  cursor: pointer;
+  transition: transform 0.15s var(--ease);
+}
+
+.txcal-cell.is-empty {
+  border: 1px dashed var(--border);
+  cursor: default;
+}
+
+.txcal-cell.is-today::after {
+  content: "";
+  position: absolute;
+  inset: -2px;
+  border-radius: 50%;
+  border: 1.5px solid var(--primary);
+  pointer-events: none;
+}
+
+.txcal-num {
+  position: relative;
+  z-index: 1;
+  font-size: 13px;
+  font-weight: 600;
+  line-height: 1;
+  color: var(--ink);
+}
+
+.txcal-cell.is-empty .txcal-num {
+  font-weight: 400;
+  color: var(--text-muted);
+}
+
+.txcal-num.on-strong {
+  color: #fff;
+}
+
+.txcal-bubble {
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  background: var(--cal-exp);
+}
+
+.txcal-bubble.is-inc {
+  background: var(--cal-inc);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .txcal-cell:not(.is-empty):hover {
+    transform: scale(1.08);
+  }
+}
+
+.txcal-week {
+  display: grid;
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+  margin-top: 8px;
+  text-align: center;
+  font-size: 11px;
+  color: var(--text-muted);
+}
+
+.txcal-hint {
+  margin-top: 12px;
+  text-align: center;
+  font-size: 11.5px;
+  color: var(--text-muted);
+}
+
+.txcal-foot {
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+  margin-top: 12px;
+  padding-top: 12px;
+  border-top: 1px solid var(--line-soft);
+}
+
+.txcal-max-v {
+  font-size: 16px;
+  font-weight: 800;
+  color: var(--ink);
+}
+
+.txcal-max-k {
+  font-size: 12px;
+  color: var(--text-muted);
+}
+
+/* 按日二级页：逐笔流水展开区（复用账单 trow 结构） */
+.dd-daily .trow-btn {
+  padding: 11px 14px;
+  margin: 0;
+}
+
+.dd-daily .trow-detail {
+  padding: 2px 14px 14px 55px;
+}
+
 /* ============================================================
    我的
    ============================================================ */
@@ -2438,7 +2659,8 @@ a {
 .dash-detail .dd-week-nav,
 .dash-detail .dd-daily,
 .dash-detail .dd-foot-note,
-.dash-detail .hex-chart {
+.dash-detail .hex-chart,
+.dash-detail .donut-chart {
   margin-left: 16px;
   margin-right: 16px;
 }
